@@ -3,7 +3,7 @@ name: Unpack Kaarsa Site ZIP
 on:
   push:
     paths:
-      - 'kaarsa_site_v1.zip'
+      - '*.zip'
       - '.github/workflows/unpack.yml'
   workflow_dispatch:
 
@@ -15,16 +15,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract site files to main
+      - name: Extract latest ZIP to main
         run: |
-          if [ -f "kaarsa_site_v1.zip" ]; then
-            unzip -o kaarsa_site_v1.zip -d .
-            rm -f kaarsa_site_v1.zip
+          ZIP_FILE=$(ls -t *.zip 2>/dev/null | head -n 1 || true)
+          if [ -n "$ZIP_FILE" ]; then
+            unzip -o "$ZIP_FILE" -d .
+            rm -f *.zip
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git add -A
-            git diff --cached --quiet || git commit -m "Extract Kaarsa site files [skip ci]"
+            git diff --cached --quiet || git commit -m "Deploy updated Kaarsa site [skip ci]"
             git push
           else
-            echo "ZIP already extracted."
+            echo "No ZIP file found."
           fi
