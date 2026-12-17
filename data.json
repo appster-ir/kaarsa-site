@@ -1,27 +1,52 @@
 {
   "meta": {
-    "schemaVersion": 3,
-    "updatedAt": "2026-12-18T00:30:00Z"
+    "schemaVersion": 4,
+    "updatedAt": "2026-12-18T01:00:00Z"
   },
   "site": {
-    "name": "کارسا",
+    "title": "کارسا | حسابداری ضدتورم و انبارداری مغازه — ۱۰۰٪ آفلاین",
+    "description": "کارسا؛ اپلیکیشن حسابداری فروشگاهی، صدور فاکتور، بارکدخوان دوربین، چک صیادی و محاسبه سود واقعی ضدتورم. محصولی از گروه توسعه‌دهندگان اپستر.",
+    "defaultTheme": "light",
     "version": "۱.۱.۰",
     "bazaarUrl": "https://cafebazaar.ir/app/ir.appster.kaarsa",
-    "supportUrl": "https://rubika.ir/appster",
-    "supportLabel": "💬 پشتیبانی روبیکا",
-    "kaarsaInstagramUrl": "https://instagram.com/kaarsa.ir",
-    "kaarsaInstagramHandle": "@kaarsa.ir",
-    "websiteUrl": "https://kaarsa.ir",
-    "defaultTheme": "light"
+    "websiteUrl": "https://kaarsa.ir"
   },
-  "studio": {
-    "name": "گروه توسعه‌دهندگان اپستر",
-    "badge": "APPSTER STUDIO • PRODUCT 01",
-    "websiteUrl": "https://appster.ir",
-    "instagramUrl": "https://instagram.com/appster_ir",
-    "instagramHandle": "@appster_ir",
-    "telegramUrl": "https://t.me/appster_admin",
-    "telegramHandle": "@appster_admin"
+  "sections": {
+    "showPromoBanner": false,
+    "showHeroDemo": true,
+    "showShockBand": true,
+    "showBento": true,
+    "showPricing": true,
+    "showSupport": true,
+    "showFaq": true,
+    "showStudio": true,
+    "showEcosystem": true,
+    "showFloatingDock": true
+  },
+  "header": {
+    "brandName": "کارسا",
+    "brandSub": "kaarsa.ir",
+    "logoUrl": "assets/kaarsa_logo.webp",
+    "ctaText": "نصب رایگان از بازار",
+    "ctaUrl": "https://cafebazaar.ir/app/ir.appster.kaarsa",
+    "menus": [
+      {
+        "id": "home",
+        "label": "معرفی محصول",
+        "visible": true
+      },
+      {
+        "id": "academy",
+        "label": "مرکز آموزش",
+        "visible": true
+      },
+      {
+        "id": "tools",
+        "label": "ابزارهای رایگان",
+        "visible": true
+      }
+    ],
+    "extraLinks": []
   },
   "promoBanner": {
     "enabled": false,
@@ -31,115 +56,146 @@
     "ctaUrl": "https://cafebazaar.ir/app/ir.appster.kaarsa",
     "endDate": "2027-01-10T23:59:59+03:30"
   },
-  "pricing": {
-    "proPrice": "۴۹۰,۰۰۰",
-    "proOldPrice": "",
-    "currency": "تومان",
-    "note": "فقط یک‌بار برای همیشه • متصل به حساب کافه‌بازار"
+  "hero": {
+    "makerPrefix": "محصول شماره ۰۱ از",
+    "makerStudioName": "استودیو اپستر",
+    "titleMain": "فروش داری، ولی آخر ماه",
+    "titleAccent": "سرمایه‌ات کمه؟",
+    "subtitle": "کارسا سود واقعی مغازه‌ات رو بر اساس قیمت خرید روز حساب می‌کنه؛ صدور فاکتور، بارکدخوان دوربین، چک صیادی و انبارداری — ۱۰۰٪ آفلاین و بدون اشتراک ماهانه.",
+    "primaryCtaText": "نصب رایگان از کافه‌بازار",
+    "primaryCtaUrl": "https://cafebazaar.ir/app/ir.appster.kaarsa",
+    "secondaryCtaText": "تست محاسبه‌گر ضدتورم",
+    "trustItems": [
+      "۱۰۰٪ آفلاین روی گوشی",
+      "چاپ بلوتوثی ۵۸ و ۸۰",
+      "بدون تمدید ماهانه یا سالانه"
+    ],
+    "demoShopName": "فروشگاه من",
+    "demoSubLabel": "دموی تعاملی زنده",
+    "demoVersionBadge": "نسخه ۱.۱.۰",
+    "demoSales": 12400000,
+    "demoRealProfit": 2150000,
+    "demoReserve": 1450000,
+    "demoCount": 6
   },
-  "tutorials": [
-    {
-      "id": "tut-1",
-      "cat": "start",
-      "dur": "۰۲:۱۰",
-      "title": "راه‌اندازی کامل مغازه در ۲ دقیقه",
-      "desc": "تنظیم نام فروشگاه، واحد تومان/ریال و تعریف اولین کالاهای انبار.",
-      "aparatUrl": ""
+  "shockBand": {
+    "badge": "برگ برنده کارسا در اقتصاد تورمی",
+    "titleMain": "سود ظاهری تو را گول می‌زند؛",
+    "titleAccent": "سود واقعی",
+    "titleSuffix": "را ببین.",
+    "subtitle": "وقتی کالایی را ۱۰۰ هزار تومان خریده‌ای و ۱۴۰ هزار تومان می‌فروشی، ولی خرید امروزش شده ۱۲۵ هزار تومان، سود واقعی تو ۴۰ هزار تومان نیست! با اسلایدرهای زیر همین الان تست کن:",
+    "defaultOldBuy": 100000,
+    "defaultNewBuy": 125000,
+    "defaultSell": 140000,
+    "offlineSteps": [
+      {
+        "num": "۰۱",
+        "title": "دیتابیس ۱۰۰٪ داخل گوشی",
+        "desc": "بدون نیاز به اینترنت حتی برای یک لحظه"
+      },
+      {
+        "num": "۰۲",
+        "title": "بدون ارسال به هیچ سرور",
+        "desc": "حتی ما به آمار فروش و مشتریان شما دسترسی نداریم"
+      },
+      {
+        "num": "۰۳",
+        "title": "بکاپ رمزنگاری‌شده (.ksb)",
+        "desc": "انتقال ایمن کل اطلاعات به گوشی جدید با یک کلیک"
+      }
+    ]
+  },
+  "bento": {
+    "eyebrow": "مهندسی‌شده برای سرعت بازار",
+    "title": "همه ابزارهای یک حسابدار حرفه‌ای، در جیب تو",
+    "subtitle": "بدون شلوغی، بدون منوهای تو در تو و بدون نیاز به کامپیوتر و دستگاه‌های گران‌قیمت.",
+    "cards": [
+      {
+        "badge": "فروش و چاپ",
+        "title": "صدور فاکتور در ۵ ثانیه + پرینتر بلوتوثی",
+        "desc": "بارکد کالا را با دوربین گوشی اسکن کنید، روش تسویه (نقد، کارتخوان، نسیه یا ترکیبی) را بزنید و مستقیم روی فیش‌پرینتر ۵۸ و ۸۰ میلی‌متری چاپ کنید یا PDF شیک در واتساپ و روبیکا بفرستید.",
+        "chips": [
+          "📷 بارکدخوان دوربین",
+          "🖨️ چاپگر ۵۸ و ۸۰ بلوتوثی",
+          "📄 خروجی PDF رسمی"
+        ]
+      },
+      {
+        "badge": "چک و اشخاص",
+        "title": "چک صیادی و دفتر نسیه بدون فراموشی",
+        "desc": "یادآور هوشمند آفلاین سررسید چک‌ها و صورتحساب تفکیکی هر مشتری و تأمین‌کننده با تاریخ دقیق شمسی.",
+        "chips": [
+          "چک صیادی #۲۴۸۹۰۱",
+          "سررسید: ۲ روز دیگر",
+          "یادآور فعال"
+        ]
+      },
+      {
+        "badge": "گزارش حسابداری",
+        "title": "خروجی اکسل ۴ شیت فارسی (.xlsx)",
+        "desc": "فایل اکسل استاندارد و آماده ارائه به حسابدار با تفکیک کامل شیت‌های فروش، انبار، اشخاص و چک‌ها.",
+        "chips": [
+          "فروش",
+          "انبار",
+          "اشخاص",
+          "چک‌ها"
+        ]
+      },
+      {
+        "badge": "انبار هوشمند",
+        "title": "تبدیل کارتن به عدد و انبارگردانی با دوربین",
+        "desc": "کالا را کارتنی بخرید و عددی بفروشید؛ کارسا موجودی را هوشمند می‌شکند، کاردکس دقیق گردش هر کالا را نگه می‌دارد و مدیریت هم‌زمان چند انبار یا شعبه را ساده می‌کند.",
+        "chips": [
+          "📦 تبدیل خودکار واحد",
+          "🏭 مدیریت چند انبار",
+          "🔔 هشدار کمبود موجودی"
+        ]
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "شفاف، منصفانه و ضد اشتراک",
+    "title": "یک‌بار بخر، برای همیشه مالک باش",
+    "subtitle": "برخلاف نرم‌افزارهای ابری که هر سال پول تمدید می‌گیرند، نسخه حرفه‌ای کارسا فقط یک‌بار پرداخت برای همیشه است.",
+    "free": {
+      "title": "نسخه پایه",
+      "badge": "رایگان همیشگی",
+      "price": "۰",
+      "unit": "تومان",
+      "features": [
+        "ثبت نامحدود کالا و صدور فاکتور فروش و خرید",
+        "محاسبه سود واقعی ضدتورم و نمودارهای فروش",
+        "دفتر حساب مشتریان، چک صیادی و یادآور آفلاین",
+        "خروجی PDF/تصویر فاکتور و اسکن تکی بارکد"
+      ],
+      "ctaText": "نصب رایگان از کافه‌بازار",
+      "ctaUrl": "https://cafebazaar.ir/app/ir.appster.kaarsa"
     },
-    {
-      "id": "tut-2",
-      "cat": "sales",
-      "dur": "۰۱:۴۵",
-      "title": "صدور فاکتور ۵ ثانیه‌ای و اشتراک PDF",
-      "desc": "ثبت فروش نقد، کارتخوان و نسیه همراه با تخفیف و مالیات ارزش افزوده.",
-      "aparatUrl": ""
-    },
-    {
-      "id": "tut-3",
-      "cat": "printer",
-      "dur": "۰۲:۳۵",
-      "title": "اتصال پرینتر بلوتوثی و بارکدخوان دوربین",
-      "desc": "نحوه جفت‌سازی فیش‌پرینتر ۵۸ و ۸۰ میلی‌متری و اسکن متوالی بارکد.",
-      "aparatUrl": ""
-    },
-    {
-      "id": "tut-4",
-      "cat": "checks",
-      "dur": "۰۲:۰۰",
-      "title": "مدیریت چک صیادی و یادآور آفلاین سررسید",
-      "desc": "ثبت چک‌های دریافتی و پرداختی و پیگیری هوشمند طلب مشتریان.",
-      "aparatUrl": ""
-    },
-    {
-      "id": "tut-5",
-      "cat": "backup",
-      "dur": "۰۱:۵۰",
-      "title": "بکاپ رمزنگاری (.ksb) و خروجی اکسل ۴ شیت",
-      "desc": "انتقال امن اطلاعات به گوشی جدید و دریافت گزارش اکسل فارسی برای حسابدار.",
-      "aparatUrl": ""
+    "pro": {
+      "title": "نسخه حرفه‌ای (Pro)",
+      "badge": "پیشنهاد حرفه‌ای‌ها",
+      "price": "۴۹۰,۰۰۰",
+      "oldPrice": "",
+      "unit": "تومان",
+      "note": "فقط یک‌بار برای همیشه • متصل به حساب کافه‌بازار",
+      "features": [
+        "بکاپ رمزنگاری‌شده (.ksb) و انتقال ایمن به گوشی جدید",
+        "خروجی جامع اکسل ۴ شیت فارسی (.xlsx)",
+        "چاپ مستقیم روی پرینتر بلوتوثی ۵۸ و ۸۰ میلی‌متری",
+        "اسکن متوالی بارکد، انبارگردانی، چندانبار و قفل اثرانگشت"
+      ],
+      "ctaText": "دریافت و فعال‌سازی دائمی از بازار",
+      "ctaUrl": "https://cafebazaar.ir/app/ir.appster.kaarsa"
     }
-  ],
-  "printers": [
-    {
-      "brand": "میوا (Meva) TP-860 / 880",
-      "width": "۸۰ میلی‌متر",
-      "status": "✓ کامل"
-    },
-    {
-      "brand": "اسکار (Oscar) POS88 / 58",
-      "width": "۵۸ و ۸۰ میلی‌متر",
-      "status": "✓ کامل"
-    },
-    {
-      "brand": "بیکسلون (Bixolon) SPP-R200",
-      "width": "۵۸ میلی‌متر",
-      "status": "✓ کامل"
-    },
-    {
-      "brand": "ایکس‌پرینتر (Xprinter) XP-P300 / Q200",
-      "width": "۵۸ و ۸۰ میلی‌متر",
-      "status": "✓ کامل"
-    },
-    {
-      "brand": "RPP02N (جیبی بلوتوثی)",
-      "width": "۵۸ میلی‌متر",
-      "status": "✓ کامل"
-    }
-  ],
-  "ecosystem": [
-    {
-      "number": "01",
-      "name": "کارسا (Kaarsa)",
-      "desc": "حسابداری فروشگاهی، انبارداری و محاسبه سود واقعی ضدتورم — ۱۰۰٪ آفلاین.",
-      "badge": "در حال مشاهده",
-      "status": "current",
-      "footerText": "محصول فعال روی kaarsa.ir",
-      "url": "",
-      "iconType": "kaarsa"
-    },
-    {
-      "number": "02",
-      "name": "حسابدار جیبی",
-      "desc": "صدور سریع فاکتور و مدیریت دفتر حساب روزانه برای مشاغل خدماتی و آزاد.",
-      "badge": "محصول اپستر",
-      "status": "live",
-      "footerText": "مشاهده در کافه‌بازار",
-      "url": "https://cafebazaar.ir/developer/appster",
-      "iconLetter": "ح",
-      "iconColor": "blue"
-    },
-    {
-      "number": "03",
-      "name": "داراپای (Darapay)",
-      "desc": "مدیریت مالی شخصی، چک، اقساط و رصد لحظه‌ای ارزش دارایی‌ها، طلا و ارز.",
-      "badge": "به‌زودی در بازار",
-      "status": "soon",
-      "footerText": "در حال تکمیل نسخه اول",
-      "url": "",
-      "iconLetter": "د",
-      "iconColor": "amber"
-    }
-  ],
+  },
+  "support": {
+    "title": "پشتیبانی و ارتباط با تیم کارسا",
+    "subtitle": "یادگیری کل برنامه کمتر از ۱۰ دقیقه است؛ هر سوالی درباره پرینتر یا بکاپ داشتید پاسخگوییم.",
+    "primaryLabel": "💬 پشتیبانی روبیکا",
+    "primaryUrl": "https://rubika.ir/appster",
+    "secondaryLabel": "📸 اینستاگرام کارسا (@kaarsa.ir)",
+    "secondaryUrl": "https://instagram.com/kaarsa.ir"
+  },
   "faqs": [
     {
       "q": "اگر گوشی‌ام عوض شود، نسخه حرفه‌ای و اطلاعاتم می‌پرد؟",
@@ -157,5 +213,216 @@
       "q": "نسخه رایگان محدودیت تعداد فاکتور یا کالا دارد؟",
       "a": "خیر، ثبت کالا، صدور فاکتور، دفتر نسیه، چک صیادی و محاسبه سود ضدتورم در نسخه رایگان کاملاً نامحدود و همیشگی است."
     }
-  ]
+  ],
+  "studio": {
+    "logoUrl": "assets/appster_logo.webp",
+    "badge": "APPSTER STUDIO • PRODUCT 01",
+    "titleMain": "طراحی و مهندسی‌شده توسط",
+    "titleAccent": "گروه توسعه‌دهندگان اپستر",
+    "description": "ما ابزارهای موبایلی و تحت‌وب سریع، مدرن و بدون پیچیدگی اضافه برای کسب‌وکارهای ایرانی می‌سازیم.",
+    "links": [
+      {
+        "label": "🌐 سایت رسمی اپستر",
+        "url": "https://appster.ir",
+        "style": "normal"
+      },
+      {
+        "label": "📸 اینستاگرام اپستر (@appster_ir)",
+        "url": "https://instagram.com/appster_ir",
+        "style": "normal"
+      },
+      {
+        "label": "✈️ سفارش طراحی اپلیکیشن و سایت در تلگرام (@appster_admin)",
+        "url": "https://t.me/appster_admin",
+        "style": "gold"
+      }
+    ],
+    "ecosystemTitle": "سایر محصولات استودیو اپستر",
+    "ecosystemSubtitle": "اکوسیستم ابزارهای مالی و کاربردی",
+    "ecosystem": [
+      {
+        "number": "01",
+        "name": "کارسا (Kaarsa)",
+        "desc": "حسابداری فروشگاهی، انبارداری و محاسبه سود واقعی ضدتورم — ۱۰۰٪ آفلاین.",
+        "badge": "در حال مشاهده",
+        "status": "current",
+        "footerText": "محصول فعال روی kaarsa.ir",
+        "url": "",
+        "iconType": "image",
+        "imageUrl": "assets/kaarsa_logo.webp",
+        "iconLetter": "ک",
+        "iconColor": "blue"
+      },
+      {
+        "number": "02",
+        "name": "حسابدار جیبی",
+        "desc": "صدور سریع فاکتور و مدیریت دفتر حساب روزانه برای مشاغل خدماتی و آزاد.",
+        "badge": "محصول اپستر",
+        "status": "live",
+        "footerText": "مشاهده در کافه‌بازار",
+        "url": "https://cafebazaar.ir/developer/appster",
+        "iconType": "letter",
+        "imageUrl": "",
+        "iconLetter": "ح",
+        "iconColor": "blue"
+      },
+      {
+        "number": "03",
+        "name": "داراپای (Darapay)",
+        "desc": "مدیریت مالی شخصی، چک، اقساط و رصد لحظه‌ای ارزش دارایی‌ها، طلا و ارز.",
+        "badge": "به‌زودی در بازار",
+        "status": "soon",
+        "footerText": "در حال تکمیل نسخه اول",
+        "url": "",
+        "iconType": "letter",
+        "imageUrl": "",
+        "iconLetter": "د",
+        "iconColor": "amber"
+      }
+    ]
+  },
+  "academy": {
+    "eyebrow": "مستندات و آموزش ویدیویی آپارات",
+    "titleMain": "مرکز آموزش",
+    "titleAccent": "کارسا",
+    "subtitle": "ویدیوهای کوتاه ۱ تا ۳ دقیقه‌ای برای راه‌اندازی سریع مغازه، اتصال پرینتر بلوتوثی و تهیه بکاپ امن.",
+    "categories": [
+      {
+        "id": "all",
+        "label": "همه"
+      },
+      {
+        "id": "start",
+        "label": "شروع کار"
+      },
+      {
+        "id": "sales",
+        "label": "فاکتور و فروش"
+      },
+      {
+        "id": "printer",
+        "label": "پرینتر و بارکد"
+      },
+      {
+        "id": "checks",
+        "label": "چک و حساب"
+      },
+      {
+        "id": "backup",
+        "label": "بکاپ و اکسل"
+      }
+    ],
+    "tutorials": [
+      {
+        "id": "tut-1",
+        "cat": "start",
+        "dur": "۰۲:۱۰",
+        "title": "راه‌اندازی کامل مغازه در ۲ دقیقه",
+        "desc": "تنظیم نام فروشگاه، واحد تومان/ریال و تعریف اولین کالاهای انبار.",
+        "aparatUrl": "",
+        "thumbnailUrl": ""
+      },
+      {
+        "id": "tut-2",
+        "cat": "sales",
+        "dur": "۰۱:۴۵",
+        "title": "صدور فاکتور ۵ ثانیه‌ای و اشتراک PDF",
+        "desc": "ثبت فروش نقد، کارتخوان و نسیه همراه با تخفیف و مالیات ارزش افزوده.",
+        "aparatUrl": "",
+        "thumbnailUrl": ""
+      },
+      {
+        "id": "tut-3",
+        "cat": "printer",
+        "dur": "۰۲:۳۵",
+        "title": "اتصال پرینتر بلوتوثی و بارکدخوان دوربین",
+        "desc": "نحوه جفت‌سازی فیش‌پرینتر ۵۸ و ۸۰ میلی‌متری و اسکن متوالی بارکد.",
+        "aparatUrl": "",
+        "thumbnailUrl": ""
+      },
+      {
+        "id": "tut-4",
+        "cat": "checks",
+        "dur": "۰۲:۰۰",
+        "title": "مدیریت چک صیادی و یادآور آفلاین سررسید",
+        "desc": "ثبت چک‌های دریافتی و پرداختی و پیگیری هوشمند طلب مشتریان.",
+        "aparatUrl": "",
+        "thumbnailUrl": ""
+      },
+      {
+        "id": "tut-5",
+        "cat": "backup",
+        "dur": "۰۱:۵۰",
+        "title": "بکاپ رمزنگاری (.ksb) و خروجی اکسل ۴ شیت",
+        "desc": "انتقال امن اطلاعات به گوشی جدید و دریافت گزارش اکسل فارسی برای حسابدار.",
+        "aparatUrl": "",
+        "thumbnailUrl": ""
+      }
+    ],
+    "printersTitle": "پرینترهای حرارتی بلوتوثی سازگار",
+    "printersSubtitle": "کارسا با تمامی فیش‌پرینترهای استاندارد ESC/POS در عرض ۵۸ و ۸۰ میلی‌متر سازگار است:",
+    "printers": [
+      {
+        "brand": "میوا (Meva) TP-860 / 880",
+        "width": "۸۰ میلی‌متر",
+        "status": "✓ کامل"
+      },
+      {
+        "brand": "اسکار (Oscar) POS88 / 58",
+        "width": "۵۸ و ۸۰ میلی‌متر",
+        "status": "✓ کامل"
+      },
+      {
+        "brand": "بیکسلون (Bixolon) SPP-R200",
+        "width": "۵۸ میلی‌متر",
+        "status": "✓ کامل"
+      },
+      {
+        "brand": "ایکس‌پرینتر (Xprinter) XP-P300 / Q200",
+        "width": "۵۸ و ۸۰ میلی‌متر",
+        "status": "✓ کامل"
+      },
+      {
+        "brand": "RPP02N (جیبی بلوتوثی)",
+        "width": "۵۸ میلی‌متر",
+        "status": "✓ کامل"
+      }
+    ],
+    "pairingTitle": "راهنمای ۳ مرحله‌ای اتصال بلوتوث",
+    "pairingSteps": [
+      "بلوتوث گوشی را روشن کنید و پرینتر را در تنظیمات اندروید با رمز 0000 یا 1234 جفت (Pair) کنید.",
+      "در صفحه پیش‌نمایش فاکتور کارسا، دکمه چاپ بلوتوثی را بزنید و نام پرینتر را انتخاب کنید.",
+      "عرض کاغذ (۵۸ یا ۸۰ میلی‌متر) را انتخاب کنید؛ اتصال برای چاپ‌های بعدی خودکار ذخیره می‌شود."
+    ]
+  },
+  "tools": {
+    "eyebrow": "ابزارهای رایگان روزمره بازار",
+    "titleMain": "محاسبه‌گرهای",
+    "titleAccent": "سود و چک صیادی",
+    "subtitle": "دقیق، سریع و بدون ارسال داده — مستقیماً روی مرورگر گوشی شما.",
+    "ctaTitle": "می‌خواهی همه چک‌ها و سود ضدتورم مغازه‌ات خودکار محاسبه شود؟",
+    "ctaSubtitle": "اپلیکیشن کارسا را رایگان نصب کن و همیشه آفلاین در جیب داشته باش.",
+    "ctaBtnText": "نصب رایگان از بازار",
+    "ctaBtnUrl": "https://cafebazaar.ir/app/ir.appster.kaarsa"
+  },
+  "footer": {
+    "title": "کارسا • محصولی از گروه توسعه‌دهندگان اپستر",
+    "copyright": "© ۱۴۰۵ تمامی حقوق برای استودیو اپستر محفوظ است.",
+    "links": [
+      {
+        "label": "پشتیبانی کارسا",
+        "url": "https://rubika.ir/appster",
+        "isHighlight": false
+      },
+      {
+        "label": "appster.ir",
+        "url": "https://appster.ir",
+        "isHighlight": true
+      }
+    ],
+    "dockTitle": "کارسا",
+    "dockSubtitle": "۱۰۰٪ آفلاین • بدون اشتراک",
+    "dockCtaText": "نصب رایگان از بازار",
+    "dockCtaUrl": "https://cafebazaar.ir/app/ir.appster.kaarsa"
+  }
 }

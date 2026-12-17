@@ -252,7 +252,7 @@
   </style>
 </head>
 <body class="selection:bg-blue-600/20 selection:text-blue-600">
-  <!-- DYNAMIC PROMO BANNER (Controlled via data.json / Admin App — hidden by default) -->
+  <!-- DYNAMIC PROMO BANNER -->
   <div id="promoBanner" class="hidden btn-kaarsa py-2 px-4 text-xs sm:text-sm font-bold">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-center">
       <span id="promoBadge" class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-extrabold">جشنواره ویژه</span>
@@ -274,13 +274,13 @@
         <button type="button" data-view-target="home" class="flex items-center gap-2.5 group focus:outline-none">
           <img class="kaarsa-logo-img w-9 h-9 sm:w-10 sm:h-10 object-contain transition-transform duration-300 group-hover:scale-105" alt="لوگوی کارسا" />
           <div class="text-right">
-            <span class="block text-lg font-black leading-none tracking-tight">کارسا</span>
-            <span class="block text-[10px] text-mut font-semibold mt-0.5 tracking-wide">kaarsa.ir</span>
+            <span id="hdrBrandName" class="block text-lg font-black leading-none tracking-tight">کارسا</span>
+            <span id="hdrBrandSub" class="block text-[10px] text-mut font-semibold mt-0.5 tracking-wide">kaarsa.ir</span>
           </div>
         </button>
 
         <!-- 3 Clean Top-Level View Tabs (Desktop) -->
-        <nav class="hidden md:flex items-center gap-1 p-1 rounded-2xl surface-subtle">
+        <nav id="desktopNavMenus" class="hidden md:flex items-center gap-1 p-1 rounded-2xl surface-subtle">
           <button type="button" data-view-target="home" class="nav-tab-btn px-4 py-2 rounded-xl text-sm font-bold transition-all">معرفی محصول</button>
           <button type="button" data-view-target="academy" class="nav-tab-btn px-4 py-2 rounded-xl text-sm font-bold transition-all">مرکز آموزش</button>
           <button type="button" data-view-target="tools" class="nav-tab-btn px-4 py-2 rounded-xl text-sm font-bold transition-all">ابزارهای رایگان</button>
@@ -301,8 +301,8 @@
 
           <!-- Primary CTA -->
           <a href="https://cafebazaar.ir/app/ir.appster.kaarsa" target="_blank" rel="noopener noreferrer"
-            class="hidden sm:inline-flex items-center gap-2 btn-kaarsa px-4 py-2.5 rounded-xl text-sm font-extrabold">
-            <span>نصب رایگان از بازار</span>
+            id="hdrCtaLink" class="hidden sm:inline-flex items-center gap-2 btn-kaarsa px-4 py-2.5 rounded-xl text-sm font-extrabold">
+            <span id="hdrCtaText">نصب رایگان از بازار</span>
           </a>
 
           <!-- Mobile Menu Button -->
@@ -347,25 +347,25 @@
               <button type="button" id="scrollToAppsterBtn"
                 class="inline-flex items-center gap-2.5 pl-3.5 pr-1.5 py-1.5 rounded-full surface-card hover:border-amber-500/50 text-xs font-bold mb-7 transition-all group">
                 <img class="appster-logo-img w-6 h-6 rounded-full object-cover ring-1 ring-amber-500/50" alt="لوگوی اپستر" />
-                <span>محصول شماره ۰۱ از <strong class="text-amber-600 dark:text-amber-400">استودیو اپستر</strong></span>
+                <span id="heroMakerText">محصول شماره ۰۱ از <strong class="text-amber-600 dark:text-amber-400">استودیو اپستر</strong></span>
                 <span class="text-mut group-hover:-translate-x-0.5 transition-transform">←</span>
               </button>
 
               <!-- Punchy Pain-Point Headline -->
-              <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-black leading-[1.2] tracking-tight mb-5">
+              <h1 id="heroTitleEl" class="text-3xl sm:text-5xl lg:text-[54px] font-black leading-[1.2] tracking-tight mb-5">
                 فروش داری، ولی آخر ماه
                 <span class="kaarsa-gradient-text block sm:inline">سرمایه‌ات کمه؟</span>
               </h1>
 
               <!-- Clear Subheadline -->
-              <p class="text-base sm:text-lg text-sec leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+              <p id="heroSubtitleEl" class="text-base sm:text-lg text-sec leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
                 کارسا سود واقعی مغازه‌ات رو بر اساس <strong>قیمت خرید روز</strong> حساب می‌کنه؛ صدور فاکتور، بارکدخوان دوربین، چک صیادی و انبارداری — ۱۰۰٪ آفلاین و بدون اشتراک ماهانه.
               </p>
 
               <!-- Primary & Secondary CTAs -->
               <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-8">
                 <a href="https://cafebazaar.ir/app/ir.appster.kaarsa" target="_blank" rel="noopener noreferrer"
-                  class="btn-kaarsa w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-base font-extrabold">
+                  id="heroPrimaryCta" class="btn-kaarsa w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-base font-extrabold">
                   <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
                   </svg>
@@ -373,13 +373,13 @@
                 </a>
                 <button type="button" id="scrollToShockBtn"
                   class="surface-card surface-card-hover w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl text-sm sm:text-base font-bold">
-                  <span>تست محاسبه‌گر ضدتورم</span>
+                  <span id="heroSecondaryCtaText">تست محاسبه‌گر ضدتورم</span>
                   <span class="text-blue-600">↓</span>
                 </button>
               </div>
 
               <!-- Minimal Trust Strip -->
-              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold text-mut">
+              <div id="heroTrustStrip" class="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold text-mut">
                 <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>۱۰۰٪ آفلاین روی گوشی</span>
                 <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>چاپ بلوتوثی ۵۸ و ۸۰</span>
                 <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>بدون تمدید ماهانه یا سالانه</span>
@@ -387,7 +387,7 @@
             </div>
 
             <!-- Interactive Live Mini-Demo Phone Column -->
-            <div class="lg:col-span-5 flex flex-col items-center">
+            <div id="heroDemoColumn" class="lg:col-span-5 flex flex-col items-center">
               <div id="phoneStage" class="phone-stage">
                 <div id="phoneFrame" class="phone-frame">
                   <div class="phone-screen">
@@ -403,8 +403,8 @@
                       <div class="flex items-center gap-2">
                         <img class="kaarsa-logo-img w-6 h-6 object-contain" alt="کارسا" />
                         <div>
-                          <div class="text-xs font-black text-slate-900 leading-none">فروشگاه من</div>
-                          <div class="text-[10px] text-slate-400 font-semibold mt-0.5">دموی تعاملی زنده</div>
+                          <div id="demoShopNameEl" class="text-xs font-black text-slate-900 leading-none">فروشگاه من</div>
+                          <div id="demoSubLabelEl" class="text-[10px] text-slate-400 font-semibold mt-0.5">دموی تعاملی زنده</div>
                         </div>
                       </div>
                       <span id="phoneVersionBadge" class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-extrabold">نسخه ۱.۱.۰</span>
@@ -495,13 +495,13 @@
       <div id="antiInflationBand" class="chapter-obsidian py-16 sm:py-24">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="max-w-3xl mx-auto text-center mb-12">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-extrabold mb-4">
+            <span id="shockBadgeEl" class="inline-block px-3.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-extrabold mb-4">
               برگ برنده کارسا در اقتصاد تورمی
             </span>
-            <h2 class="text-2xl sm:text-4xl font-black leading-tight mb-4">
+            <h2 id="shockTitleEl" class="text-2xl sm:text-4xl font-black leading-tight mb-4">
               سود ظاهری تو را گول می‌زند؛ <span class="text-cyan-400">سود واقعی</span> را ببین.
             </h2>
-            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p id="shockSubtitleEl" class="text-sm sm:text-base text-slate-300 leading-relaxed">
               وقتی کالایی را ۱۰۰ هزار تومان خریده‌ای و ۱۴۰ هزار تومان می‌فروشی، ولی خرید امروزش شده ۱۲۵ هزار تومان، سود واقعی تو ۴۰ هزار تومان نیست! با اسلایدرهای زیر همین الان تست کن:
             </p>
           </div>
@@ -570,7 +570,7 @@
           </div>
 
           <!-- Compact 3-Step Horizontal Offline Data Flow Strip -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
+          <div id="shockOfflineSteps" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
             <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 flex items-center gap-3.5">
               <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center font-black shrink-0">۰۱</div>
               <div>
@@ -597,14 +597,14 @@
       </div>
 
       <!-- SECTION 3: ARCHITECTURAL BENTO GRID (4 HIGH-IMPACT CAPABILITIES) -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div id="bentoSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div class="max-w-2xl mb-12">
-          <span class="text-xs font-extrabold text-blue-600 tracking-wide">مهندسی‌شده برای سرعت بازار</span>
-          <h2 class="text-2xl sm:text-4xl font-black mt-2 mb-3">همه ابزارهای یک حسابدار حرفه‌ای، در جیب تو</h2>
-          <p class="text-sm sm:text-base text-sec">بدون شلوغی، بدون منوهای تو در تو و بدون نیاز به کامپیوتر و دستگاه‌های گران‌قیمت.</p>
+          <span id="bentoEyebrowEl" class="text-xs font-extrabold text-blue-600 tracking-wide">مهندسی‌شده برای سرعت بازار</span>
+          <h2 id="bentoTitleEl" class="text-2xl sm:text-4xl font-black mt-2 mb-3">همه ابزارهای یک حسابدار حرفه‌ای، در جیب تو</h2>
+          <p id="bentoSubtitleEl" class="text-sm sm:text-base text-sec">بدون شلوغی، بدون منوهای تو در تو و بدون نیاز به کامپیوتر و دستگاه‌های گران‌قیمت.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <div id="bentoCardsGrid" class="grid grid-cols-1 md:grid-cols-12 gap-5">
           <!-- Card 1 (7 cols) -->
           <div class="md:col-span-7 surface-card surface-card-hover rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
             <div>
@@ -675,14 +675,14 @@
       </div>
 
       <!-- SECTION 4: ANTI-SUBSCRIPTION PRICING + SUPPORT + FAQ -->
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="text-xs font-extrabold text-blue-600">شفاف، منصفانه و ضد اشتراک</span>
-          <h2 class="text-2xl sm:text-4xl font-black mt-2 mb-3">یک‌بار بخر، برای همیشه مالک باش</h2>
-          <p class="text-sm sm:text-base text-sec">برخلاف نرم‌افزارهای ابری که هر سال پول تمدید می‌گیرند، نسخه حرفه‌ای کارسا فقط یک‌بار پرداخت برای همیشه است.</p>
+      <div id="pricingSupportFaqWrap" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div id="pricingHeadEl" class="text-center max-w-2xl mx-auto mb-12">
+          <span id="pricingEyebrowEl" class="text-xs font-extrabold text-blue-600">شفاف، منصفانه و ضد اشتراک</span>
+          <h2 id="pricingTitleEl" class="text-2xl sm:text-4xl font-black mt-2 mb-3">یک‌بار بخر، برای همیشه مالک باش</h2>
+          <p id="pricingSubtitleEl" class="text-sm sm:text-base text-sec">برخلاف نرم‌افزارهای ابری که هر سال پول تمدید می‌گیرند، نسخه حرفه‌ای کارسا فقط یک‌بار پرداخت برای همیشه است.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        <div id="pricingCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
           <!-- Free Plan -->
           <div class="surface-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
             <div>
@@ -712,8 +712,8 @@
                   <h3 class="text-lg font-black">نسخه حرفه‌ای (Pro)</h3>
                   <span class="px-2.5 py-1 rounded-full bg-blue-600 text-white text-[11px] font-extrabold">پیشنهاد حرفه‌ای‌ها</span>
                 </div>
-                <div class="flex items-baseline gap-2.5 flex-wrap mb-1"><div id="proPriceWrap" class="text-3xl font-black kaarsa-gradient-text tabular-nums">۴۹۰,۰۰۰ <span class="text-sm text-mut font-bold">تومان</span></div><span id="proOldPriceEl" class="hidden text-sm text-mut line-through tabular-nums"></span></div>
-                <p id="proNoteEl" class="text-xs text-emerald-600 dark:text-emerald-400 font-extrabold mb-5">فقط یک‌بار برای همیشه • متصل به حساب کافه‌بازار</p>
+                <div class="text-3xl font-black kaarsa-gradient-text tabular-nums mb-1">۴۹۰,۰۰۰ <span class="text-sm text-mut font-bold">تومان</span></div>
+                <p class="text-xs text-emerald-600 dark:text-emerald-400 font-extrabold mb-5">فقط یک‌بار برای همیشه • متصل به حساب کافه‌بازار</p>
                 <ul class="space-y-3 text-sm text-sec">
                   <li class="flex gap-2.5"><span class="text-blue-600 font-black">✓</span><span>بکاپ رمزنگاری‌شده (.ksb) و انتقال ایمن به گوشی جدید</span></li>
                   <li class="flex gap-2.5"><span class="text-blue-600 font-black">✓</span><span>خروجی جامع اکسل ۴ شیت فارسی (.xlsx)</span></li>
@@ -730,12 +730,12 @@
         </div>
 
         <!-- Kaarsa Shopkeeper Support Strip -->
-        <div class="surface-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 mb-10">
+        <div id="supportStripEl" class="surface-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 mb-10">
           <div class="text-center sm:text-right">
-            <h3 class="text-base font-black">پشتیبانی و ارتباط با تیم کارسا</h3>
-            <p class="text-xs sm:text-sm text-sec mt-0.5">یادگیری کل برنامه کمتر از ۱۰ دقیقه است؛ هر سوالی درباره پرینتر یا بکاپ داشتید پاسخگوییم.</p>
+            <h3 id="supportTitleEl" class="text-base font-black">پشتیبانی و ارتباط با تیم کارسا</h3>
+            <p id="supportSubtitleEl" class="text-xs sm:text-sm text-sec mt-0.5">یادگیری کل برنامه کمتر از ۱۰ دقیقه است؛ هر سوالی درباره پرینتر یا بکاپ داشتید پاسخگوییم.</p>
           </div>
-          <div class="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+          <div id="supportBtnsEl" class="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
             <a href="https://rubika.ir/appster" target="_blank" rel="noopener noreferrer"
               class="px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/20 text-xs font-extrabold transition-colors">
               💬 پشتیبانی روبیکا
@@ -748,7 +748,7 @@
         </div>
 
         <!-- Crisp 4-Question FAQ Accordion -->
-        <div class="space-y-3">
+        <div id="faqSectionWrap" class="space-y-3">
           <h3 class="text-lg font-black mb-4">سوالات متداول</h3>
           <div id="faqContainer" class="space-y-3">
           <div class="faq-item surface-card rounded-2xl overflow-hidden">
@@ -807,18 +807,18 @@
             </div>
 
             <div class="flex-1">
-              <span class="inline-block px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-[11px] font-extrabold tracking-widest mb-3">
+              <span id="studioBadgeEl" class="inline-block px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-[11px] font-extrabold tracking-widest mb-3">
                 APPSTER STUDIO • PRODUCT 01
               </span>
-              <h2 class="text-2xl sm:text-4xl font-black leading-tight mb-3">
+              <h2 id="studioTitleEl" class="text-2xl sm:text-4xl font-black leading-tight mb-3">
                 طراحی و مهندسی‌شده توسط <span class="appster-gold-text">گروه توسعه‌دهندگان اپستر</span>
               </h2>
-              <p class="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl mb-6">
+              <p id="studioDescEl" class="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl mb-6">
                 ما ابزارهای موبایلی و تحت‌وب سریع، مدرن و بدون پیچیدگی اضافه برای کسب‌وکارهای ایرانی می‌سازیم.
               </p>
 
               <!-- Studio Action Row -->
-              <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+              <div id="studioLinksRow" class="flex flex-wrap items-center justify-center md:justify-start gap-3">
                 <a href="https://appster.ir" target="_blank" rel="noopener noreferrer"
                   class="px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 hover:border-amber-400/50 text-zinc-200 text-xs sm:text-sm font-bold transition-colors">
                   🌐 سایت رسمی اپستر
@@ -836,10 +836,10 @@
           </div>
 
           <!-- Ecosystem Discovery Shelf ("سایر محصولات استودیو اپستر") -->
-          <div class="pt-10 border-t border-white/10">
+          <div id="ecosystemWrap" class="pt-10 border-t border-white/10">
             <div class="flex items-center justify-between mb-6">
-              <h3 class="text-base sm:text-lg font-black text-white">سایر محصولات استودیو اپستر</h3>
-              <span class="text-xs text-zinc-500 font-semibold">اکوسیستم ابزارهای مالی و کاربردی</span>
+              <h3 id="ecosystemTitleEl" class="text-base sm:text-lg font-black text-white">سایر محصولات استودیو اپستر</h3>
+              <span id="ecosystemSubtitleEl" class="text-xs text-zinc-500 font-semibold">اکوسیستم ابزارهای مالی و کاربردی</span>
             </div>
 
             <div id="ecosystemGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -906,16 +906,16 @@
     <section id="view-academy" data-view="academy" class="hidden py-12 sm:py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-10">
-          <span class="text-xs font-extrabold text-blue-600">مستندات و آموزش ویدیویی آپارات</span>
-          <h1 class="text-2xl sm:text-4xl font-black mt-2 mb-3">مرکز آموزش <span class="kaarsa-gradient-text">کارسا</span></h1>
-          <p class="text-sm sm:text-base text-sec">ویدیوهای کوتاه ۱ تا ۳ دقیقه‌ای برای راه‌اندازی سریع مغازه، اتصال پرینتر بلوتوثی و تهیه بکاپ امن.</p>
+          <span id="academyEyebrowEl" class="text-xs font-extrabold text-blue-600">مستندات و آموزش ویدیویی آپارات</span>
+          <h1 id="academyTitleEl" class="text-2xl sm:text-4xl font-black mt-2 mb-3">مرکز آموزش <span class="kaarsa-gradient-text">کارسا</span></h1>
+          <p id="academySubtitleEl" class="text-sm sm:text-base text-sec">ویدیوهای کوتاه ۱ تا ۳ دقیقه‌ای برای راه‌اندازی سریع مغازه، اتصال پرینتر بلوتوثی و تهیه بکاپ امن.</p>
         </div>
 
         <!-- Search & Category Filter Pills -->
         <div class="surface-card rounded-3xl p-4 sm:p-5 mb-8 space-y-4">
           <input id="academySearch" type="search" placeholder="جستجو در آموزش‌ها (مثلاً پرینتر، بارکد، چک، اکسل)..."
             class="fintech-input w-full px-4 py-3 rounded-2xl text-sm font-medium" />
-          <div class="flex flex-wrap gap-2">
+          <div id="academyCatPills" class="flex flex-wrap gap-2">
             <button type="button" data-cat="all" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold btn-kaarsa">همه</button>
             <button type="button" data-cat="start" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold surface-subtle text-sec">شروع کار</button>
             <button type="button" data-cat="sales" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold surface-subtle text-sec">فاکتور و فروش</button>
@@ -932,8 +932,8 @@
         <div class="surface-card rounded-3xl p-6 sm:p-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div class="lg:col-span-7">
-              <h2 class="text-xl font-black mb-2">پرینترهای حرارتی بلوتوثی سازگار</h2>
-              <p class="text-xs sm:text-sm text-sec mb-5">کارسا با تمامی فیش‌پرینترهای استاندارد ESC/POS در عرض ۵۸ و ۸۰ میلی‌متر سازگار است:</p>
+              <h2 id="printersTitleEl" class="text-xl font-black mb-2">پرینترهای حرارتی بلوتوثی سازگار</h2>
+              <p id="printersSubtitleEl" class="text-xs sm:text-sm text-sec mb-5">کارسا با تمامی فیش‌پرینترهای استاندارد ESC/POS در عرض ۵۸ و ۸۰ میلی‌متر سازگار است:</p>
               <div class="overflow-x-auto">
                 <table class="w-full text-right text-xs sm:text-sm">
                   <thead>
@@ -955,7 +955,8 @@
             </div>
 
             <div class="lg:col-span-5 surface-subtle rounded-2xl p-5 space-y-4">
-              <h3 class="text-base font-black">راهنمای ۳ مرحله‌ای اتصال بلوتوث</h3>
+              <h3 id="pairingTitleEl" class="text-base font-black">راهنمای ۳ مرحله‌ای اتصال بلوتوث</h3>
+              <div id="pairingStepsEl" class="space-y-4">
               <div class="flex gap-3 text-xs sm:text-sm text-sec">
                 <span class="w-6 h-6 rounded-full bg-blue-600 text-white font-black flex items-center justify-center shrink-0 text-xs">۱</span>
                 <span>بلوتوث گوشی را روشن کنید و پرینتر را در تنظیمات اندروید با رمز <code class="font-bold text-blue-600">0000</code> یا <code class="font-bold text-blue-600">1234</code> جفت (Pair) کنید.</span>
@@ -967,6 +968,7 @@
               <div class="flex gap-3 text-xs sm:text-sm text-sec">
                 <span class="w-6 h-6 rounded-full bg-blue-600 text-white font-black flex items-center justify-center shrink-0 text-xs">۳</span>
                 <span>عرض کاغذ (۵۸ یا ۸۰ میلی‌متر) را انتخاب کنید؛ اتصال برای چاپ‌های بعدی خودکار ذخیره می‌شود.</span>
+              </div>
               </div>
             </div>
           </div>
@@ -980,9 +982,9 @@
     <section id="view-tools" data-view="tools" class="hidden py-12 sm:py-16">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-9">
-          <span class="text-xs font-extrabold text-blue-600">ابزارهای رایگان روزمره بازار</span>
-          <h1 class="text-2xl sm:text-4xl font-black mt-2 mb-3">محاسبه‌گرهای <span class="kaarsa-gradient-text">سود و چک صیادی</span></h1>
-          <p class="text-sm sm:text-base text-sec">دقیق، سریع و بدون ارسال داده — مستقیماً روی مرورگر گوشی شما.</p>
+          <span id="toolsEyebrowEl" class="text-xs font-extrabold text-blue-600">ابزارهای رایگان روزمره بازار</span>
+          <h1 id="toolsTitleEl" class="text-2xl sm:text-4xl font-black mt-2 mb-3">محاسبه‌گرهای <span class="kaarsa-gradient-text">سود و چک صیادی</span></h1>
+          <p id="toolsSubtitleEl" class="text-sm sm:text-base text-sec">دقیق، سریع و بدون ارسال داده — مستقیماً روی مرورگر گوشی شما.</p>
         </div>
 
         <div class="surface-card rounded-3xl p-4 sm:p-7">
@@ -1087,12 +1089,12 @@
             <div class="flex items-center gap-3 text-center sm:text-right">
               <img class="kaarsa-logo-img w-9 h-9 object-contain shrink-0" alt="کارسا" />
               <div>
-                <div class="text-sm font-black">می‌خواهی همه چک‌ها و سود ضدتورم مغازه‌ات خودکار محاسبه شود؟</div>
-                <div class="text-xs text-sec mt-0.5">اپلیکیشن کارسا را رایگان نصب کن و همیشه آفلاین در جیب داشته باش.</div>
+                <div id="toolsCtaTitleEl" class="text-sm font-black">می‌خواهی همه چک‌ها و سود ضدتورم مغازه‌ات خودکار محاسبه شود؟</div>
+                <div id="toolsCtaSubEl" class="text-xs text-sec mt-0.5">اپلیکیشن کارسا را رایگان نصب کن و همیشه آفلاین در جیب داشته باش.</div>
               </div>
             </div>
             <a href="https://cafebazaar.ir/app/ir.appster.kaarsa" target="_blank" rel="noopener noreferrer"
-              class="btn-kaarsa px-5 py-2.5 rounded-xl text-xs font-extrabold shrink-0">
+              id="toolsCtaBtnEl" class="btn-kaarsa px-5 py-2.5 rounded-xl text-xs font-extrabold shrink-0">
               نصب رایگان از بازار
             </a>
           </div>
@@ -1112,12 +1114,12 @@
           <span class="text-slate-300 dark:text-slate-700">×</span>
           <img class="appster-logo-img w-9 h-9 rounded-full object-cover ring-1 ring-amber-500/40" alt="اپستر" />
           <div>
-            <div class="text-sm font-black">کارسا • محصولی از گروه توسعه‌دهندگان اپستر</div>
-            <div class="text-xs text-mut mt-0.5">© ۱۴۰۵ تمامی حقوق برای استودیو اپستر محفوظ است.</div>
+            <div id="footerTitleEl" class="text-sm font-black">کارسا • محصولی از گروه توسعه‌دهندگان اپستر</div>
+            <div id="footerCopyEl" class="text-xs text-mut mt-0.5">© ۱۴۰۵ تمامی حقوق برای استودیو اپستر محفوظ است.</div>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-bold text-sec">
+        <div id="footerLinksEl" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-bold text-sec">
           <button type="button" data-view-target="home" class="hover:text-blue-600">معرفی محصول</button>
           <button type="button" data-view-target="academy" class="hover:text-blue-600">مرکز آموزش</button>
           <button type="button" data-view-target="tools" class="hover:text-blue-600">ابزارهای رایگان</button>
@@ -1136,12 +1138,12 @@
       <div class="flex items-center gap-2.5">
         <img class="kaarsa-logo-img w-8 h-8 object-contain" alt="کارسا" />
         <div>
-          <div class="text-xs font-black leading-none">کارسا</div>
-          <div class="text-[10px] text-mut font-semibold mt-0.5">۱۰۰٪ آفلاین • بدون اشتراک</div>
+          <div id="dockTitleEl" class="text-xs font-black leading-none">کارسا</div>
+          <div id="dockSubEl" class="text-[10px] text-mut font-semibold mt-0.5">۱۰۰٪ آفلاین • بدون اشتراک</div>
         </div>
       </div>
       <a href="https://cafebazaar.ir/app/ir.appster.kaarsa" target="_blank" rel="noopener noreferrer"
-        class="btn-kaarsa px-4 py-2 rounded-xl text-xs font-extrabold shrink-0">
+        id="dockCtaEl" class="btn-kaarsa px-4 py-2 rounded-xl text-xs font-extrabold shrink-0">
         نصب رایگان از بازار
       </a>
     </div>
@@ -1501,8 +1503,9 @@
 
         videoGrid.innerHTML = filtered.map((t) => `
           <div class="surface-card surface-card-hover rounded-3xl overflow-hidden cursor-pointer video-card" data-vt="${t.title}" data-vd="${t.desc}">
-            <div class="aspect-video bg-slate-900 flex items-center justify-center relative">
-              <div class="w-12 h-12 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white">▶</div>
+            <div class="aspect-video bg-slate-900 flex items-center justify-center relative overflow-hidden">
+              ${t.thumbnailUrl ? `<img src="${escHtml(t.thumbnailUrl)}" alt="${escHtml(t.title)}" class="absolute inset-0 w-full h-full object-cover opacity-75" loading="lazy" />` : ''}
+              <div class="relative z-10 w-12 h-12 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white">▶</div>
               <span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-black/70 text-white text-[10px] font-bold tabular-nums">${t.dur}</span>
               <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-lg bg-blue-600 text-white text-[10px] font-bold">آپارات</span>
             </div>
@@ -1516,9 +1519,7 @@
         videoGrid.querySelectorAll('.video-card').forEach((card, idx) => {
           card.addEventListener('click', () => {
             const item = filtered[idx] || {};
-            const title = item.title || card.getAttribute('data-vt');
-            const desc = item.desc || card.getAttribute('data-vd');
-            document.getElementById('videoModalTitle').textContent = title;
+            document.getElementById('videoModalTitle').textContent = item.title || card.getAttribute('data-vt');
             const player = document.getElementById('videoModalPlayer');
             const hash = extractAparatHash(item.aparatUrl || '');
             if (hash) {
@@ -1529,7 +1530,7 @@
               player.innerHTML = `
                 <div class="w-14 h-14 rounded-full bg-blue-600/30 border border-blue-400/50 flex items-center justify-center text-xl mb-3">▶</div>
                 <div class="text-sm font-black mb-1">پخش‌کننده مستقیم آپارات (Aparat Embed)</div>
-                <p class="text-xs text-slate-300 max-w-sm leading-relaxed">${escHtml(desc)} — به‌محض ثبت لینک ویدیوی آپارات در پنل مدیریت کارسا، پخش مستقیم اینجا فعال می‌شود.</p>
+                <p class="text-xs text-slate-300 max-w-sm leading-relaxed">${escHtml(item.desc || '')}</p>
               `;
             }
             videoModal.classList.remove('hidden');
@@ -1758,7 +1759,7 @@
       });
 
       // ----------------------------------------------------------------------
-      // 8. DYNAMIC CMS HYDRATION FROM data.json (FOR ANDROID ADMIN APP)
+      // 8. FULL-CMS HYDRATION ENGINE (SCHEMA V4 — HEADER TO FOOTER CONTROL)
       // ----------------------------------------------------------------------
       function escHtml(s) {
         return String(s ?? '')
@@ -1779,6 +1780,12 @@
         return '';
       }
 
+      function bindViewSwitchers() {
+        document.querySelectorAll('[data-view-target]').forEach((el) => {
+          el.onclick = () => switchView(el.getAttribute('data-view-target'));
+        });
+      }
+
       function bindFaqButtons() {
         document.querySelectorAll('#faqContainer .faq-btn').forEach((btn) => {
           btn.onclick = () => {
@@ -1791,48 +1798,81 @@
         });
       }
 
-      function hydrateFromData(data) {
-        if (!data || typeof data !== 'object') return;
-        const s = data.site || {};
-        const st = data.studio || {};
+      let dockEnabled = true;
 
-        if (s.version) {
-          const vEl = document.getElementById('phoneVersionBadge');
-          if (vEl) vEl.textContent = `نسخه ${s.version}`;
-        }
+      function hydrateFullCms(d) {
+        if (!d || typeof d !== 'object') return;
+        const sec = d.sections || {};
 
-        if (s.bazaarUrl) {
-          document.querySelectorAll('a[href*="cafebazaar.ir/app/"]').forEach((a) => { a.href = s.bazaarUrl; });
-        }
-        if (s.supportUrl) {
-          document.querySelectorAll('a[href*="rubika.ir/"]').forEach((a) => { a.href = s.supportUrl; });
-        }
-        if (s.kaarsaInstagramUrl) {
-          document.querySelectorAll('a[href*="instagram.com/kaarsa"]').forEach((a) => {
-            a.href = s.kaarsaInstagramUrl;
-            if (s.kaarsaInstagramHandle) a.textContent = `📸 اینستاگرام کارسا (${s.kaarsaInstagramHandle})`;
-          });
-        }
-        if (st.websiteUrl) {
-          document.querySelectorAll('a[href*="appster.ir"]').forEach((a) => { a.href = st.websiteUrl; });
-        }
-        if (st.instagramUrl) {
-          document.querySelectorAll('a[href*="instagram.com/appster"]').forEach((a) => {
-            a.href = st.instagramUrl;
-            if (st.instagramHandle) a.textContent = `📸 اینستاگرام اپستر (${st.instagramHandle})`;
-          });
-        }
-        if (st.telegramUrl) {
-          document.querySelectorAll('a[href*="t.me/"]').forEach((a) => {
-            a.href = st.telegramUrl;
-            if (st.telegramHandle) a.textContent = `✈️ سفارش طراحی اپلیکیشن و سایت در تلگرام (${st.telegramHandle})`;
-          });
+        // 0. Site Meta & Default Theme
+        if (d.site) {
+          if (d.site.title) document.title = d.site.title;
+          const descMeta = document.querySelector('meta[name="description"]');
+          if (descMeta && d.site.description) descMeta.setAttribute('content', d.site.description);
+          try {
+            if (!localStorage.getItem('kaarsa_fintech_theme') && (d.site.defaultTheme === 'dark' || d.site.defaultTheme === 'light')) {
+              applyTheme(d.site.defaultTheme);
+            }
+          } catch (_) {}
         }
 
-        // Dynamic Promo Banner (only shown if enabled in data.json)
-        const promo = data.promoBanner;
+        // 1. Section Visibility Switches
+        const toggleEl = (id, show) => {
+          const el = document.getElementById(id);
+          if (el && show === false) el.classList.add('hidden');
+          else if (el && show === true) el.classList.remove('hidden');
+        };
+        toggleEl('heroDemoColumn', sec.showHeroDemo);
+        toggleEl('antiInflationBand', sec.showShockBand);
+        toggleEl('bentoSection', sec.showBento);
+        toggleEl('pricingHeadEl', sec.showPricing);
+        toggleEl('pricingCardsGrid', sec.showPricing);
+        toggleEl('supportStripEl', sec.showSupport);
+        toggleEl('faqSectionWrap', sec.showFaq);
+        toggleEl('appsterStudioSection', sec.showStudio);
+        toggleEl('ecosystemWrap', sec.showEcosystem);
+        if (sec.showFloatingDock === false) {
+          dockEnabled = false;
+          floatingDock.classList.add('hidden');
+        }
+
+        // 2. Header & Menus
+        if (d.header) {
+          const h = d.header;
+          if (h.brandName) document.getElementById('hdrBrandName').textContent = h.brandName;
+          if (h.brandSub) document.getElementById('hdrBrandSub').textContent = h.brandSub;
+          if (h.logoUrl) {
+            document.querySelectorAll('.kaarsa-logo-img').forEach((img) => { img.src = h.logoUrl; });
+          }
+          if (h.ctaText) document.getElementById('hdrCtaText').textContent = h.ctaText;
+          if (h.ctaUrl) document.getElementById('hdrCtaLink').href = h.ctaUrl;
+
+          if (Array.isArray(h.menus) && h.menus.length) {
+            const deskNav = document.getElementById('desktopNavMenus');
+            const mobNav = document.getElementById('mobileMenu');
+            const visMenus = h.menus.filter((m) => m.visible !== false);
+            const extras = Array.isArray(h.extraLinks) ? h.extraLinks.filter((x) => x.label && x.url) : [];
+
+            if (deskNav) {
+              deskNav.innerHTML =
+                visMenus.map((m) => `<button type="button" data-view-target="${escHtml(m.id)}" class="nav-tab-btn px-4 py-2 rounded-xl text-sm font-bold transition-all">${escHtml(m.label)}</button>`).join('') +
+                extras.map((x) => `<a href="${escHtml(x.url)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-sm font-bold text-sec hover:text-blue-600 transition-all">${escHtml(x.label)}</a>`).join('');
+            }
+            if (mobNav) {
+              mobNav.innerHTML =
+                visMenus.map((m) => `<button type="button" data-view-target="${escHtml(m.id)}" class="w-full text-right px-4 py-3 rounded-xl surface-subtle text-sm font-bold">${escHtml(m.label)}</button>`).join('') +
+                extras.map((x) => `<a href="${escHtml(x.url)}" target="_blank" rel="noopener noreferrer" class="block w-full text-right px-4 py-3 rounded-xl surface-subtle text-sm font-bold">${escHtml(x.label)}</a>`).join('') +
+                `<a href="${escHtml(h.ctaUrl || 'https://cafebazaar.ir/app/ir.appster.kaarsa')}" target="_blank" rel="noopener noreferrer" class="btn-kaarsa flex items-center justify-center w-full py-3 rounded-xl text-sm font-extrabold mt-2">${escHtml(h.ctaText || 'نصب رایگان از کافه‌بازار')}</a>`;
+            }
+            bindViewSwitchers();
+            switchView('home');
+          }
+        }
+
+        // 3. Promo Banner
+        const promo = d.promoBanner;
         const promoWrap = document.getElementById('promoBanner');
-        if (promoWrap && promo && promo.enabled) {
+        if (promoWrap && promo && (promo.enabled || sec.showPromoBanner)) {
           const endTs = promo.endDate ? new Date(promo.endDate).getTime() : 0;
           if (!endTs || endTs > Date.now()) {
             promoWrap.classList.remove('hidden');
@@ -1840,95 +1880,239 @@
             document.getElementById('promoText').textContent = promo.text || '';
             const cta = document.getElementById('promoCta');
             cta.textContent = promo.ctaText || 'دریافت';
-            cta.href = promo.ctaUrl || s.bazaarUrl || 'https://cafebazaar.ir/app/ir.appster.kaarsa';
+            cta.href = promo.ctaUrl || (d.site && d.site.bazaarUrl) || 'https://cafebazaar.ir/app/ir.appster.kaarsa';
             const cdEl = document.getElementById('promoCountdown');
             if (endTs && cdEl) {
               cdEl.classList.remove('hidden');
               const tick = () => {
                 const diff = endTs - Date.now();
                 if (diff <= 0) { promoWrap.classList.add('hidden'); return; }
-                const d = Math.floor(diff / 86400000);
-                const h = Math.floor((diff % 86400000) / 3600000);
-                const m = Math.floor((diff % 3600000) / 60000);
-                const sec = Math.floor((diff % 60000) / 1000);
-                cdEl.textContent = `${toFa(d)}d ${toFa(String(h).padStart(2,'0'))}:${toFa(String(m).padStart(2,'0'))}:${toFa(String(sec).padStart(2,'0'))}`;
+                const dd = Math.floor(diff / 86400000);
+                const hh = Math.floor((diff % 86400000) / 3600000);
+                const mm = Math.floor((diff % 3600000) / 60000);
+                const ss = Math.floor((diff % 60000) / 1000);
+                cdEl.textContent = `${toFa(dd)}d ${toFa(String(hh).padStart(2, '0'))}:${toFa(String(mm).padStart(2, '0'))}:${toFa(String(ss).padStart(2, '0'))}`;
               };
               tick();
               setInterval(tick, 1000);
             }
           }
+        } else if (promoWrap) {
+          promoWrap.classList.add('hidden');
         }
 
-        // Dynamic Pricing
-        if (data.pricing) {
-          const pWrap = document.getElementById('proPriceWrap');
-          if (pWrap && data.pricing.proPrice) {
-            pWrap.innerHTML = `${escHtml(data.pricing.proPrice)} <span class="text-sm text-mut font-bold">${escHtml(data.pricing.currency || 'تومان')}</span>`;
+        // 4. Hero & Phone Demo
+        if (d.hero) {
+          const hr = d.hero;
+          if (hr.makerPrefix || hr.makerStudioName) {
+            document.getElementById('heroMakerText').innerHTML = `${escHtml(hr.makerPrefix || '')} <strong class="text-amber-600 dark:text-amber-400">${escHtml(hr.makerStudioName || '')}</strong>`;
           }
-          const oldP = document.getElementById('proOldPriceEl');
-          if (oldP) {
-            if (data.pricing.proOldPrice) {
-              oldP.textContent = `${data.pricing.proOldPrice} ${data.pricing.currency || 'تومان'}`;
-              oldP.classList.remove('hidden');
-            } else {
-              oldP.classList.add('hidden');
-            }
+          if (hr.titleMain || hr.titleAccent) {
+            document.getElementById('heroTitleEl').innerHTML = `${escHtml(hr.titleMain || '')} <span class="kaarsa-gradient-text block sm:inline">${escHtml(hr.titleAccent || '')}</span>`;
           }
-          const noteEl = document.getElementById('proNoteEl');
-          if (noteEl && data.pricing.note) noteEl.textContent = data.pricing.note;
-        }
-
-        // Dynamic Tutorials (Aparat)
-        if (Array.isArray(data.tutorials) && data.tutorials.length) {
-          tutorials = data.tutorials;
-          renderTutorials();
-        }
-
-        // Dynamic Printers Table
-        if (Array.isArray(data.printers) && data.printers.length) {
-          const tb = document.getElementById('printersTableBody');
-          if (tb) {
-            tb.innerHTML = data.printers.map((p) => `
-              <tr>
-                <td class="py-2.5 px-2 font-bold">${escHtml(p.brand)}</td>
-                <td class="py-2.5 px-2">${escHtml(p.width)}</td>
-                <td class="py-2.5 px-2 text-emerald-600 dark:text-emerald-400 font-bold">${escHtml(p.status || '✓ کامل')}</td>
-              </tr>
-            `).join('');
+          if (hr.subtitle) document.getElementById('heroSubtitleEl').textContent = hr.subtitle;
+          const pCta = document.getElementById('heroPrimaryCta');
+          if (pCta) {
+            if (hr.primaryCtaUrl) pCta.href = hr.primaryCtaUrl;
+            const span = pCta.querySelector('span');
+            if (span && hr.primaryCtaText) span.textContent = hr.primaryCtaText;
+          }
+          if (hr.secondaryCtaText) document.getElementById('heroSecondaryCtaText').textContent = hr.secondaryCtaText;
+          if (Array.isArray(hr.trustItems) && hr.trustItems.length) {
+            const dotColors = ['bg-emerald-500', 'bg-blue-500', 'bg-cyan-500', 'bg-amber-500'];
+            document.getElementById('heroTrustStrip').innerHTML = hr.trustItems.map((it, idx) =>
+              `<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full ${dotColors[idx % dotColors.length]}"></span>${escHtml(it)}</span>`
+            ).join('');
+          }
+          if (hr.demoShopName) document.getElementById('demoShopNameEl').textContent = hr.demoShopName;
+          if (hr.demoSubLabel) document.getElementById('demoSubLabelEl').textContent = hr.demoSubLabel;
+          if (hr.demoVersionBadge) document.getElementById('phoneVersionBadge').textContent = hr.demoVersionBadge;
+          if (Number.isFinite(Number(hr.demoSales)) && Number(hr.demoSales) > 0) {
+            dSales = Number(hr.demoSales);
+            document.getElementById('demoSalesVal').textContent = fmtNum(dSales);
+          }
+          if (Number.isFinite(Number(hr.demoRealProfit))) {
+            dReal = Number(hr.demoRealProfit);
+            document.getElementById('demoRealProfitVal').textContent = fmtNum(dReal);
+          }
+          if (Number.isFinite(Number(hr.demoReserve))) {
+            dReserve = Number(hr.demoReserve);
+            document.getElementById('demoReserveVal').textContent = fmtToman(dReserve);
+          }
+          if (Number.isFinite(Number(hr.demoCount)) && Number(hr.demoCount) > 0) {
+            dCount = Number(hr.demoCount);
+            document.getElementById('demoCountBadge').textContent = `${toFa(dCount)} فاکتور امروز`;
           }
         }
 
-        // Dynamic FAQs
-        if (Array.isArray(data.faqs) && data.faqs.length) {
-          const fc = document.getElementById('faqContainer');
-          if (fc) {
-            fc.innerHTML = data.faqs.map((f) => `
-              <div class="faq-item surface-card rounded-2xl overflow-hidden">
-                <button type="button" class="faq-btn w-full px-5 py-4 text-right flex items-center justify-between text-sm font-extrabold">
-                  <span>${escHtml(f.q)}</span>
-                  <span class="faq-icon text-blue-600 text-lg transition-transform">+</span>
-                </button>
-                <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-sec leading-relaxed">${escHtml(f.a)}</div>
+        // 5. Shock Band
+        if (d.shockBand) {
+          const sb = d.shockBand;
+          if (sb.badge) document.getElementById('shockBadgeEl').textContent = sb.badge;
+          if (sb.titleMain || sb.titleAccent) {
+            document.getElementById('shockTitleEl').innerHTML = `${escHtml(sb.titleMain || '')} <span class="text-cyan-400">${escHtml(sb.titleAccent || '')}</span> ${escHtml(sb.titleSuffix || '')}`;
+          }
+          if (sb.subtitle) document.getElementById('shockSubtitleEl').textContent = sb.subtitle;
+          if (sb.defaultOldBuy) simOld.value = sb.defaultOldBuy;
+          if (sb.defaultNewBuy) simNew.value = sb.defaultNewBuy;
+          if (sb.defaultSell) simSell.value = sb.defaultSell;
+          updateShockSimulator();
+
+          if (Array.isArray(sb.offlineSteps) && sb.offlineSteps.length) {
+            const colors = ['bg-blue-500/15 text-blue-400', 'bg-cyan-500/15 text-cyan-400', 'bg-emerald-500/15 text-emerald-400'];
+            document.getElementById('shockOfflineSteps').innerHTML = sb.offlineSteps.map((st, idx) => `
+              <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl ${colors[idx % colors.length]} flex items-center justify-center font-black shrink-0">${escHtml(st.num || toFa(idx + 1))}</div>
+                <div>
+                  <div class="text-sm font-extrabold text-white">${escHtml(st.title)}</div>
+                  <div class="text-xs text-slate-400 mt-0.5">${escHtml(st.desc)}</div>
+                </div>
               </div>
             `).join('');
-            bindFaqButtons();
           }
         }
 
-        // Dynamic Ecosystem Shelf
-        if (Array.isArray(data.ecosystem) && data.ecosystem.length) {
-          const eg = document.getElementById('ecosystemGrid');
-          if (eg) {
-            eg.innerHTML = data.ecosystem.map((p) => {
+        // 6. Bento Grid
+        if (d.bento) {
+          const bt = d.bento;
+          if (bt.eyebrow) document.getElementById('bentoEyebrowEl').textContent = bt.eyebrow;
+          if (bt.title) document.getElementById('bentoTitleEl').textContent = bt.title;
+          if (bt.subtitle) document.getElementById('bentoSubtitleEl').textContent = bt.subtitle;
+          if (Array.isArray(bt.cards) && bt.cards.length) {
+            const spans = ['md:col-span-7', 'md:col-span-5', 'md:col-span-5', 'md:col-span-7'];
+            const badges = [
+              'bg-blue-500/10 text-blue-600',
+              'bg-cyan-500/10 text-cyan-600',
+              'bg-emerald-500/10 text-emerald-600',
+              'bg-indigo-500/10 text-indigo-600'
+            ];
+            document.getElementById('bentoCardsGrid').innerHTML = bt.cards.map((c, idx) => {
+              const span = spans[idx % 4];
+              const isWide = span === 'md:col-span-7';
+              const chipsHtml = Array.isArray(c.chips) && c.chips.length
+                ? `<div class="mt-6 pt-5 border-t border-slate-200/60 dark:border-white/10 flex flex-wrap gap-2 text-xs font-bold text-sec">${c.chips.map((ch) => `<span class="px-3 py-1.5 rounded-xl surface-subtle">${escHtml(ch)}</span>`).join('')}</div>`
+                : '';
+              return `
+                <div class="${span} surface-card surface-card-hover rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                  <div>
+                    <span class="inline-block px-3 py-1 rounded-full ${badges[idx % 4]} text-xs font-extrabold mb-4">${escHtml(c.badge)}</span>
+                    <h3 class="${isWide ? 'text-xl sm:text-2xl' : 'text-xl'} font-black mb-2.5">${escHtml(c.title)}</h3>
+                    <p class="text-sm text-sec leading-relaxed ${isWide ? 'max-w-xl' : ''}">${escHtml(c.desc)}</p>
+                  </div>
+                  ${chipsHtml}
+                </div>
+              `;
+            }).join('');
+          }
+        }
+
+        // 7. Pricing
+        if (d.pricing) {
+          const pr = d.pricing;
+          if (pr.eyebrow) document.getElementById('pricingEyebrowEl').textContent = pr.eyebrow;
+          if (pr.title) document.getElementById('pricingTitleEl').textContent = pr.title;
+          if (pr.subtitle) document.getElementById('pricingSubtitleEl').textContent = pr.subtitle;
+          if (pr.free && pr.pro) {
+            const f = pr.free;
+            const p = pr.pro;
+            document.getElementById('pricingCardsGrid').innerHTML = `
+              <div class="surface-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-lg font-black">${escHtml(f.title)}</h3>
+                    <span class="px-3 py-1 rounded-full surface-subtle text-xs font-bold">${escHtml(f.badge)}</span>
+                  </div>
+                  <div class="text-3xl font-black tabular-nums mb-5">${escHtml(f.price)} <span class="text-sm text-mut font-bold">${escHtml(f.unit || 'تومان')}</span></div>
+                  <ul class="space-y-3 text-sm text-sec">
+                    ${(f.features || []).map((ft) => `<li class="flex gap-2.5"><span class="text-emerald-500 font-black">✓</span><span>${escHtml(ft)}</span></li>`).join('')}
+                  </ul>
+                </div>
+                <a href="${escHtml(f.ctaUrl || 'https://cafebazaar.ir/app/ir.appster.kaarsa')}" target="_blank" rel="noopener noreferrer"
+                  class="mt-8 block w-full py-3.5 rounded-2xl surface-subtle hover:border-blue-500 text-center text-sm font-extrabold transition-colors">${escHtml(f.ctaText)}</a>
+              </div>
+              <div class="rounded-3xl p-[2px] bg-gradient-to-br from-blue-600 via-cyan-500 to-blue-700 shadow-2xl shadow-blue-600/15">
+                <div class="surface-card rounded-[22px] p-6 sm:p-8 h-full flex flex-col justify-between border-0">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <h3 class="text-lg font-black">${escHtml(p.title)}</h3>
+                      <span class="px-2.5 py-1 rounded-full bg-blue-600 text-white text-[11px] font-extrabold">${escHtml(p.badge)}</span>
+                    </div>
+                    <div class="flex items-baseline gap-2.5 flex-wrap mb-1">
+                      <div class="text-3xl font-black kaarsa-gradient-text tabular-nums">${escHtml(p.price)} <span class="text-sm text-mut font-bold">${escHtml(p.unit || 'تومان')}</span></div>
+                      ${p.oldPrice ? `<span class="text-sm text-mut line-through tabular-nums">${escHtml(p.oldPrice)} ${escHtml(p.unit || 'تومان')}</span>` : ''}
+                    </div>
+                    <p class="text-xs text-emerald-600 dark:text-emerald-400 font-extrabold mb-5">${escHtml(p.note)}</p>
+                    <ul class="space-y-3 text-sm text-sec">
+                      ${(p.features || []).map((ft) => `<li class="flex gap-2.5"><span class="text-blue-600 font-black">✓</span><span>${escHtml(ft)}</span></li>`).join('')}
+                    </ul>
+                  </div>
+                  <a href="${escHtml(p.ctaUrl || 'https://cafebazaar.ir/app/ir.appster.kaarsa')}" target="_blank" rel="noopener noreferrer"
+                    class="mt-8 btn-kaarsa block w-full py-3.5 rounded-2xl text-center text-sm font-extrabold">${escHtml(p.ctaText)}</a>
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        // 8. Support Strip
+        if (d.support) {
+          const sp = d.support;
+          if (sp.title) document.getElementById('supportTitleEl').textContent = sp.title;
+          if (sp.subtitle) document.getElementById('supportSubtitleEl').textContent = sp.subtitle;
+          const sbEl = document.getElementById('supportBtnsEl');
+          if (sbEl) {
+            sbEl.innerHTML =
+              (sp.primaryLabel && sp.primaryUrl ? `<a href="${escHtml(sp.primaryUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/20 text-xs font-extrabold transition-colors">${escHtml(sp.primaryLabel)}</a>` : '') +
+              (sp.secondaryLabel && sp.secondaryUrl ? `<a href="${escHtml(sp.secondaryUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-700 dark:text-blue-400 hover:bg-blue-500/20 text-xs font-extrabold transition-colors">${escHtml(sp.secondaryLabel)}</a>` : '');
+          }
+        }
+
+        // 9. FAQs
+        if (Array.isArray(d.faqs)) {
+          document.getElementById('faqContainer').innerHTML = d.faqs.map((f) => `
+            <div class="faq-item surface-card rounded-2xl overflow-hidden">
+              <button type="button" class="faq-btn w-full px-5 py-4 text-right flex items-center justify-between text-sm font-extrabold">
+                <span>${escHtml(f.q)}</span>
+                <span class="faq-icon text-blue-600 text-lg transition-transform">+</span>
+              </button>
+              <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-sec leading-relaxed">${escHtml(f.a)}</div>
+            </div>
+          `).join('');
+          bindFaqButtons();
+        }
+
+        // 10. Appster Studio & Ecosystem Apps
+        if (d.studio) {
+          const st = d.studio;
+          if (st.logoUrl) {
+            document.querySelectorAll('.appster-logo-img').forEach((img) => { img.src = st.logoUrl; });
+          }
+          if (st.badge) document.getElementById('studioBadgeEl').textContent = st.badge;
+          if (st.titleMain || st.titleAccent) {
+            document.getElementById('studioTitleEl').innerHTML = `${escHtml(st.titleMain || '')} <span class="appster-gold-text">${escHtml(st.titleAccent || '')}</span>`;
+          }
+          if (st.description) document.getElementById('studioDescEl').textContent = st.description;
+          if (Array.isArray(st.links)) {
+            document.getElementById('studioLinksRow').innerHTML = st.links.map((lk) => {
+              const cls = lk.style === 'gold'
+                ? 'btn-appster-gold px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black'
+                : 'px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 hover:border-amber-400/50 text-zinc-200 text-xs sm:text-sm font-bold transition-colors';
+              return `<a href="${escHtml(lk.url)}" target="_blank" rel="noopener noreferrer" class="${cls}">${escHtml(lk.label)}</a>`;
+            }).join('');
+          }
+          if (st.ecosystemTitle) document.getElementById('ecosystemTitleEl').textContent = st.ecosystemTitle;
+          if (st.ecosystemSubtitle) document.getElementById('ecosystemSubtitleEl').textContent = st.ecosystemSubtitle;
+          if (Array.isArray(st.ecosystem)) {
+            document.getElementById('ecosystemGrid').innerHTML = st.ecosystem.map((p) => {
               const isCur = p.status === 'current';
-              const iconHtml = p.iconType === 'kaarsa'
-                ? `<img src="assets/kaarsa_logo.webp" onerror="this.onerror=null;this.src='${KAARSA_LOGO_URI}'" class="w-9 h-9 object-contain bg-white rounded-xl p-1" alt="${escHtml(p.name)}" />`
-                : `<div class="w-9 h-9 rounded-xl ${p.iconColor === 'amber' ? 'bg-amber-500/15 border border-amber-400/30 text-amber-400' : 'bg-blue-500/15 border border-blue-400/30 text-blue-400'} flex items-center justify-center font-black text-sm">${escHtml(p.iconLetter || p.name.slice(0,1))}</div>`;
+              const iconHtml = (p.iconType === 'image' && p.imageUrl)
+                ? `<img src="${escHtml(p.imageUrl)}" class="w-9 h-9 object-contain bg-white rounded-xl p-1" alt="${escHtml(p.name)}" />`
+                : `<div class="w-9 h-9 rounded-xl ${p.iconColor === 'amber' ? 'bg-amber-500/15 border border-amber-400/30 text-amber-400' : (p.iconColor === 'emerald' ? 'bg-emerald-500/15 border border-emerald-400/30 text-emerald-400' : 'bg-blue-500/15 border border-blue-400/30 text-blue-400')} flex items-center justify-center font-black text-sm">${escHtml(p.iconLetter || (p.name || 'ا').slice(0, 1))}</div>`;
               const badgeCls = isCur
                 ? 'bg-emerald-500/15 text-emerald-400'
                 : (p.status === 'soon' ? 'bg-amber-500/15 text-amber-300' : 'bg-white/10 text-zinc-300');
               const footerHtml = p.url
-                ? `<a href="${escHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-400 hover:underline"><span>${escHtml(p.footerText || 'مشاهده در کافه‌بازار')}</span><span>←</span></a>`
+                ? `<a href="${escHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-400 hover:underline"><span>${escHtml(p.footerText || 'مشاهده')}</span><span>←</span></a>`
                 : `<div class="mt-5 text-xs ${isCur ? 'font-bold text-cyan-400' : 'font-semibold text-zinc-500'}">${escHtml(p.footerText || '')}</div>`;
               return `
                 <div class="rounded-2xl ${isCur ? 'bg-white/[0.04] border border-amber-400/35' : 'bg-white/[0.03] border border-white/10 hover:border-amber-400/30'} p-5 flex flex-col justify-between transition-all hover:-translate-y-1">
@@ -1949,11 +2133,109 @@
             }).join('');
           }
         }
+
+        // 11. Academy (Categories, Tutorials, Printers, Pairing Steps)
+        if (d.academy) {
+          const ac = d.academy;
+          if (ac.eyebrow) document.getElementById('academyEyebrowEl').textContent = ac.eyebrow;
+          if (ac.titleMain || ac.titleAccent) {
+            document.getElementById('academyTitleEl').innerHTML = `${escHtml(ac.titleMain || '')} <span class="kaarsa-gradient-text">${escHtml(ac.titleAccent || '')}</span>`;
+          }
+          if (ac.subtitle) document.getElementById('academySubtitleEl').textContent = ac.subtitle;
+
+          if (Array.isArray(ac.categories) && ac.categories.length) {
+            const pills = document.getElementById('academyCatPills');
+            pills.innerHTML = ac.categories.map((c, i) => `
+              <button type="button" data-cat="${escHtml(c.id)}" class="cat-btn px-3.5 py-1.5 rounded-full text-xs ${i === 0 ? 'font-extrabold btn-kaarsa' : 'font-bold surface-subtle text-sec'}">${escHtml(c.label)}</button>
+            `).join('');
+            activeCat = ac.categories[0].id || 'all';
+            pills.querySelectorAll('.cat-btn').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                activeCat = btn.getAttribute('data-cat');
+                pills.querySelectorAll('.cat-btn').forEach((b) => {
+                  b.className = b === btn
+                    ? 'cat-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold btn-kaarsa'
+                    : 'cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold surface-subtle text-sec';
+                });
+                renderTutorials();
+              });
+            });
+          }
+
+          if (Array.isArray(ac.tutorials)) {
+            tutorials = ac.tutorials;
+            renderTutorials();
+          }
+
+          if (ac.printersTitle) document.getElementById('printersTitleEl').textContent = ac.printersTitle;
+          if (ac.printersSubtitle) document.getElementById('printersSubtitleEl').textContent = ac.printersSubtitle;
+          if (Array.isArray(ac.printers)) {
+            document.getElementById('printersTableBody').innerHTML = ac.printers.map((p) => `
+              <tr>
+                <td class="py-2.5 px-2 font-bold">${escHtml(p.brand)}</td>
+                <td class="py-2.5 px-2">${escHtml(p.width)}</td>
+                <td class="py-2.5 px-2 text-emerald-600 dark:text-emerald-400 font-bold">${escHtml(p.status || '✓ کامل')}</td>
+              </tr>
+            `).join('');
+          }
+
+          if (ac.pairingTitle) document.getElementById('pairingTitleEl').textContent = ac.pairingTitle;
+          if (Array.isArray(ac.pairingSteps)) {
+            document.getElementById('pairingStepsEl').innerHTML = ac.pairingSteps.map((st, idx) => `
+              <div class="flex gap-3 text-xs sm:text-sm text-sec">
+                <span class="w-6 h-6 rounded-full bg-blue-600 text-white font-black flex items-center justify-center shrink-0 text-xs">${toFa(idx + 1)}</span>
+                <span>${escHtml(st)}</span>
+              </div>
+            `).join('');
+          }
+        }
+
+        // 12. Tools Header & Bottom CTA
+        if (d.tools) {
+          const tl = d.tools;
+          if (tl.eyebrow) document.getElementById('toolsEyebrowEl').textContent = tl.eyebrow;
+          if (tl.titleMain || tl.titleAccent) {
+            document.getElementById('toolsTitleEl').innerHTML = `${escHtml(tl.titleMain || '')} <span class="kaarsa-gradient-text">${escHtml(tl.titleAccent || '')}</span>`;
+          }
+          if (tl.subtitle) document.getElementById('toolsSubtitleEl').textContent = tl.subtitle;
+          if (tl.ctaTitle) document.getElementById('toolsCtaTitleEl').textContent = tl.ctaTitle;
+          if (tl.ctaSubtitle) document.getElementById('toolsCtaSubEl').textContent = tl.ctaSubtitle;
+          const tcBtn = document.getElementById('toolsCtaBtnEl');
+          if (tcBtn) {
+            if (tl.ctaBtnText) tcBtn.textContent = tl.ctaBtnText;
+            if (tl.ctaBtnUrl) tcBtn.href = tl.ctaBtnUrl;
+          }
+        }
+
+        // 13. Footer & Floating Dock
+        if (d.footer) {
+          const ft = d.footer;
+          if (ft.title) document.getElementById('footerTitleEl').textContent = ft.title;
+          if (ft.copyright) document.getElementById('footerCopyEl').textContent = ft.copyright;
+          if (Array.isArray(ft.links)) {
+            const visMenus = (d.header && Array.isArray(d.header.menus)) ? d.header.menus.filter((m) => m.visible !== false) : [
+              { id: 'home', label: 'معرفی محصول' },
+              { id: 'academy', label: 'مرکز آموزش' },
+              { id: 'tools', label: 'ابزارهای رایگان' }
+            ];
+            document.getElementById('footerLinksEl').innerHTML =
+              visMenus.map((m) => `<button type="button" data-view-target="${escHtml(m.id)}" class="hover:text-blue-600">${escHtml(m.label)}</button>`).join('') +
+              ft.links.map((lk) => `<a href="${escHtml(lk.url)}" target="_blank" rel="noopener noreferrer" class="${lk.isHighlight ? 'text-amber-600 dark:text-amber-400 hover:underline' : 'hover:text-blue-600'}">${escHtml(lk.label)}</a>`).join('');
+            bindViewSwitchers();
+          }
+          if (ft.dockTitle) document.getElementById('dockTitleEl').textContent = ft.dockTitle;
+          if (ft.dockSubtitle) document.getElementById('dockSubEl').textContent = ft.dockSubtitle;
+          const dc = document.getElementById('dockCtaEl');
+          if (dc) {
+            if (ft.dockCtaText) dc.textContent = ft.dockCtaText;
+            if (ft.dockCtaUrl) dc.href = ft.dockCtaUrl;
+          }
+        }
       }
 
       fetch(`data.json?v=${Date.now()}`, { cache: 'no-store' })
         .then((r) => (r.ok ? r.json() : null))
-        .then((d) => { if (d) hydrateFromData(d); })
+        .then((d) => { if (d) hydrateFullCms(d); })
         .catch(() => {});
 
     })();
