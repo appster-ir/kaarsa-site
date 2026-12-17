@@ -1,686 +1,1962 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" data-theme="light">
+<html lang="fa" dir="rtl" data-theme="light" class="scroll-smooth">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>کارسا | حسابداری، انبارداری و سود واقعی ضدتورم</title>
-  <meta name="description" content="کارسا — اپلیکیشن حسابداری، انبارداری و محاسبه سود واقعی ضدتورم برای فروشگاه‌ها و کسب‌وکارها. ۱۰۰٪ آفلاین، با بارکدخوان دوربین، پرینتر بلوتوثی و بدون اشتراک ماهانه. ساخته‌شده توسط استودیو اپستر."/>
-  <meta name="keywords" content="کارسا, حسابداری فروشگاهی, انبارداری, سود واقعی ضدتورم, چک صیادی, پرینتر بلوتوثی, حسابداری آفلاین, استودیو اپستر"/>
-  <meta property="og:title" content="کارسا | حسابداری، انبارداری و سود واقعی ضدتورم"/>
-  <meta property="og:description" content="سود واقعی مغازه‌ات رو بر اساس قیمت خرید روز ببین — ۱۰۰٪ آفلاین و بدون اشتراک ماهانه."/>
-  <meta property="og:type" content="website"/>
-  <meta property="og:url" content="https://kaarsa.ir"/>
-  <meta property="og:image" content="https://kaarsa.ir/assets/kaarsa_logo.png"/>
-  <link rel="canonical" href="https://kaarsa.ir/"/>
-  <link rel="icon" type="image/png" href="assets/favicon.png"/>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
-  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet"/>
-  <link rel="stylesheet" href="styles.css"/>
-</head>
-<body>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کارسا | حسابداری ضدتورم و انبارداری مغازه — ۱۰۰٪ آفلاین</title>
+  <meta name="description" content="کارسا؛ اپلیکیشن حسابداری فروشگاهی، صدور فاکتور، بارکدخوان دوربین، چک صیادی و محاسبه سود واقعی ضدتورم. محصولی از گروه توسعه‌دهندگان اپستر." />
+  <meta property="og:title" content="کارسا | حسابداری ضدتورم و انبارداری مغازه — ۱۰۰٪ آفلاین" />
+  <meta property="og:description" content="فروش داری، ولی آخر ماه سرمایه‌ات کمه؟ کارسا سود واقعی مغازه‌ات رو بر اساس قیمت خرید روز حساب می‌کنه — ۱۰۰٪ آفلاین و بدون اشتراک." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kaarsa.ir" />
+  <meta property="og:image" content="https://kaarsa.ir/assets/kaarsa_logo.png" />
+  <link rel="canonical" href="https://kaarsa.ir/" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
 
-  <!-- ==================== DYNAMIC PROMO BANNER ==================== -->
-  <div id="promoBanner" class="promo-banner hidden">
-    <div class="promo-inner">
-      <span id="promoBadge" class="promo-badge">تخفیف ویژه</span>
+  <!-- Vazirmatn Font CDN -->
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'system-ui', 'Tahoma', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — MARBLE LIGHT FINTECH (DEFAULT) & OBSIDIAN DARK
+       ========================================================================== */
+    :root,
+    html[data-theme="light"] {
+      --bg-page: #FAFAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-nav: rgba(250, 250, 252, 0.82);
+      --border-hairline: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(37, 99, 235, 0.35);
+      --text-primary: #0B1220;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -12px rgba(15, 23, 42, 0.07);
+      --shadow-phone: 0 32px 70px -20px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.08);
+      --input-bg: #FFFFFF;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #070B14;
+      --bg-surface: #0F172A;
+      --bg-subtle: rgba(255, 255, 255, 0.05);
+      --bg-nav: rgba(7, 11, 20, 0.82);
+      --border-hairline: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(6, 182, 212, 0.45);
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --shadow-card: 0 16px 40px -16px rgba(0, 0, 0, 0.65);
+      --shadow-phone: 0 36px 80px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.12);
+      --input-bg: #0B1220;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Vazirmatn', system-ui, Tahoma, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Surfaces & Borders */
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .surface-card-hover:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .glass-nav {
+      background-color: var(--bg-nav);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .text-sec { color: var(--text-secondary); }
+    .text-mut { color: var(--text-muted); }
+
+    /* Kaarsa Brand Accent Gradient (Exact Logo Blue -> Cyan) */
+    .kaarsa-gradient-text {
+      background: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn-kaarsa {
+      background: linear-gradient(135deg, #2563EB 0%, #0891B2 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px -8px rgba(37, 99, 235, 0.5);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-kaarsa:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 14px 30px -8px rgba(6, 182, 212, 0.55);
+      filter: brightness(1.05);
+    }
+
+    /* Subtle Hero Architectural Grid */
+    .hero-subtle-grid {
+      background-image:
+        linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at 50% 25%, black 15%, transparent 72%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 25%, black 15%, transparent 72%);
+    }
+
+    /* ==========================================================================
+       2. FLAGSHIP MINIMALIST PHONE DEMO STAGE
+       ========================================================================== */
+    .phone-stage {
+      perspective: 1200px;
+    }
+
+    .phone-frame {
+      width: 312px;
+      max-width: 100%;
+      border-radius: 44px;
+      padding: 10px;
+      background: linear-gradient(145deg, #1E293B 0%, #0B1220 60%, #1E293B 100%);
+      box-shadow: var(--shadow-phone);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .phone-screen {
+      border-radius: 35px;
+      background: #F8FAFC;
+      color: #0B1220;
+      overflow: hidden;
+      min-height: 556px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       3. STRATEGIC DARK CHAPTERS (OBSIDIAN SHOCK & APPSTER CARBON-GOLD)
+       ========================================================================== */
+    .chapter-obsidian {
+      background: radial-gradient(circle at 18% 15%, rgba(37, 99, 235, 0.16) 0%, transparent 45%),
+                  radial-gradient(circle at 85% 85%, rgba(6, 182, 212, 0.12) 0%, transparent 45%),
+                  #070B14;
+      color: #F8FAFC;
+    }
+
+    .chapter-appster {
+      background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.14) 0%, transparent 50%),
+                  #09090B;
+      color: #FAFAFA;
+      border-top: 1px solid rgba(245, 158, 11, 0.22);
+    }
+
+    .appster-gold-text {
+      background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 55%, #D97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn-appster-gold {
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+      color: #09090B;
+      box-shadow: 0 10px 26px -8px rgba(245, 158, 11, 0.45);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .btn-appster-gold:hover {
+      transform: translateY(-1.5px);
+      filter: brightness(1.08);
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #06B6D4;
+      border: 3px solid #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(6, 182, 212, 0.55);
+    }
+
+    .fintech-input {
+      background-color: var(--input-bg);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .fintech-input:focus {
+      outline: none;
+      border-color: #2563EB;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+
+    /* Floating Conversion Dock */
+    #floatingDock {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+    #floatingDock.dock-hidden {
+      transform: translate(-50%, 120%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Toast */
+    #toastNotification {
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body class="selection:bg-blue-600/20 selection:text-blue-600">
+  <!-- DYNAMIC PROMO BANNER (Controlled via data.json / Admin App — hidden by default) -->
+  <div id="promoBanner" class="hidden btn-kaarsa py-2 px-4 text-xs sm:text-sm font-bold">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-center">
+      <span id="promoBadge" class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-extrabold">جشنواره ویژه</span>
       <span id="promoText"></span>
-      <span id="promoCountdown" class="promo-countdown tnum"></span>
-      <a id="promoCta" class="promo-cta" href="#pricing" target="_blank" rel="noopener">دریافت</a>
+      <span id="promoCountdown" class="hidden px-2.5 py-0.5 rounded-lg bg-black/25 text-xs tabular-nums" dir="ltr"></span>
+      <a id="promoCta" href="https://cafebazaar.ir/app/ir.appster.kaarsa" target="_blank" rel="noopener noreferrer"
+         class="px-3 py-0.5 rounded-full bg-white text-blue-700 text-xs font-black hover:bg-blue-50 transition-colors">دریافت</a>
     </div>
   </div>
 
-  <!-- ==================== NAVBAR ==================== -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <div id="brandHomeBtn" class="brand" role="button" tabindex="0">
-        <div class="brand-logo-wrap">
-          <img src="assets/kaarsa_logo.webp" alt="لوگوی کارسا"/>
-        </div>
-        <div>
-          <div id="navBrandName" class="brand-name">کارسا</div>
-          <div id="navBrandSub" class="brand-sub">حسابداری، انبارداری و سود واقعی</div>
-        </div>
-      </div>
 
-      <nav class="nav-tabs" aria-label="ناوبری اصلی">
-        <button type="button" class="nav-tab active" data-view-btn="home">معرفی محصول</button>
-        <button type="button" class="nav-tab" data-view-btn="academy">مرکز آموزش</button>
-        <button type="button" class="nav-tab" data-view-btn="tools">ابزارهای رایگان</button>
-      </nav>
+  <!-- ========================================================================
+       STICKY TRANSLUCENT NAVBAR
+       ======================================================================== -->
+  <header class="glass-nav sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-[72px]">
+        <!-- Exact Uploaded Kaarsa Logo -->
+        <button type="button" data-view-target="home" class="flex items-center gap-2.5 group focus:outline-none">
+          <img class="kaarsa-logo-img w-9 h-9 sm:w-10 sm:h-10 object-contain transition-transform duration-300 group-hover:scale-105" alt="لوگوی کارسا" />
+          <div class="text-right">
+            <span class="block text-lg font-black leading-none tracking-tight">کارسا</span>
+            <span class="block text-[10px] text-mut font-semibold mt-0.5 tracking-wide">kaarsa.ir</span>
+          </div>
+        </button>
 
-      <div class="nav-actions">
-        <button id="themeToggle" class="icon-btn" type="button" title="تغییر تم روشن و تیره" aria-label="تغییر تم"></button>
-        <a data-bazaar-link href="https://cafebazaar.ir/app/ir.appster.kaarsa" target="_blank" rel="noopener" class="btn btn-brand btn-sm">نصب از بازار</a>
+        <!-- 3 Clean Top-Level View Tabs (Desktop) -->
+        <nav class="hidden md:flex items-center gap-1 p-1 rounded-2xl surface-subtle">
+          <button type="button" data-view-target="home" class="nav-tab-btn px-4 py-2 rounded-xl text-sm font-bold transition-all">معرفی محصول</button>
+          <button type="button" data-view-target="academy" class="nav-tab-btn px-4 py-2 rounded-xl text-sm font-bold transition-all">مرکز آموزش</button>
+          <button type="button" data-view-target="tools" class="nav-tab-btn px-4 py-2 rounded-xl text-sm font-bold transition-all">ابزارهای رایگان</button>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <!-- Light/Dark Theme Switch -->
+          <button id="themeToggleBtn" type="button" aria-label="تغییر تم روشن و تیره"
+            class="w-10 h-10 rounded-xl surface-subtle flex items-center justify-center text-sec hover:text-blue-600 transition-colors">
+            <svg id="iconMoon" class="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
+            </svg>
+            <svg id="iconSun" class="w-[18px] h-[18px] hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-10h-1M4.34 12h-1m15.07 6.07-.7-.7M6.34 6.34l-.7-.7m12.73 0-.7.7M6.34 17.66l-.7.7M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+          </button>
+
+          <!-- Primary CTA -->
+          <a href="https://cafebazaar.ir/app/ir.appster.kaarsa" target="_blank" rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-2 btn-kaarsa px-4 py-2.5 rounded-xl text-sm font-extrabold">
+            <span>نصب رایگان از بازار</span>
+          </a>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobileMenuBtn" type="button" aria-label="باز کردن منو"
+            class="md:hidden w-10 h-10 rounded-xl surface-subtle flex items-center justify-center text-sec">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
 
-    <div class="mobile-nav-strip">
-      <button type="button" class="nav-tab active" data-view-btn="home">معرفی محصول</button>
-      <button type="button" class="nav-tab" data-view-btn="academy">مرکز آموزش</button>
-      <button type="button" class="nav-tab" data-view-btn="tools">ابزارهای رایگان</button>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200/10 px-4 pt-3 pb-5 space-y-2">
+      <button type="button" data-view-target="home" class="w-full text-right px-4 py-3 rounded-xl surface-subtle text-sm font-bold">معرفی محصول</button>
+      <button type="button" data-view-target="academy" class="w-full text-right px-4 py-3 rounded-xl surface-subtle text-sm font-bold">مرکز آموزش و پرینتر</button>
+      <button type="button" data-view-target="tools" class="w-full text-right px-4 py-3 rounded-xl surface-subtle text-sm font-bold">ابزارهای رایگان مغازه‌داری</button>
+      <a href="https://cafebazaar.ir/app/ir.appster.kaarsa" target="_blank" rel="noopener noreferrer"
+        class="btn-kaarsa flex items-center justify-center w-full py-3 rounded-xl text-sm font-extrabold mt-2">
+        نصب رایگان از کافه‌بازار
+      </a>
     </div>
   </header>
 
-  <!-- =================================================================
-       VIEW 1: HOME (5-CHAPTER FINTECH LANDING)
-       ================================================================= -->
-  <main id="view-home" class="view-section active">
+  <main>
+    <!-- ======================================================================
+         VIEW 1: HOMEPAGE ("معرفی محصول") — 5 FOCUSED CONVERSION SECTIONS
+         ====================================================================== -->
+    <section id="view-home" data-view="home">
 
-    <!-- CHAPTER 1: HERO + INTERACTIVE LIVE PHONE DEMO -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <button id="makerPillBtn" type="button" class="maker-pill">
-            <img src="assets/appster_logo.webp" alt="اپستر"/>
-            <span id="makerBadgeText">محصول شماره ۰۱ از گروه توسعه‌دهندگان اپستر</span>
-            <span id="makerProductCode" class="maker-code">PRODUCT 01</span>
-          </button>
+      <!-- SECTION 1: HERO (3-SECOND HOOK + INTERACTIVE LIVE PHONE MINI-DEMO) -->
+      <div id="heroSection" class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+        <div class="hero-subtle-grid absolute inset-0 -z-10"></div>
 
-          <h1>فروش داری، ولی آخر ماه <span class="accent">سرمایه‌ات کمه؟</span></h1>
-          <p id="heroSub" class="hero-sub">
-            کارسا سود واقعی مغازه‌ات رو بر اساس قیمت خرید روز حساب می‌کنه — ۱۰۰٪ آفلاین، با بارکدخوان دوربین، چاپ بلوتوثی و بدون اشتراک ماهانه.
-          </p>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 
-          <div class="hero-ctas">
-            <a data-bazaar-link href="https://cafebazaar.ir/app/ir.appster.kaarsa" target="_blank" rel="noopener" class="btn btn-primary">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <!-- Copy & Conversion Column -->
+            <div class="lg:col-span-7 text-center lg:text-right">
+              <!-- Clickable Studio Maker's Badge (with Real Tiny Appster Logo) -->
+              <button type="button" id="scrollToAppsterBtn"
+                class="inline-flex items-center gap-2.5 pl-3.5 pr-1.5 py-1.5 rounded-full surface-card hover:border-amber-500/50 text-xs font-bold mb-7 transition-all group">
+                <img class="appster-logo-img w-6 h-6 rounded-full object-cover ring-1 ring-amber-500/50" alt="لوگوی اپستر" />
+                <span>محصول شماره ۰۱ از <strong class="text-amber-600 dark:text-amber-400">استودیو اپستر</strong></span>
+                <span class="text-mut group-hover:-translate-x-0.5 transition-transform">←</span>
+              </button>
+
+              <!-- Punchy Pain-Point Headline -->
+              <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-black leading-[1.2] tracking-tight mb-5">
+                فروش داری، ولی آخر ماه
+                <span class="kaarsa-gradient-text block sm:inline">سرمایه‌ات کمه؟</span>
+              </h1>
+
+              <!-- Clear Subheadline -->
+              <p class="text-base sm:text-lg text-sec leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                کارسا سود واقعی مغازه‌ات رو بر اساس <strong>قیمت خرید روز</strong> حساب می‌کنه؛ صدور فاکتور، بارکدخوان دوربین، چک صیادی و انبارداری — ۱۰۰٪ آفلاین و بدون اشتراک ماهانه.
+              </p>
+
+              <!-- Primary & Secondary CTAs -->
+              <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-8">
+                <a href="https://cafebazaar.ir/app/ir.appster.kaarsa" target="_blank" rel="noopener noreferrer"
+                  class="btn-kaarsa w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-base font-extrabold">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
+                  </svg>
+                  <span>نصب رایگان از کافه‌بازار</span>
+                </a>
+                <button type="button" id="scrollToShockBtn"
+                  class="surface-card surface-card-hover w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl text-sm sm:text-base font-bold">
+                  <span>تست محاسبه‌گر ضدتورم</span>
+                  <span class="text-blue-600">↓</span>
+                </button>
+              </div>
+
+              <!-- Minimal Trust Strip -->
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold text-mut">
+                <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>۱۰۰٪ آفلاین روی گوشی</span>
+                <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>چاپ بلوتوثی ۵۸ و ۸۰</span>
+                <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>بدون تمدید ماهانه یا سالانه</span>
+              </div>
+            </div>
+
+            <!-- Interactive Live Mini-Demo Phone Column -->
+            <div class="lg:col-span-5 flex flex-col items-center">
+              <div id="phoneStage" class="phone-stage">
+                <div id="phoneFrame" class="phone-frame">
+                  <div class="phone-screen">
+                    <!-- Top Status Bar -->
+                    <div class="flex items-center justify-between px-5 pt-3 pb-2 text-[11px] font-bold text-slate-600 bg-white border-b border-slate-100">
+                      <span class="tabular-nums">۱۰:۳۰</span>
+                      <div class="w-16 h-4 rounded-full bg-slate-900"></div>
+                      <span class="text-emerald-600 font-extrabold">آفلاین ✓</span>
+                    </div>
+
+                    <!-- Mini App Header with Real Kaarsa Logo -->
+                    <div class="flex items-center justify-between px-4 py-2.5 bg-white border-b border-slate-100">
+                      <div class="flex items-center gap-2">
+                        <img class="kaarsa-logo-img w-6 h-6 object-contain" alt="کارسا" />
+                        <div>
+                          <div class="text-xs font-black text-slate-900 leading-none">فروشگاه من</div>
+                          <div class="text-[10px] text-slate-400 font-semibold mt-0.5">دموی تعاملی زنده</div>
+                        </div>
+                      </div>
+                      <span id="phoneVersionBadge" class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-extrabold">نسخه ۱.۱.۰</span>
+                    </div>
+
+                    <!-- Live Screen Content -->
+                    <div class="flex-1 p-3.5 overflow-hidden">
+
+                      <!-- TAB 1: DASHBOARD -->
+                      <div id="demo-tab-dashboard" class="demo-panel space-y-3">
+                        <div class="grid grid-cols-2 gap-2">
+                          <div class="rounded-2xl bg-white p-2.5 border border-slate-200/70 shadow-sm">
+                            <div class="text-[10px] text-slate-500 font-semibold">فروش امروز</div>
+                            <div id="demoSalesVal" class="text-sm font-black text-slate-900 tabular-nums mt-0.5">۱۲,۴۰۰,۰۰۰</div>
+                            <div class="text-[9px] text-blue-600 font-bold">تومان</div>
+                          </div>
+                          <div class="rounded-2xl bg-emerald-50/70 p-2.5 border border-emerald-200/80">
+                            <div class="text-[10px] text-emerald-700 font-bold">سود واقعی ضدتورم</div>
+                            <div id="demoRealProfitVal" class="text-sm font-black text-emerald-700 tabular-nums mt-0.5">۲,۱۵۰,۰۰۰</div>
+                            <div class="text-[9px] text-emerald-600 font-bold">قابل برداشت</div>
+                          </div>
+                        </div>
+
+                        <div class="rounded-2xl bg-amber-50/80 px-3 py-2 border border-amber-200/80 flex items-center justify-between">
+                          <span class="text-[10px] font-bold text-amber-800">ذخیره جایگزینی تورم:</span>
+                          <span id="demoReserveVal" class="text-xs font-black text-amber-700 tabular-nums">۱,۴۵۰,۰۰۰ تومان</span>
+                        </div>
+
+                        <!-- Animated Mini Bar Chart -->
+                        <div class="rounded-2xl bg-white p-3 border border-slate-200/70 shadow-sm">
+                          <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-extrabold text-slate-800">نمودار فروش هفته</span>
+                            <span id="demoCountBadge" class="text-[9px] px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 font-bold tabular-nums">۶ فاکتور امروز</span>
+                          </div>
+                          <div class="flex items-end justify-between gap-1.5 h-24 pt-2">
+                            <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-slate-200 rounded-t-md" style="height:42%"></div><span class="text-[8px] text-slate-400">ش</span></div>
+                            <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-slate-200 rounded-t-md" style="height:58%"></div><span class="text-[8px] text-slate-400">ی</span></div>
+                            <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-slate-200 rounded-t-md" style="height:50%"></div><span class="text-[8px] text-slate-400">د</span></div>
+                            <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-slate-200 rounded-t-md" style="height:72%"></div><span class="text-[8px] text-slate-400">س</span></div>
+                            <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-slate-200 rounded-t-md" style="height:64%"></div><span class="text-[8px] text-slate-400">چ</span></div>
+                            <div class="flex-1 flex flex-col items-center gap-1"><div id="demoTodayBar" class="w-full bg-gradient-to-t from-blue-600 to-cyan-400 rounded-t-md transition-all duration-300" style="height:68%"></div><span class="text-[8px] font-black text-blue-600">امروز</span></div>
+                          </div>
+                        </div>
+
+                        <button type="button" id="demoAddSaleBtn"
+                          class="btn-kaarsa w-full py-2.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5">
+                          <span>+ ثبت یک فروش نمونه</span>
+                        </button>
+                      </div>
+
+                      <!-- TAB 2: FAST INVOICE -->
+                      <div id="demo-tab-invoice" class="demo-panel hidden space-y-2.5">
+                        <div class="text-xs font-black text-slate-800">صدور فاکتور سریع (لمس + برای تست)</div>
+                        <div id="demoInvoiceItems" class="space-y-2"></div>
+                        <div class="rounded-2xl bg-white p-3 border border-slate-200/80 flex items-center justify-between">
+                          <span class="text-xs font-bold text-slate-600">جمع کل فاکتور:</span>
+                          <span id="demoInvoiceTotal" class="text-sm font-black text-blue-700 tabular-nums">۰ تومان</span>
+                        </div>
+                        <button type="button" id="demoPrintBtn"
+                          class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition-colors">
+                          🖨️ صدور PDF / چاپ بلوتوثی
+                        </button>
+                      </div>
+
+                      <!-- TAB 3: SAYAD CHECKS -->
+                      <div id="demo-tab-checks" class="demo-panel hidden space-y-2.5">
+                        <div class="text-xs font-black text-slate-800">چک‌های صیادی پیش‌رو (لمس برای تغییر وضعیت)</div>
+                        <div id="demoChecksList" class="space-y-2"></div>
+                      </div>
+                    </div>
+
+                    <!-- Interactive 3-Tab Bottom Bar inside Phone -->
+                    <div class="grid grid-cols-3 gap-1 p-2 bg-white border-t border-slate-200/80">
+                      <button type="button" data-demo-tab="dashboard" class="demo-tab-btn py-2 rounded-xl text-[11px] font-extrabold transition-all">داشبورد</button>
+                      <button type="button" data-demo-tab="invoice" class="demo-tab-btn py-2 rounded-xl text-[11px] font-extrabold transition-all">فاکتور سریع</button>
+                      <button type="button" data-demo-tab="checks" class="demo-tab-btn py-2 rounded-xl text-[11px] font-extrabold transition-all">چک صیادی</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="text-[11px] text-mut font-semibold mt-3">↑ روی تب‌ها و دکمه‌های داخل گوشی کلیک کنید تا کارسا را زنده تست کنید</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: FULL-BLEED OBSIDIAN DARK BAND — ANTI-INFLATION "AHA!" SIMULATOR -->
+      <div id="antiInflationBand" class="chapter-obsidian py-16 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl mx-auto text-center mb-12">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-extrabold mb-4">
+              برگ برنده کارسا در اقتصاد تورمی
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-black leading-tight mb-4">
+              سود ظاهری تو را گول می‌زند؛ <span class="text-cyan-400">سود واقعی</span> را ببین.
+            </h2>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              وقتی کالایی را ۱۰۰ هزار تومان خریده‌ای و ۱۴۰ هزار تومان می‌فروشی، ولی خرید امروزش شده ۱۲۵ هزار تومان، سود واقعی تو ۴۰ هزار تومان نیست! با اسلایدرهای زیر همین الان تست کن:
+            </p>
+          </div>
+
+          <!-- Interactive Simulator Card -->
+          <div class="rounded-3xl bg-white/[0.04] border border-white/10 p-6 sm:p-8 backdrop-blur-md">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <!-- 3 Clean Sliders -->
+              <div class="lg:col-span-6 space-y-6">
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm font-bold mb-2">
+                    <span class="text-slate-300">قیمت خرید قبلی شما</span>
+                    <span id="simOldLabel" class="text-white tabular-nums font-black">۱۰۰,۰۰۰ تومان</span>
+                  </div>
+                  <input id="simOld" type="range" min="50000" max="300000" step="5000" value="100000" class="w-full" />
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm font-bold mb-2">
+                    <span class="text-amber-300">قیمت خرید امروز (جایگزینی در بازار)</span>
+                    <span id="simNewLabel" class="text-amber-300 tabular-nums font-black">۱۲۵,۰۰۰ تومان</span>
+                  </div>
+                  <input id="simNew" type="range" min="50000" max="350000" step="5000" value="125000" class="w-full" />
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm font-bold mb-2">
+                    <span class="text-cyan-300">قیمت فروش شما به مشتری</span>
+                    <span id="simSellLabel" class="text-cyan-300 tabular-nums font-black">۱۴۰,۰۰۰ تومان</span>
+                  </div>
+                  <input id="simSell" type="range" min="50000" max="400000" step="5000" value="140000" class="w-full" />
+                </div>
+              </div>
+
+              <!-- Visual Split-Bar Output -->
+              <div class="lg:col-span-6 space-y-5">
+                <div class="rounded-2xl bg-black/40 border border-white/10 p-5 space-y-4">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs text-slate-400 font-bold">سود ظاهری (دفتری):</span>
+                    <span id="simBookVal" class="text-lg font-black text-white tabular-nums">۴۰,۰۰۰ تومان</span>
+                  </div>
+
+                  <!-- Split Progress Bar -->
+                  <div class="h-4 w-full rounded-full bg-white/10 overflow-hidden flex">
+                    <div id="simReserveBar" class="h-full bg-amber-400 transition-all duration-300" style="width: 62.5%;"></div>
+                    <div id="simRealBar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 37.5%;"></div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <div class="rounded-xl bg-amber-500/10 border border-amber-400/25 p-3">
+                      <div class="text-[11px] text-amber-300 font-bold">ذخیره تورم (باید در سرمایه بماند)</div>
+                      <div id="simReserveVal" class="text-base font-black text-amber-300 tabular-nums mt-1">۲۵,۰۰۰ تومان</div>
+                    </div>
+                    <div id="simRealCard" class="rounded-xl bg-emerald-500/15 border border-emerald-400/35 p-3">
+                      <div class="text-[11px] text-emerald-300 font-bold">سود واقعی قابل برداشت</div>
+                      <div id="simRealVal" class="text-base font-black text-emerald-300 tabular-nums mt-1">۱۵,۰۰۰ تومان</div>
+                    </div>
+                  </div>
+
+                  <div id="simLossWarn" class="hidden rounded-xl bg-rose-500/20 border border-rose-500/40 p-3 text-xs font-bold text-rose-200 leading-relaxed">
+                    ⚠️ هشدار ضرر واقعی! قیمت فروش شما کمتر از قیمت خرید امروز است؛ با این فروش از اصل سرمایه مغازه‌ات کم می‌شود.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact 3-Step Horizontal Offline Data Flow Strip -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
+            <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center font-black shrink-0">۰۱</div>
+              <div>
+                <div class="text-sm font-extrabold text-white">دیتابیس ۱۰۰٪ داخل گوشی</div>
+                <div class="text-xs text-slate-400 mt-0.5">بدون نیاز به اینترنت حتی برای یک لحظه</div>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center font-black shrink-0">۰۲</div>
+              <div>
+                <div class="text-sm font-extrabold text-white">بدون ارسال به هیچ سرور</div>
+                <div class="text-xs text-slate-400 mt-0.5">حتی ما به آمار فروش و مشتریان شما دسترسی نداریم</div>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-black shrink-0">۰۳</div>
+              <div>
+                <div class="text-sm font-extrabold text-white">بکاپ رمزنگاری‌شده (.ksb)</div>
+                <div class="text-xs text-slate-400 mt-0.5">انتقال ایمن کل اطلاعات به گوشی جدید با یک کلیک</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: ARCHITECTURAL BENTO GRID (4 HIGH-IMPACT CAPABILITIES) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="max-w-2xl mb-12">
+          <span class="text-xs font-extrabold text-blue-600 tracking-wide">مهندسی‌شده برای سرعت بازار</span>
+          <h2 class="text-2xl sm:text-4xl font-black mt-2 mb-3">همه ابزارهای یک حسابدار حرفه‌ای، در جیب تو</h2>
+          <p class="text-sm sm:text-base text-sec">بدون شلوغی، بدون منوهای تو در تو و بدون نیاز به کامپیوتر و دستگاه‌های گران‌قیمت.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+          <!-- Card 1 (7 cols) -->
+          <div class="md:col-span-7 surface-card surface-card-hover rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 text-xs font-extrabold mb-4">فروش و چاپ</span>
+              <h3 class="text-xl sm:text-2xl font-black mb-2.5">صدور فاکتور در ۵ ثانیه + پرینتر بلوتوثی</h3>
+              <p class="text-sm text-sec leading-relaxed max-w-xl">
+                بارکد کالا را با دوربین گوشی اسکن کنید، روش تسویه (نقد، کارتخوان، نسیه یا ترکیبی) را بزنید و مستقیم روی فیش‌پرینتر ۵۸ و ۸۰ میلی‌متری چاپ کنید یا PDF شیک در واتساپ و روبیکا بفرستید.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-slate-200/60 dark:border-white/10 flex flex-wrap gap-2 text-xs font-bold text-sec">
+              <span class="px-3 py-1.5 rounded-xl surface-subtle">📷 بارکدخوان دوربین</span>
+              <span class="px-3 py-1.5 rounded-xl surface-subtle">🖨️ چاپگر ۵۸ و ۸۰ بلوتوثی</span>
+              <span class="px-3 py-1.5 rounded-xl surface-subtle">📄 خروجی PDF رسمی</span>
+            </div>
+          </div>
+
+          <!-- Card 2 (5 cols) -->
+          <div class="md:col-span-5 surface-card surface-card-hover rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-600 text-xs font-extrabold mb-4">چک و اشخاص</span>
+              <h3 class="text-xl font-black mb-2.5">چک صیادی و دفتر نسیه بدون فراموشی</h3>
+              <p class="text-sm text-sec leading-relaxed">
+                یادآور هوشمند آفلاین سررسید چک‌ها و صورتحساب تفکیکی هر مشتری و تأمین‌کننده با تاریخ دقیق شمسی.
+              </p>
+            </div>
+            <div class="mt-6 rounded-2xl surface-subtle p-3.5 flex items-center justify-between text-xs">
+              <div>
+                <div class="font-extrabold">چک صیادی #۲۴۸۹۰۱</div>
+                <div class="text-mut mt-0.5">سررسید: ۲ روز دیگر</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-600 font-extrabold">یادآور فعال</span>
+            </div>
+          </div>
+
+          <!-- Card 3 (5 cols) -->
+          <div class="md:col-span-5 surface-card surface-card-hover rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 text-xs font-extrabold mb-4">گزارش حسابداری</span>
+              <h3 class="text-xl font-black mb-2.5">خروجی اکسل ۴ شیت فارسی (.xlsx)</h3>
+              <p class="text-sm text-sec leading-relaxed">
+                فایل اکسل استاندارد و آماده ارائه به حسابدار با تفکیک کامل شیت‌های فروش، انبار، اشخاص و چک‌ها.
+              </p>
+            </div>
+            <div class="mt-6 grid grid-cols-4 gap-1.5 text-center text-[11px] font-extrabold">
+              <div class="py-2 rounded-xl surface-subtle">فروش</div>
+              <div class="py-2 rounded-xl surface-subtle">انبار</div>
+              <div class="py-2 rounded-xl surface-subtle">اشخاص</div>
+              <div class="py-2 rounded-xl surface-subtle">چک‌ها</div>
+            </div>
+          </div>
+
+          <!-- Card 4 (7 cols) -->
+          <div class="md:col-span-7 surface-card surface-card-hover rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 text-xs font-extrabold mb-4">انبار هوشمند</span>
+              <h3 class="text-xl sm:text-2xl font-black mb-2.5">تبدیل کارتن به عدد و انبارگردانی با دوربین</h3>
+              <p class="text-sm text-sec leading-relaxed max-w-xl">
+                کالا را کارتنی بخرید و عددی بفروشید؛ کارسا موجودی را هوشمند می‌شکند، کاردکس دقیق گردش هر کالا را نگه می‌دارد و مدیریت هم‌زمان چند انبار یا شعبه را ساده می‌کند.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-slate-200/60 dark:border-white/10 flex flex-wrap gap-2 text-xs font-bold text-sec">
+              <span class="px-3 py-1.5 rounded-xl surface-subtle">📦 تبدیل خودکار واحد</span>
+              <span class="px-3 py-1.5 rounded-xl surface-subtle">🏭 مدیریت چند انبار</span>
+              <span class="px-3 py-1.5 rounded-xl surface-subtle">🔔 هشدار کمبود موجودی</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4: ANTI-SUBSCRIPTION PRICING + SUPPORT + FAQ -->
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-extrabold text-blue-600">شفاف، منصفانه و ضد اشتراک</span>
+          <h2 class="text-2xl sm:text-4xl font-black mt-2 mb-3">یک‌بار بخر، برای همیشه مالک باش</h2>
+          <p class="text-sm sm:text-base text-sec">برخلاف نرم‌افزارهای ابری که هر سال پول تمدید می‌گیرند، نسخه حرفه‌ای کارسا فقط یک‌بار پرداخت برای همیشه است.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+          <!-- Free Plan -->
+          <div class="surface-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-lg font-black">نسخه پایه</h3>
+                <span class="px-3 py-1 rounded-full surface-subtle text-xs font-bold">رایگان همیشگی</span>
+              </div>
+              <div class="text-3xl font-black tabular-nums mb-5">۰ <span class="text-sm text-mut font-bold">تومان</span></div>
+              <ul class="space-y-3 text-sm text-sec">
+                <li class="flex gap-2.5"><span class="text-emerald-500 font-black">✓</span><span>ثبت نامحدود کالا و صدور فاکتور فروش و خرید</span></li>
+                <li class="flex gap-2.5"><span class="text-emerald-500 font-black">✓</span><span>محاسبه سود واقعی ضدتورم و نمودارهای فروش</span></li>
+                <li class="flex gap-2.5"><span class="text-emerald-500 font-black">✓</span><span>دفتر حساب مشتریان، چک صیادی و یادآور آفلاین</span></li>
+                <li class="flex gap-2.5"><span class="text-emerald-500 font-black">✓</span><span>خروجی PDF/تصویر فاکتور و اسکن تکی بارکد</span></li>
+              </ul>
+            </div>
+            <a href="https://cafebazaar.ir/app/ir.appster.kaarsa" target="_blank" rel="noopener noreferrer"
+              class="mt-8 block w-full py-3.5 rounded-2xl surface-subtle hover:border-blue-500 text-center text-sm font-extrabold transition-colors">
               نصب رایگان از کافه‌بازار
             </a>
-            <button id="heroToAcademyBtn" type="button" class="btn btn-outline">مشاهده آموزش‌های ویدیویی</button>
           </div>
 
-          <div class="trust-strip">
-            <span><i class="trust-dot"></i>۱۰۰٪ آفلاین و خصوصی</span>
-            <span><i class="trust-dot"></i>پرینتر حرارتی بلوتوثی</span>
-            <span><i class="trust-dot"></i>بدون اشتراک سالانه</span>
-          </div>
-
-          <div class="qr-mini-card">
-            <img src="assets/bazaar_qr.svg" alt="کیوآرکد دانلود کارسا از کافه‌بازار"/>
-            <div>
-              <strong>نصب سریع روی گوشی</strong>
-              <span>برای باز شدن مستقیم در کافه‌بازار اسکن کنید</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- LIVE INTERACTIVE PHONE MOCKUP -->
-        <div class="demo-stage">
-          <div class="phone-shell">
-            <div class="phone-screen">
-              <div class="phone-notch-bar">
-                <span class="tnum">۰۹:۴۱</span>
-                <div class="phone-pill"></div>
-                <span>آفلاین</span>
-              </div>
-
-              <div class="phone-app-head">
-                <div class="phone-app-brand">
-                  <img src="assets/kaarsa_logo.webp" alt="کارسا"/>
-                  <strong style="font-size:14px;">فروشگاه نمونه کارسا</strong>
+          <!-- Pro Lifetime Plan -->
+          <div class="rounded-3xl p-[2px] bg-gradient-to-br from-blue-600 via-cyan-500 to-blue-700 shadow-2xl shadow-blue-600/15">
+            <div class="surface-card rounded-[22px] p-6 sm:p-8 h-full flex flex-col justify-between border-0">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <h3 class="text-lg font-black">نسخه حرفه‌ای (Pro)</h3>
+                  <span class="px-2.5 py-1 rounded-full bg-blue-600 text-white text-[11px] font-extrabold">پیشنهاد حرفه‌ای‌ها</span>
                 </div>
-                <span class="phone-offline-tag">دیتابیس محلی</span>
+                <div class="flex items-baseline gap-2.5 flex-wrap mb-1"><div id="proPriceWrap" class="text-3xl font-black kaarsa-gradient-text tabular-nums">۴۹۰,۰۰۰ <span class="text-sm text-mut font-bold">تومان</span></div><span id="proOldPriceEl" class="hidden text-sm text-mut line-through tabular-nums"></span></div>
+                <p id="proNoteEl" class="text-xs text-emerald-600 dark:text-emerald-400 font-extrabold mb-5">فقط یک‌بار برای همیشه • متصل به حساب کافه‌بازار</p>
+                <ul class="space-y-3 text-sm text-sec">
+                  <li class="flex gap-2.5"><span class="text-blue-600 font-black">✓</span><span>بکاپ رمزنگاری‌شده (.ksb) و انتقال ایمن به گوشی جدید</span></li>
+                  <li class="flex gap-2.5"><span class="text-blue-600 font-black">✓</span><span>خروجی جامع اکسل ۴ شیت فارسی (.xlsx)</span></li>
+                  <li class="flex gap-2.5"><span class="text-blue-600 font-black">✓</span><span>چاپ مستقیم روی پرینتر بلوتوثی ۵۸ و ۸۰ میلی‌متری</span></li>
+                  <li class="flex gap-2.5"><span class="text-blue-600 font-black">✓</span><span>اسکن متوالی بارکد، انبارگردانی، چندانبار و قفل اثرانگشت</span></li>
+                </ul>
               </div>
-
-              <div class="phone-tabs">
-                <button type="button" class="phone-tab active" data-pane="pane-dash">داشبورد</button>
-                <button type="button" class="phone-tab" data-pane="pane-inv">فاکتور سریع</button>
-                <button type="button" class="phone-tab" data-pane="pane-chk">چک صیادی</button>
-              </div>
-
-              <div class="phone-body">
-                <!-- Pane 1: Dashboard -->
-                <div id="pane-dash" class="demo-pane active">
-                  <div class="p-card p-card-dark">
-                    <div style="display:flex;justify-content:space-between;align-items:center;">
-                      <span class="p-lbl">فروش امروز</span>
-                      <span id="demoInvCount" style="font-size:11px;color:#67e8f9;font-weight:700;">۱۴ فاکتور امروز</span>
-                    </div>
-                    <div id="demoSalesVal" class="p-val tnum">۴,۸۵۰,۰۰۰ تومان</div>
-                    <div id="demoBars" class="p-mini-bars"></div>
-                  </div>
-
-                  <div class="p-split">
-                    <div class="p-card">
-                      <div class="p-lbl">سود واقعی ضدتورم</div>
-                      <div id="demoRealVal" class="tnum" style="font-size:14.5px;font-weight:900;color:#059669;margin-top:3px;">۹۲۰,۰۰۰ تومان</div>
-                    </div>
-                    <div class="p-card">
-                      <div class="p-lbl">ذخیره جایگزینی تورم</div>
-                      <div id="demoReserveVal" class="tnum" style="font-size:14.5px;font-weight:900;color:#d97706;margin-top:3px;">۴۳۰,۰۰۰ تومان</div>
-                    </div>
-                  </div>
-
-                  <button id="addDemoSaleBtn" type="button" class="p-action-btn">+ ثبت یک فروش نمونه (تست زنده)</button>
-                </div>
-
-                <!-- Pane 2: Invoice -->
-                <div id="pane-inv" class="demo-pane">
-                  <div class="p-card">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                      <strong style="font-size:13px;">فاکتور فروش #۱۰۴۲</strong>
-                      <span class="p-badge blue">اسکن بارکد فعال</span>
-                    </div>
-                    <div class="p-row">
-                      <span>هدفون بلوتوثی × ۲</span>
-                      <strong class="tnum">۱,۴۸۰,۰۰۰</strong>
-                    </div>
-                    <div class="p-row">
-                      <span>کابل شارژ فست × ۳</span>
-                      <strong class="tnum">۵۴۰,۰۰۰</strong>
-                    </div>
-                    <div class="p-row">
-                      <span>تسویه کارتخوان</span>
-                      <strong class="tnum" style="color:#059669;">۲,۰۲۰,۰۰۰ تومان</strong>
-                    </div>
-                  </div>
-                  <button id="demoPrintBtn" type="button" class="p-action-btn">چاپ روی پرینتر بلوتوثی / PDF</button>
-                </div>
-
-                <!-- Pane 3: Sayad Check -->
-                <div id="pane-chk" class="demo-pane">
-                  <div class="p-card">
-                    <div class="p-row">
-                      <div>
-                        <strong style="display:block;">چک صیادی — آقای رضایی</strong>
-                        <span style="font-size:11px;color:#64748b;">سررسید: ۲۵ دی ۱۴۰۵</span>
-                      </div>
-                      <span class="p-badge amber">۲ روز مانده</span>
-                    </div>
-                    <div class="p-row">
-                      <div>
-                        <strong style="display:block;">چک پخش البرز</strong>
-                        <span style="font-size:11px;color:#64748b;">سررسید: ۱۲ بهمن ۱۴۰۵</span>
-                      </div>
-                      <span class="p-badge green">ثبت‌شده</span>
-                    </div>
-                    <div class="p-row">
-                      <div>
-                        <strong style="display:block;">چک فروشگاه صدف</strong>
-                        <span style="font-size:11px;color:#64748b;">مبلغ: ۳۲,۰۰۰,۰۰۰ تومان</span>
-                      </div>
-                      <span class="p-badge green">پاس شد</span>
-                    </div>
-                  </div>
-                  <div class="p-card" style="background:#eff6ff;border-color:#bfdbfe;font-size:12px;color:#1e40af;font-weight:700;">
-                    یادآور خودکار آفلاین ۳ روز قبل از سررسید هر چک فعال می‌شود.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p class="demo-caption">دموی تعاملی — روی تب‌ها و دکمه ثبت فروش کلیک کنید</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 2: PITCH-BLACK SHOCK SECTION (ANTI-INFLATION + OFFLINE PRIVACY) -->
-    <section class="shock-section">
-      <div class="container shock-inner">
-        <div class="section-head" style="margin-bottom:10px;">
-          <span class="shock-eyebrow">تفاوت کارسا با حسابداری سنتی</span>
-          <h2 class="section-title" style="color:#ffffff;">چرا سود دفتری سرمایه‌ات را می‌خورد؟</h2>
-          <p class="section-desc" style="color:#94a3b8;">اسلایدرها را تکان بده تا در ۵ ثانیه ببینی کارسا چطور از خالی شدن قفسه‌های مغازه‌ات جلوگیری می‌کند</p>
-        </div>
-
-        <div class="shock-grid">
-          <div class="shock-panel">
-            <div class="slider-group">
-              <div class="slider-head">
-                <span>قیمت خرید قبلی کالا</span>
-                <strong id="shBuyLbl" class="tnum">۱۰۰,۰۰۰ تومان</strong>
-              </div>
-              <input id="shBuy" class="range-inp" type="range" min="50" max="300" step="5" value="100"/>
-            </div>
-
-            <div class="slider-group">
-              <div class="slider-head">
-                <span>قیمت خرید روز (جایگزینی در بازار)</span>
-                <strong id="shRepLbl" class="tnum">۱۲۵,۰۰۰ تومان</strong>
-              </div>
-              <input id="shRep" class="range-inp" type="range" min="50" max="350" step="5" value="125"/>
-            </div>
-
-            <div class="slider-group" style="margin-bottom:0;">
-              <div class="slider-head">
-                <span>قیمت فروش شما به مشتری</span>
-                <strong id="shSellLbl" class="tnum">۱۴۰,۰۰۰ تومان</strong>
-              </div>
-              <input id="shSell" class="range-inp" type="range" min="60" max="400" step="5" value="140"/>
-            </div>
-          </div>
-
-          <div class="shock-panel">
-            <div class="shock-metric">
-              <span>سود دفتری (ظاهری)</span>
-              <strong id="shPaperOut" class="tnum">۴۰,۰۰۰ تومان</strong>
-            </div>
-            <div class="shock-metric">
-              <span>ذخیره جایگزینی تورم (باید کنار بماند)</span>
-              <strong id="shReserveOut" class="tnum" style="color:#fbbf24;">۲۵,۰۰۰ تومان</strong>
-            </div>
-            <div class="shock-metric">
-              <span>سود واقعی ضدتورم (قابل برداشت)</span>
-              <strong id="shRealOut" class="tnum" style="color:#34d399;">۱۵,۰۰۰ تومان</strong>
-            </div>
-            <div id="shVerdict" class="shock-verdict"></div>
-          </div>
-        </div>
-
-        <div class="privacy-strip">
-          <div class="privacy-tile">
-            <h4>دیتابیس ۱۰۰٪ روی گوشی خودت</h4>
-            <p>هیچ لیست قیمت خرید، حاشیه سود یا حساب مشتری روی سرور بیرونی ارسال نمی‌شود.</p>
-          </div>
-          <div class="privacy-tile">
-            <h4>بکاپ رمزنگاری‌شده (.ksb)</h4>
-            <p>پشتیبان اختصاصی رمزنگاری‌شده برای انتقال مطمئن تمام حساب‌ها هنگام تعویض گوشی.</p>
-          </div>
-          <div class="privacy-tile">
-            <h4>سرعت آنی بدون قطعی اینترنت</h4>
-            <p>در شلوغ‌ترین ساعت مغازه بدون نیاز به اینترنت در کمتر از ۵ ثانیه فاکتور صادر کن.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 3: ARCHITECTURAL BENTO GRID -->
-    <section class="section-pad">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">مهندسی‌شده برای سرعت واقعی فروش</span>
-          <h2 class="section-title">۴ قدرت کلیدی در یک محیط فوق‌العاده ساده</h2>
-          <p class="section-desc">بدون شلوغی نرم‌افزارهای قدیمی؛ یادگیری کل کارسا کمتر از ۱۰ دقیقه زمان می‌برد</p>
-        </div>
-
-        <div class="bento-grid">
-          <div class="bento-card bento-7">
-            <div>
-              <div class="bento-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-              </div>
-              <h3>صدور فاکتور در ۵ ثانیه + پرینتر بلوتوثی</h3>
-              <p>بارکد کالا را با دوربین گوشی اسکن کن، تسویه نقدی، کارتخوان یا نسیه را بزن و همان لحظه روی پرینتر حرارتی ۵۸ و ۸۰ میلی‌متری چاپ کن یا PDF شیک در پیام‌رسان بفرست.</p>
-            </div>
-            <div class="chip-row">
-              <span class="chip">بارکدخوان دوربین</span>
-              <span class="chip">فیش ۵۸ و ۸۰ میلی‌متر</span>
-              <span class="chip">چاپ برچسب بارکد</span>
-              <span class="chip">خروجی PDF و تصویر</span>
-            </div>
-          </div>
-
-          <div class="bento-card bento-5">
-            <div>
-              <div class="bento-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-              </div>
-              <h3>چک‌های صیادی و دفتر معین</h3>
-              <p>تمام چک‌های دریافتی و پرداختی با شناسه صیادی و طلب و بدهی مشتریان را منظم نگه دار و قبل از سررسید هشدار خودکار بگیر.</p>
-            </div>
-            <div class="chip-row">
-              <span class="chip">یادآور سررسید</span>
-              <span class="chip">پاس / برگشتی</span>
-              <span class="chip">ثبت هزینه‌ها</span>
-            </div>
-          </div>
-
-          <div class="bento-card bento-5">
-            <div>
-              <div class="bento-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
-              </div>
-              <h3>انبارگردانی و اکسل ۴ شیت فارسی</h3>
-              <p>تبدیل خودکار کارتن به عدد، کاردکس گردش کالا، مدیریت چند انبار و خروجی آماده اکسل (.xlsx) راست‌به‌چپ برای ارائه مستقیم به حسابدار.</p>
-            </div>
-            <div class="chip-row">
-              <span class="chip">چند انبار</span>
-              <span class="chip">کارتن به عدد</span>
-              <span class="chip">اکسل ۴ شیت</span>
-            </div>
-          </div>
-
-          <div class="bento-card bento-7">
-            <div>
-              <div class="bento-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-              </div>
-              <h3>امنیت بیومتریک، تقویم شمسی و شخصی‌سازی</h3>
-              <p>قفل اثرانگشت و پین‌کد روی داده‌های مالی، تبدیل آنی تومان و ریال، تاریخ کاملاً شمسی در تمام گزارش‌ها و اتصال مستقیم نسخه حرفه‌ای به حساب کافه‌بازار.</p>
-            </div>
-            <div class="chip-row">
-              <span class="chip">قفل اثرانگشت</span>
-              <span class="chip">تقویم تمام‌شمسی</span>
-              <span class="chip">بازیابی خودکار خرید</span>
-              <span class="chip">۶ تم مدرن</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 4: ANTI-SUBSCRIPTION PRICING + FAQ + KAARSA SUPPORT -->
-    <section id="pricing" class="section-pad" style="padding-top:16px;">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">شفاف و بدون تمدید سالانه</span>
-          <h2 class="section-title">رایگان شروع کن؛ یک‌بار برای همیشه حرفه‌ای شو</h2>
-          <p class="section-desc">برخلاف نرم‌افزارهای اشتراکی، در کارسا کارهای روزمره رایگان است و نسخه حرفه‌ای هرگز منقضی نمی‌شود</p>
-        </div>
-
-        <div class="pricing-grid">
-          <div class="price-card">
-            <span class="price-tag">رایگان همیشگی</span>
-            <h3>نسخه پایه کارسا</h3>
-            <div class="price-num-row">
-              <span class="price-num">۰ تومان</span>
-            </div>
-            <p style="font-size:13px;color:var(--ink-muted)">بدون محدودیت تعداد کالا و فاکتور</p>
-            <ul class="price-list">
-              <li><span class="chk">✓</span><span>ثبت نامحدود کالا، فاکتور فروش، خرید و مرجوعی</span></li>
-              <li><span class="chk">✓</span><span>موتور محاسبه سود واقعی ضدتورم و نمودار فروش</span></li>
-              <li><span class="chk">✓</span><span>دفتر حساب مشتریان، چک‌های صیادی و ثبت هزینه‌ها</span></li>
-              <li><span class="chk">✓</span><span>خروجی و اشتراک‌گذاری PDF و تصویر فاکتور</span></li>
-              <li><span class="chk">✓</span><span>بارکدخوان تکی دوربین و یادآورهای آفلاین</span></li>
-            </ul>
-            <a data-bazaar-link href="https://cafebazaar.ir/app/ir.appster.kaarsa" target="_blank" rel="noopener" class="btn btn-outline btn-full">نصب رایگان از کافه‌بازار</a>
-          </div>
-
-          <div class="price-card pro">
-            <span class="price-tag">یک‌بار پرداخت • دائمی روی حساب بازار</span>
-            <h3>نسخه حرفه‌ای کارسا (Pro)</h3>
-            <div class="price-num-row">
-              <span id="proPriceNum" class="price-num tnum">۴۹۰,۰۰۰ تومان</span>
-              <span id="proOldPrice" class="price-old tnum" style="display:none"></span>
-              <span id="proDiscBadge" class="price-disc" style="display:none"></span>
-            </div>
-            <p id="proNote" style="font-size:13px;color:var(--ink-2)">فقط یک‌بار پرداخت برای همیشه • بدون تمدید ماهانه یا سالانه</p>
-            <ul class="price-list">
-              <li><span class="chk">✓</span><span>تمامی امکانات نسخه رایگان + بازیابی دائمی روی گوشی جدید</span></li>
-              <li><span class="chk">✓</span><span>پشتیبان‌گیری رمزنگاری‌شده (.ksb) و بازیابی کامل</span></li>
-              <li><span class="chk">✓</span><span>خروجی جامع اکسل ۴ شیت فارسی (.xlsx) برای حسابدار</span></li>
-              <li><span class="chk">✓</span><span>چاپ مستقیم فاکتور و برچسب بارکد با پرینتر بلوتوثی</span></li>
-              <li><span class="chk">✓</span><span>اسکن متوالی بارکد، انبارگردانی سریع و مدیریت چند انبار</span></li>
-              <li><span class="chk">✓</span><span>قفل اثرانگشت و پین‌کد + تمام تم‌های رنگی</span></li>
-            </ul>
-            <a data-bazaar-link href="https://cafebazaar.ir/app/ir.appster.kaarsa" target="_blank" rel="noopener" class="btn btn-brand btn-full">فعال‌سازی دائمی از کافه‌بازار</a>
-          </div>
-        </div>
-
-        <!-- COMPACT FAQ -->
-        <div class="faq-wrap">
-          <h3 style="text-align:center;font-size:22px;font-weight:900;margin-bottom:20px;">سوالات متداول کاربران کارسا</h3>
-          <div id="faqList"></div>
-
-          <!-- KAARSA USER SUPPORT BAR -->
-          <div class="kaarsa-support-bar">
-            <div>
-              <strong style="font-size:15.5px;display:block;margin-bottom:3px;">پشتیبانی کاربران و صفحه رسمی کارسا</strong>
-              <span style="font-size:13px;color:var(--ink-muted);">برای راهنمای اتصال پرینتر، آموزش‌ها و پاسخگویی مستقیم در کنار شما هستیم</span>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              <a data-support-link href="https://rubika.ir/appster" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-                <span id="supportKaarsaLbl">پشتیبانی کارسا در روبیکا</span>
-              </a>
-              <a data-kaarsa-insta href="https://instagram.com/kaarsa.ir" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
-                اینستاگرام کارسا (<span id="kaarsaInstaLbl">@kaarsa.ir</span>)
+              <a href="https://cafebazaar.ir/app/ir.appster.kaarsa" target="_blank" rel="noopener noreferrer"
+                class="mt-8 btn-kaarsa block w-full py-3.5 rounded-2xl text-center text-sm font-extrabold">
+                دریافت و فعال‌سازی دائمی از بازار
               </a>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- CHAPTER 5: CINEMATIC BLACK & GOLD APPSTER STUDIO SECTION -->
-    <section id="studio" class="studio-section">
-      <div class="container">
-        <div class="studio-card">
-          <div class="studio-top">
-            <div class="studio-logo-ring">
-              <img src="assets/appster_logo.webp" alt="لوگوی گروه توسعه‌دهندگان اپستر"/>
+        <!-- Kaarsa Shopkeeper Support Strip -->
+        <div class="surface-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 mb-10">
+          <div class="text-center sm:text-right">
+            <h3 class="text-base font-black">پشتیبانی و ارتباط با تیم کارسا</h3>
+            <p class="text-xs sm:text-sm text-sec mt-0.5">یادگیری کل برنامه کمتر از ۱۰ دقیقه است؛ هر سوالی درباره پرینتر یا بکاپ داشتید پاسخگوییم.</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+            <a href="https://rubika.ir/appster" target="_blank" rel="noopener noreferrer"
+              class="px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/20 text-xs font-extrabold transition-colors">
+              💬 پشتیبانی روبیکا
+            </a>
+            <a href="https://instagram.com/kaarsa.ir" target="_blank" rel="noopener noreferrer"
+              class="px-4 py-2.5 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-700 dark:text-blue-400 hover:bg-blue-500/20 text-xs font-extrabold transition-colors">
+              📸 اینستاگرام کارسا (@kaarsa.ir)
+            </a>
+          </div>
+        </div>
+
+        <!-- Crisp 4-Question FAQ Accordion -->
+        <div class="space-y-3">
+          <h3 class="text-lg font-black mb-4">سوالات متداول</h3>
+          <div id="faqContainer" class="space-y-3">
+          <div class="faq-item surface-card rounded-2xl overflow-hidden">
+            <button type="button" class="faq-btn w-full px-5 py-4 text-right flex items-center justify-between text-sm font-extrabold">
+              <span>اگر گوشی‌ام عوض شود، نسخه حرفه‌ای و اطلاعاتم می‌پرد؟</span>
+              <span class="faq-icon text-blue-600 text-lg transition-transform">+</span>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-sec leading-relaxed">
+              خیر؛ مالکیت نسخه حرفه‌ای به حساب کافه‌بازار شما متصل است و روی گوشی جدید رایگان فعال می‌شود. اطلاعات مغازه را هم با فایل بکاپ رمزنگاری‌شده <code class="font-bold text-blue-600">.ksb</code> در چند ثانیه منتقل می‌کنید.
             </div>
-            <div>
-              <span id="studioEyebrow" class="studio-eyebrow">APPSTER STUDIO</span>
-              <h2 id="studioTitle">طراحی و مهندسی‌شده توسط استودیو اپستر</h2>
-              <p id="studioDesc">
-                ما در اپستر اپلیکیشن‌های موبایل، وب‌سایت‌ها و ابزارهای هوشمند کسب‌وکار را با تمرکز بر سرعت، سادگی و طراحی تراز اول می‌سازیم.
+          </div>
+
+          <div class="faq-item surface-card rounded-2xl overflow-hidden">
+            <button type="button" class="faq-btn w-full px-5 py-4 text-right flex items-center justify-between text-sm font-extrabold">
+              <span>آیا کارسا واقعاً بدون اینترنت کار می‌کند؟</span>
+              <span class="faq-icon text-blue-600 text-lg transition-transform">+</span>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-sec leading-relaxed">
+              بله، ۱۰۰٪ آفلاین است. تمام محاسبات، ثبت فاکتور، انبارداری و چاپ بلوتوثی روی حافظه داخلی گوشی انجام می‌شود و هیچ اطلاعاتی به سرور بیرونی ارسال نمی‌شود.
+            </div>
+          </div>
+
+          <div class="faq-item surface-card rounded-2xl overflow-hidden">
+            <button type="button" class="faq-btn w-full px-5 py-4 text-right flex items-center justify-between text-sm font-extrabold">
+              <span>کدام پرینترهای بلوتوثی به کارسا وصل می‌شوند؟</span>
+              <span class="faq-icon text-blue-600 text-lg transition-transform">+</span>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-sec leading-relaxed">
+              تمامی پرینترهای حرارتی استاندارد ESC/POS در عرض ۵۸ و ۸۰ میلی‌متر (مثل میوا، اسکار، بیکسلون، ایکس‌پرینتر و RPP02N). لیست کامل در بخش «مرکز آموزش» موجود است.
+            </div>
+          </div>
+
+          <div class="faq-item surface-card rounded-2xl overflow-hidden">
+            <button type="button" class="faq-btn w-full px-5 py-4 text-right flex items-center justify-between text-sm font-extrabold">
+              <span>نسخه رایگان محدودیت تعداد فاکتور یا کالا دارد؟</span>
+              <span class="faq-icon text-blue-600 text-lg transition-transform">+</span>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-sec leading-relaxed">
+              خیر، ثبت کالا، صدور فاکتور، دفتر نسیه، چک صیادی و محاسبه سود ضدتورم در نسخه رایگان کاملاً نامحدود و همیشگی است.
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <!-- SECTION 5: FULL-BLEED MATTE CARBON & GOLD "APPSTER STUDIO — MAKER'S STAMP & ECOSYSTEM" -->
+      <div id="appsterStudioSection" class="chapter-appster py-16 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <!-- Maker's Stamp Header -->
+          <div class="flex flex-col md:flex-row items-center gap-8 text-center md:text-right mb-14">
+            <!-- Exact Uploaded Appster Logo with Golden Halo -->
+            <div class="relative shrink-0">
+              <div class="absolute -inset-3 rounded-full bg-amber-500/20 blur-2xl pointer-events-none"></div>
+              <img class="appster-logo-img relative w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover ring-2 ring-amber-400/50 shadow-[0_0_40px_rgba(245,158,11,0.28)]" alt="لوگوی گروه توسعه‌دهندگان اپستر" />
+            </div>
+
+            <div class="flex-1">
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-[11px] font-extrabold tracking-widest mb-3">
+                APPSTER STUDIO • PRODUCT 01
+              </span>
+              <h2 class="text-2xl sm:text-4xl font-black leading-tight mb-3">
+                طراحی و مهندسی‌شده توسط <span class="appster-gold-text">گروه توسعه‌دهندگان اپستر</span>
+              </h2>
+              <p class="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl mb-6">
+                ما ابزارهای موبایلی و تحت‌وب سریع، مدرن و بدون پیچیدگی اضافه برای کسب‌وکارهای ایرانی می‌سازیم.
               </p>
-              <div class="studio-links">
-                <a data-studio-tg href="https://t.me/appster_admin" target="_blank" rel="noopener" class="btn btn-gold btn-sm">
-                  <span id="studioTgCta">سفارش طراحی اپ و سایت در تلگرام</span>
+
+              <!-- Studio Action Row -->
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+                <a href="https://appster.ir" target="_blank" rel="noopener noreferrer"
+                  class="px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 hover:border-amber-400/50 text-zinc-200 text-xs sm:text-sm font-bold transition-colors">
+                  🌐 سایت رسمی اپستر
                 </a>
-                <a data-studio-web href="https://appster.ir" target="_blank" rel="noopener" class="btn btn-dark-ghost btn-sm">
-                  وب‌سایت اپستر (<span id="studioWebLbl">appster.ir</span>)
+                <a href="https://instagram.com/appster_ir" target="_blank" rel="noopener noreferrer"
+                  class="px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 hover:border-amber-400/50 text-zinc-200 text-xs sm:text-sm font-bold transition-colors">
+                  📸 اینستاگرام اپستر (@appster_ir)
                 </a>
-                <a data-studio-insta href="https://instagram.com/appster_ir" target="_blank" rel="noopener" class="btn btn-dark-ghost btn-sm">
-                  اینستاگرام اپستر (<span id="studioInstaLbl">@appster_ir</span>)
+                <a href="https://t.me/appster_admin" target="_blank" rel="noopener noreferrer"
+                  class="btn-appster-gold px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black">
+                  ✈️ سفارش طراحی اپلیکیشن و سایت در تلگرام (@appster_admin)
                 </a>
               </div>
             </div>
           </div>
 
-          <div class="eco-head">
-            <h3>سایر محصولات استودیو اپستر</h3>
-            <span>اکوسیستم ابزارهای هوشمند ساخته‌شده توسط تیم ما</span>
+          <!-- Ecosystem Discovery Shelf ("سایر محصولات استودیو اپستر") -->
+          <div class="pt-10 border-t border-white/10">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="text-base sm:text-lg font-black text-white">سایر محصولات استودیو اپستر</h3>
+              <span class="text-xs text-zinc-500 font-semibold">اکوسیستم ابزارهای مالی و کاربردی</span>
+            </div>
+
+            <div id="ecosystemGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- Product 01: Kaarsa -->
+              <div class="rounded-2xl bg-white/[0.04] border border-amber-400/35 p-5 flex flex-col justify-between transition-transform hover:-translate-y-1">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2.5">
+                      <img class="kaarsa-logo-img w-9 h-9 object-contain bg-white rounded-xl p-1" alt="کارسا" />
+                      <span class="text-xs font-black text-zinc-500 tabular-nums">01</span>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-extrabold">در حال مشاهده</span>
+                  </div>
+                  <h4 class="text-base font-black text-white mb-1">کارسا (Kaarsa)</h4>
+                  <p class="text-xs text-zinc-400 leading-relaxed">حسابداری فروشگاهی، انبارداری و محاسبه سود واقعی ضدتورم — ۱۰۰٪ آفلاین.</p>
+                </div>
+                <div class="mt-5 text-xs font-bold text-cyan-400">محصول فعال روی kaarsa.ir</div>
+              </div>
+
+              <!-- Product 02: Hesabdar Jibi -->
+              <div class="rounded-2xl bg-white/[0.03] border border-white/10 hover:border-amber-400/30 p-5 flex flex-col justify-between transition-all hover:-translate-y-1">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-400/30 text-blue-400 flex items-center justify-center font-black text-sm">ح</div>
+                      <span class="text-xs font-black text-zinc-500 tabular-nums">02</span>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-white/10 text-zinc-300 text-[11px] font-bold">محصول اپستر</span>
+                  </div>
+                  <h4 class="text-base font-black text-white mb-1">حسابدار جیبی</h4>
+                  <p class="text-xs text-zinc-400 leading-relaxed">صدور سریع فاکتور و مدیریت دفتر حساب روزانه برای مشاغل خدماتی و آزاد.</p>
+                </div>
+                <a href="https://cafebazaar.ir/developer/appster" target="_blank" rel="noopener noreferrer"
+                  class="mt-5 inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-400 hover:underline">
+                  <span>مشاهده در کافه‌بازار</span>
+                  <span>←</span>
+                </a>
+              </div>
+
+              <!-- Product 03: Darapay -->
+              <div class="rounded-2xl bg-white/[0.03] border border-white/10 hover:border-amber-400/30 p-5 flex flex-col justify-between transition-all hover:-translate-y-1">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-400 flex items-center justify-center font-black text-sm">د</div>
+                      <span class="text-xs font-black text-zinc-500 tabular-nums">03</span>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 text-[11px] font-extrabold">به‌زودی در بازار</span>
+                  </div>
+                  <h4 class="text-base font-black text-white mb-1">داراپای (Darapay)</h4>
+                  <p class="text-xs text-zinc-400 leading-relaxed">مدیریت مالی شخصی، چک، اقساط و رصد لحظه‌ای ارزش دارایی‌ها، طلا و ارز.</p>
+                </div>
+                <div class="mt-5 text-xs font-semibold text-zinc-500">در حال تکمیل نسخه اول</div>
+              </div>
+            </div>
           </div>
-          <div id="ecoGrid" class="eco-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 2: ACADEMY ("مرکز آموزش")
+         ====================================================================== -->
+    <section id="view-academy" data-view="academy" class="hidden py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-extrabold text-blue-600">مستندات و آموزش ویدیویی آپارات</span>
+          <h1 class="text-2xl sm:text-4xl font-black mt-2 mb-3">مرکز آموزش <span class="kaarsa-gradient-text">کارسا</span></h1>
+          <p class="text-sm sm:text-base text-sec">ویدیوهای کوتاه ۱ تا ۳ دقیقه‌ای برای راه‌اندازی سریع مغازه، اتصال پرینتر بلوتوثی و تهیه بکاپ امن.</p>
+        </div>
+
+        <!-- Search & Category Filter Pills -->
+        <div class="surface-card rounded-3xl p-4 sm:p-5 mb-8 space-y-4">
+          <input id="academySearch" type="search" placeholder="جستجو در آموزش‌ها (مثلاً پرینتر، بارکد، چک، اکسل)..."
+            class="fintech-input w-full px-4 py-3 rounded-2xl text-sm font-medium" />
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-cat="all" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold btn-kaarsa">همه</button>
+            <button type="button" data-cat="start" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold surface-subtle text-sec">شروع کار</button>
+            <button type="button" data-cat="sales" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold surface-subtle text-sec">فاکتور و فروش</button>
+            <button type="button" data-cat="printer" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold surface-subtle text-sec">پرینتر و بارکد</button>
+            <button type="button" data-cat="checks" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold surface-subtle text-sec">چک و حساب</button>
+            <button type="button" data-cat="backup" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold surface-subtle text-sec">بکاپ و اکسل</button>
+          </div>
+        </div>
+
+        <!-- 5 Tutorial Cards Grid -->
+        <div id="videoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-14"></div>
+
+        <!-- Compatible Bluetooth Thermal Printers & 3-Step Pairing Guide -->
+        <div class="surface-card rounded-3xl p-6 sm:p-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7">
+              <h2 class="text-xl font-black mb-2">پرینترهای حرارتی بلوتوثی سازگار</h2>
+              <p class="text-xs sm:text-sm text-sec mb-5">کارسا با تمامی فیش‌پرینترهای استاندارد ESC/POS در عرض ۵۸ و ۸۰ میلی‌متر سازگار است:</p>
+              <div class="overflow-x-auto">
+                <table class="w-full text-right text-xs sm:text-sm">
+                  <thead>
+                    <tr class="border-b border-slate-200/70 dark:border-white/10 text-mut">
+                      <th class="py-2.5 px-2">برند و مدل</th>
+                      <th class="py-2.5 px-2">عرض رول</th>
+                      <th class="py-2.5 px-2">وضعیت سازگاری</th>
+                    </tr>
+                  </thead>
+                  <tbody id="printersTableBody" class="divide-y divide-slate-200/50 dark:divide-white/5 text-sec">
+                    <tr><td class="py-2.5 px-2 font-bold">میوا (Meva) TP-860 / 880</td><td class="py-2.5 px-2">۸۰ میلی‌متر</td><td class="py-2.5 px-2 text-emerald-600 dark:text-emerald-400 font-bold">✓ کامل</td></tr>
+                    <tr><td class="py-2.5 px-2 font-bold">اسکار (Oscar) POS88 / 58</td><td class="py-2.5 px-2">۵۸ و ۸۰ میلی‌متر</td><td class="py-2.5 px-2 text-emerald-600 dark:text-emerald-400 font-bold">✓ کامل</td></tr>
+                    <tr><td class="py-2.5 px-2 font-bold">بیکسلون (Bixolon) SPP-R200</td><td class="py-2.5 px-2">۵۸ میلی‌متر</td><td class="py-2.5 px-2 text-emerald-600 dark:text-emerald-400 font-bold">✓ کامل</td></tr>
+                    <tr><td class="py-2.5 px-2 font-bold">ایکس‌پرینتر (Xprinter) XP-P300 / Q200</td><td class="py-2.5 px-2">۵۸ و ۸۰ میلی‌متر</td><td class="py-2.5 px-2 text-emerald-600 dark:text-emerald-400 font-bold">✓ کامل</td></tr>
+                    <tr><td class="py-2.5 px-2 font-bold">RPP02N (جیبی بلوتوثی)</td><td class="py-2.5 px-2">۵۸ میلی‌متر</td><td class="py-2.5 px-2 text-emerald-600 dark:text-emerald-400 font-bold">✓ کامل</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 surface-subtle rounded-2xl p-5 space-y-4">
+              <h3 class="text-base font-black">راهنمای ۳ مرحله‌ای اتصال بلوتوث</h3>
+              <div class="flex gap-3 text-xs sm:text-sm text-sec">
+                <span class="w-6 h-6 rounded-full bg-blue-600 text-white font-black flex items-center justify-center shrink-0 text-xs">۱</span>
+                <span>بلوتوث گوشی را روشن کنید و پرینتر را در تنظیمات اندروید با رمز <code class="font-bold text-blue-600">0000</code> یا <code class="font-bold text-blue-600">1234</code> جفت (Pair) کنید.</span>
+              </div>
+              <div class="flex gap-3 text-xs sm:text-sm text-sec">
+                <span class="w-6 h-6 rounded-full bg-blue-600 text-white font-black flex items-center justify-center shrink-0 text-xs">۲</span>
+                <span>در صفحه پیش‌نمایش فاکتور کارسا، دکمه <strong>چاپ بلوتوثی</strong> را بزنید و نام پرینتر را انتخاب کنید.</span>
+              </div>
+              <div class="flex gap-3 text-xs sm:text-sm text-sec">
+                <span class="w-6 h-6 rounded-full bg-blue-600 text-white font-black flex items-center justify-center shrink-0 text-xs">۳</span>
+                <span>عرض کاغذ (۵۸ یا ۸۰ میلی‌متر) را انتخاب کنید؛ اتصال برای چاپ‌های بعدی خودکار ذخیره می‌شود.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3: FREE SHOPKEEPER TOOLS ("ابزارهای رایگان")
+         ====================================================================== -->
+    <section id="view-tools" data-view="tools" class="hidden py-12 sm:py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-9">
+          <span class="text-xs font-extrabold text-blue-600">ابزارهای رایگان روزمره بازار</span>
+          <h1 class="text-2xl sm:text-4xl font-black mt-2 mb-3">محاسبه‌گرهای <span class="kaarsa-gradient-text">سود و چک صیادی</span></h1>
+          <p class="text-sm sm:text-base text-sec">دقیق، سریع و بدون ارسال داده — مستقیماً روی مرورگر گوشی شما.</p>
+        </div>
+
+        <div class="surface-card rounded-3xl p-4 sm:p-7">
+          <!-- Tool Tabs -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 rounded-2xl surface-subtle mb-7">
+            <button type="button" data-tool-tab="profit" class="tool-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all">۱. سود واقعی ضدتورم</button>
+            <button type="button" data-tool-tab="ras" class="tool-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all">۲. رأس چک صیادی</button>
+            <button type="button" data-tool-tab="words" class="tool-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all">۳. حروفی چک صیادی</button>
+          </div>
+
+          <!-- TOOL 1: Anti-Inflation Profit -->
+          <div id="tool-profit" class="tool-panel space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-sec mb-1.5">قیمت خرید قبلی (تومان)</label>
+                <input id="pOldBuy" type="number" value="1000000" min="0" step="10000" class="fintech-input tabular-nums w-full px-4 py-3 rounded-xl text-sm font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-sec mb-1.5">قیمت خرید امروز / جایگزینی (تومان)</label>
+                <input id="pNewBuy" type="number" value="1300000" min="0" step="10000" class="fintech-input tabular-nums w-full px-4 py-3 rounded-xl text-sm font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-sec mb-1.5">قیمت فروش شما (تومان)</label>
+                <input id="pSell" type="number" value="1500000" min="0" step="10000" class="fintech-input tabular-nums w-full px-4 py-3 rounded-xl text-sm font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-sec mb-1.5">تعداد فروش</label>
+                <input id="pQty" type="number" value="10" min="1" step="1" class="fintech-input tabular-nums w-full px-4 py-3 rounded-xl text-sm font-bold" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <div class="rounded-2xl p-4 surface-subtle">
+                <div class="text-xs text-mut font-semibold">سود دفتری (ظاهری)</div>
+                <div id="outBookProfit" class="text-lg font-black tabular-nums mt-1">۵,۰۰۰,۰۰۰ تومان</div>
+              </div>
+              <div class="rounded-2xl p-4 bg-amber-500/10 border border-amber-500/25">
+                <div class="text-xs text-amber-600 dark:text-amber-400 font-bold">ذخیره جایگزینی تورم</div>
+                <div id="outInfReserve" class="text-lg font-black text-amber-600 dark:text-amber-400 tabular-nums mt-1">۳,۰۰۰,۰۰۰ تومان</div>
+              </div>
+              <div id="outRealBox" class="rounded-2xl p-4 bg-emerald-500/10 border border-emerald-500/30">
+                <div class="text-xs text-emerald-600 dark:text-emerald-400 font-bold">سود واقعی قابل برداشت</div>
+                <div id="outRealProfit" class="text-lg font-black text-emerald-600 dark:text-emerald-400 tabular-nums mt-1">۲,۰۰۰,۰۰۰ تومان</div>
+              </div>
+            </div>
+            <div id="outLossAlert" class="hidden rounded-2xl p-4 bg-rose-500/10 border border-rose-500/35 text-rose-600 dark:text-rose-400 text-xs sm:text-sm font-bold">
+              ⚠️ هشدار ضرر واقعی! قیمت فروش شما کمتر از قیمت جایگزینی امروز کالاست.
+            </div>
+          </div>
+
+          <!-- TOOL 2: Sayad Check Ras + Jalali Date -->
+          <div id="tool-ras" class="tool-panel hidden space-y-5">
+            <p class="text-xs sm:text-sm text-sec">مبلغ (تومان) و تعداد روز تا سررسید هر چک را وارد کنید تا تاریخ دقیق <strong>رأس چک‌ها به تقویم شمسی</strong> محاسبه شود.</p>
+            <div id="rasRows" class="space-y-2.5"></div>
+            <button type="button" id="addRasRowBtn" class="px-4 py-2 rounded-xl surface-subtle hover:border-blue-500 text-xs font-extrabold">+ افزودن چک جدید</button>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <div class="rounded-2xl p-4 surface-subtle">
+                <div class="text-xs text-mut font-semibold">مجموع مبلغ چک‌ها</div>
+                <div id="rasTotalAmount" class="text-lg font-black tabular-nums mt-1">۰ تومان</div>
+              </div>
+              <div class="rounded-2xl p-4 bg-blue-500/10 border border-blue-500/25">
+                <div class="text-xs text-blue-600 dark:text-blue-400 font-bold">میانگین وزنی (رأس)</div>
+                <div id="rasAvgDays" class="text-lg font-black text-blue-600 dark:text-blue-400 tabular-nums mt-1">۰ روز</div>
+              </div>
+              <div class="rounded-2xl p-4 bg-emerald-500/10 border border-emerald-500/30">
+                <div class="text-xs text-emerald-600 dark:text-emerald-400 font-bold">تاریخ شمسی سررسید رأس</div>
+                <div id="rasJalaliDate" class="text-lg font-black text-emerald-600 dark:text-emerald-400 tabular-nums mt-1">—</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TOOL 3: Number to Persian Words for Sayad Check -->
+          <div id="tool-words" class="tool-panel hidden space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-sec mb-1.5">مبلغ عددی چک را وارد کنید</label>
+                <input id="wordsInput" type="text" inputmode="numeric" value="12500000" placeholder="مثلاً 12500000"
+                  class="fintech-input tabular-nums w-full px-4 py-3 rounded-xl text-base font-black" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-sec mb-1.5">واحد ورودی</label>
+                <select id="wordsUnit" class="fintech-input w-full px-4 py-3 rounded-xl text-sm font-bold">
+                  <option value="toman">تومان (تبدیل به ریال چک)</option>
+                  <option value="rial">ریال</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="rounded-2xl p-5 surface-subtle space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-blue-600 dark:text-cyan-400">متن رسمی برای نوشتن روی برگه چک صیادی:</span>
+                <button type="button" id="copyWordsBtn" class="btn-kaarsa px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0">📋 کپی متن</button>
+              </div>
+              <div id="wordsOutput" class="text-base sm:text-lg font-black leading-relaxed">—</div>
+              <div id="wordsSubOutput" class="text-xs text-mut font-semibold tabular-nums"></div>
+            </div>
+          </div>
+
+          <!-- Subtle Bottom Conversion Banner inside Tools -->
+          <div class="mt-8 pt-6 border-t border-slate-200/60 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3 text-center sm:text-right">
+              <img class="kaarsa-logo-img w-9 h-9 object-contain shrink-0" alt="کارسا" />
+              <div>
+                <div class="text-sm font-black">می‌خواهی همه چک‌ها و سود ضدتورم مغازه‌ات خودکار محاسبه شود؟</div>
+                <div class="text-xs text-sec mt-0.5">اپلیکیشن کارسا را رایگان نصب کن و همیشه آفلاین در جیب داشته باش.</div>
+              </div>
+            </div>
+            <a href="https://cafebazaar.ir/app/ir.appster.kaarsa" target="_blank" rel="noopener noreferrer"
+              class="btn-kaarsa px-5 py-2.5 rounded-xl text-xs font-extrabold shrink-0">
+              نصب رایگان از بازار
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- =================================================================
-       VIEW 2: ACADEMY & PRINTER DOCS (APARAT)
-       ================================================================= -->
-  <section id="view-academy" class="view-section section-pad">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">مرکز آموزش ویدیویی آپارات</span>
-        <h2 class="section-title">کارسا را در کمتر از ۱۰ دقیقه حرفه‌ای یاد بگیر</h2>
-        <p class="section-desc">ویدیوهای کوتاه و کاربردی با پخش مستقیم از آپارات، بدون نیاز به فیلترشکن</p>
-      </div>
-
-      <div class="controls-row">
-        <div id="tutCats" class="cat-pills"></div>
-        <input id="tutSearch" class="field-input tut-search" type="search" placeholder="جستجو در ویدیوهای آموزشی..."/>
-      </div>
-      <div id="tutGrid" class="tut-grid"></div>
-
-      <!-- Printers Compatibility -->
-      <div class="section-head" style="margin-bottom:28px;">
-        <span class="eyebrow">سازگاری سخت‌افزاری</span>
-        <h2 class="section-title" style="font-size:clamp(22px,3vw,32px);">راهنمای پرینترهای حرارتی بلوتوثی</h2>
-        <p id="printersIntro" class="section-desc"></p>
-      </div>
-
-      <div class="two-col">
-        <div class="card-box" style="overflow-x:auto;">
-          <table class="printer-table">
-            <thead>
-              <tr>
-                <th>برند</th>
-                <th>مدل‌های پرفروش سازگار</th>
-                <th>عرض کاغذ</th>
-              </tr>
-            </thead>
-            <tbody id="printerTableBody"></tbody>
-          </table>
-        </div>
-        <div class="card-box">
-          <h3 style="font-size:16.5px;font-weight:800;margin-bottom:16px;">۳ قدم ساده برای اولین چاپ بلوتوثی</h3>
-          <div id="printerSteps"></div>
-        </div>
-      </div>
-
-      <!-- Changelog -->
-      <div style="max-width:820px;margin:0 auto;">
-        <h3 style="font-size:20px;font-weight:900;margin-bottom:16px;">تاریخچه نسخه‌های کارسا</h3>
-        <div id="changelogList"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =================================================================
-       VIEW 3: FREE SHOPKEEPER TOOLS (SEO MAGNET)
-       ================================================================= -->
-  <section id="view-tools" class="view-section section-pad">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">ابزارهای رایگان و آنلاین کارسا</span>
-        <h2 class="section-title">محاسبه‌گرهای ضروری برای مغازه‌داران</h2>
-        <p class="section-desc">رایگان، سریع و بدون نیاز به ثبت‌نام</p>
-      </div>
-
-      <div class="card-box">
-        <div class="tool-tabs">
-          <button type="button" class="tool-tab active" data-target="panelProfit">سود واقعی ضدتورم</button>
-          <button type="button" class="tool-tab" data-target="panelRas">رأس چک صیادی</button>
-          <button type="button" class="tool-tab" data-target="panelSayad">عدد به حروف چک</button>
-        </div>
-
-        <!-- Tool 1 -->
-        <div id="panelProfit" class="tool-panel active">
-          <div class="tool-grid">
-            <div>
-              <div class="field-group">
-                <label for="tBuy">قیمت خرید قبلی هر عدد (تومان)</label>
-                <input id="tBuy" class="field-input tnum" type="text" inputmode="numeric" value="100000"/>
-              </div>
-              <div class="field-group">
-                <label for="tRep">قیمت خرید روز / جایگزینی هر عدد (تومان)</label>
-                <input id="tRep" class="field-input tnum" type="text" inputmode="numeric" value="125000"/>
-              </div>
-              <div class="field-group">
-                <label for="tSell">قیمت فروش هر عدد (تومان)</label>
-                <input id="tSell" class="field-input tnum" type="text" inputmode="numeric" value="145000"/>
-              </div>
-              <div class="field-group">
-                <label for="tQty">تعداد فروش</label>
-                <input id="tQty" class="field-input tnum" type="text" inputmode="numeric" value="10"/>
-              </div>
-            </div>
-            <div class="res-box">
-              <div class="res-row">
-                <span>سود دفتری (ظاهری):</span>
-                <span id="tPaperOut" class="res-val tnum">۴۵۰,۰۰۰ تومان</span>
-              </div>
-              <div class="res-row">
-                <span>ذخیره جایگزینی تورم:</span>
-                <span id="tReserveOut" class="res-val res-warn tnum">۲۵۰,۰۰۰ تومان</span>
-              </div>
-              <div class="res-row">
-                <span>سود واقعی ضدتورم:</span>
-                <span id="tRealOut" class="res-val res-good tnum">۲۰۰,۰۰۰ تومان</span>
-              </div>
-              <div id="tProfitNote" class="res-note"></div>
-            </div>
+  <!-- ========================================================================
+       CLEAN DUAL-BRAND FOOTER
+       ======================================================================== -->
+  <footer class="border-t border-slate-200/70 dark:border-white/10 py-10 pb-24 sm:pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3.5">
+          <img class="kaarsa-logo-img w-9 h-9 object-contain" alt="کارسا" />
+          <span class="text-slate-300 dark:text-slate-700">×</span>
+          <img class="appster-logo-img w-9 h-9 rounded-full object-cover ring-1 ring-amber-500/40" alt="اپستر" />
+          <div>
+            <div class="text-sm font-black">کارسا • محصولی از گروه توسعه‌دهندگان اپستر</div>
+            <div class="text-xs text-mut mt-0.5">© ۱۴۰۵ تمامی حقوق برای استودیو اپستر محفوظ است.</div>
           </div>
         </div>
 
-        <!-- Tool 2 -->
-        <div id="panelRas" class="tool-panel">
-          <div class="tool-grid">
-            <div>
-              <div style="display:grid;grid-template-columns:1.2fr 1fr 38px;gap:8px;margin-bottom:8px;font-size:12px;color:var(--ink-muted);font-weight:700;">
-                <span>مبلغ چک (تومان)</span>
-                <span>روز تا سررسید</span>
-                <span></span>
-              </div>
-              <div id="checkRows"></div>
-              <button id="addCheckBtn" type="button" class="btn btn-outline btn-sm">+ افزودن چک جدید</button>
-            </div>
-            <div class="res-box">
-              <div class="res-row">
-                <span>جمع کل چک‌ها:</span>
-                <span id="rasTotal" class="res-val tnum">۰ تومان</span>
-              </div>
-              <div class="res-row">
-                <span>رأس چک به روز:</span>
-                <span id="rasDays" class="res-val res-warn tnum">۰ روز</span>
-              </div>
-              <div class="res-row">
-                <span>تاریخ شمسی رأس چک:</span>
-                <span id="rasShamsi" class="res-val res-good tnum">—</span>
-              </div>
-              <div class="res-note">
-                در اپلیکیشن کارسا تمام چک‌های صیادی با هشدار خودکار قبل از سررسید مدیریت می‌شوند.
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tool 3 -->
-        <div id="panelSayad" class="tool-panel">
-          <div class="tool-grid">
-            <div>
-              <div class="field-group">
-                <label for="sayadNum">مبلغ چک را وارد کنید</label>
-                <input id="sayadNum" class="field-input tnum" type="text" inputmode="numeric" value="12500000"/>
-              </div>
-              <div class="field-group">
-                <label for="sayadUnit">واحد مبلغ</label>
-                <select id="sayadUnit" class="field-input">
-                  <option value="toman" selected>تومان (تبدیل خودکار به حروف ریال برای برگه چک)</option>
-                  <option value="rial">ریال</option>
-                </select>
-              </div>
-            </div>
-            <div class="res-box">
-              <div style="font-size:12.5px;color:var(--ink-muted);font-weight:700;margin-bottom:8px;">متن رسمی برای نوشتن روی برگه چک صیادی:</div>
-              <div id="sayadWordsRial" class="words-box"></div>
-              <div id="sayadWordsToman" style="font-size:13px;color:var(--ink-2);margin-bottom:14px;"></div>
-              <button id="copyWordsBtn" type="button" class="btn btn-primary btn-sm">کپی متن حروفی چک</button>
-            </div>
-          </div>
+        <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-bold text-sec">
+          <button type="button" data-view-target="home" class="hover:text-blue-600">معرفی محصول</button>
+          <button type="button" data-view-target="academy" class="hover:text-blue-600">مرکز آموزش</button>
+          <button type="button" data-view-target="tools" class="hover:text-blue-600">ابزارهای رایگان</button>
+          <a href="https://rubika.ir/appster" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600">پشتیبانی کارسا</a>
+          <a href="https://appster.ir" target="_blank" rel="noopener noreferrer" class="text-amber-600 dark:text-amber-400 hover:underline">appster.ir</a>
         </div>
       </div>
-
-      <!-- Smart conversion bar under tools -->
-      <div class="kaarsa-support-bar" style="margin-top:24px;">
-        <div>
-          <strong style="font-size:15px;display:block;">می‌خوای همه این محاسبات خودکار روی هر فاکتور انجام بشه؟</strong>
-          <span style="font-size:13px;color:var(--ink-muted);">اپلیکیشن کارسا را رایگان از کافه‌بازار نصب کن و بدون اینترنت حسابت را دقیق نگه دار.</span>
-        </div>
-        <a data-bazaar-link href="https://cafebazaar.ir/app/ir.appster.kaarsa" target="_blank" rel="noopener" class="btn btn-brand btn-sm">نصب رایگان کارسا</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer>
-    <div class="container footer-inner">
-      <div class="footer-brands">
-        <img class="footer-mini-logo" src="assets/kaarsa_logo.webp" alt="کارسا"/>
-        <span style="color:var(--border-strong)">×</span>
-        <img class="footer-mini-logo" style="border-radius:50%;" src="assets/appster_logo.webp" alt="اپستر"/>
-        <span id="footerCopy" class="footer-meta">© کارسا — گروه توسعه‌دهندگان اپستر</span>
-      </div>
-      <div class="footer-meta">kaarsa.ir • ۱۰۰٪ آفلاین و خصوصی</div>
     </div>
   </footer>
 
-  <!-- ==================== FLOATING CONVERSION DOCK ==================== -->
-  <div id="floatingDock" class="floating-dock">
-    <img src="assets/kaarsa_logo.webp" alt="کارسا"/>
-    <span class="dock-text">کارسا — حسابداری ضدتورم و ۱۰۰٪ آفلاین</span>
-    <a data-bazaar-link href="https://cafebazaar.ir/app/ir.appster.kaarsa" target="_blank" rel="noopener" class="btn btn-brand btn-sm">نصب رایگان از بازار</a>
-  </div>
-
-  <!-- ==================== VIDEO MODAL ==================== -->
-  <div id="videoModal" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 id="videoModalTitle" style="font-size:16.5px;font-weight:800;"></h3>
-        <button id="closeVideoBtn" class="modal-close" type="button">×</button>
+  <!-- ========================================================================
+       FLOATING CONVERSION DOCK (APPEARS AFTER HERO SCROLL)
+       ======================================================================== -->
+  <div id="floatingDock" class="dock-hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md">
+    <div class="glass-nav rounded-2xl px-3.5 py-2.5 shadow-2xl border border-slate-200/80 dark:border-white/15 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <img class="kaarsa-logo-img w-8 h-8 object-contain" alt="کارسا" />
+        <div>
+          <div class="text-xs font-black leading-none">کارسا</div>
+          <div class="text-[10px] text-mut font-semibold mt-0.5">۱۰۰٪ آفلاین • بدون اشتراک</div>
+        </div>
       </div>
-      <div id="videoFrame" class="video-frame"></div>
-      <p id="videoModalDesc" style="font-size:13.5px;color:var(--ink-2);margin-bottom:14px;"></p>
-      <a id="videoExtLink" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">مشاهده مستقیم در آپارات</a>
+      <a href="https://cafebazaar.ir/app/ir.appster.kaarsa" target="_blank" rel="noopener noreferrer"
+        class="btn-kaarsa px-4 py-2 rounded-xl text-xs font-extrabold shrink-0">
+        نصب رایگان از بازار
+      </a>
     </div>
   </div>
 
-  <div id="toast" class="toast"></div>
+  <!-- APARAT VIDEO MODAL -->
+  <div id="videoModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="surface-card rounded-3xl max-w-xl w-full p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="videoModalTitle" class="text-base sm:text-lg font-black">عنوان ویدیو</h3>
+        <button type="button" id="closeVideoModal" class="w-9 h-9 rounded-xl surface-subtle flex items-center justify-center hover:text-rose-500">✕</button>
+      </div>
+      <div id="videoModalPlayer" class="aspect-video rounded-2xl bg-slate-950 border border-white/10 overflow-hidden flex flex-col items-center justify-center text-center p-6 text-white">
+        <div class="w-14 h-14 rounded-full bg-blue-600/30 border border-blue-400/50 flex items-center justify-center text-xl mb-3">▶</div>
+        <div class="text-sm font-black mb-1">پخش‌کننده مستقیم آپارات (Aparat Embed)</div>
+        <p id="videoModalDesc" class="text-xs text-slate-300 max-w-sm leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
 
-  <script src="app.js"></script>
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastNotification" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[80] opacity-0 pointer-events-none translate-y-3 px-5 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-extrabold shadow-xl border border-white/15">
+    انجام شد!
+  </div>
+
+  <!-- ========================================================================
+       INTERACTIVE JAVASCRIPT (EXACT LOGOS, LIVE DEMO, SIMULATOR, TOOLS)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ----------------------------------------------------------------------
+      // 0. EXACT UPLOADED LOGO DATA URIS (NO CUSTOM SVG REPLACEMENT)
+      // ----------------------------------------------------------------------
+      const KAARSA_LOGO_URI = "data:image/webp;base64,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";
+
+      const APPSTER_LOGO_URI = "data:image/webp;base64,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";
+
+      document.querySelectorAll('.kaarsa-logo-img').forEach((img) => {
+        img.onerror = function () { this.onerror = null; this.src = KAARSA_LOGO_URI; };
+        img.src = 'assets/kaarsa_logo.webp';
+      });
+      document.querySelectorAll('.appster-logo-img').forEach((img) => {
+        img.onerror = function () { this.onerror = null; this.src = APPSTER_LOGO_URI; };
+        img.src = 'assets/appster_logo.webp';
+      });
+
+      // Helpers
+      const faDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      const toFa = (v) => String(v).replace(/\d/g, (d) => faDigits[Number(d)]);
+      const fmtNum = (n) => toFa(Math.round(n).toLocaleString('en-US'));
+      const fmtToman = (n) => `${n < 0 ? '−' : ''}${fmtNum(Math.abs(n))} تومان`;
+
+      // Toast
+      const toastEl = document.getElementById('toastNotification');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('opacity-0', 'translate-y-3');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('opacity-0', 'translate-y-3');
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+        }, 2300);
+      }
+
+      // ----------------------------------------------------------------------
+      // 1. LIGHT / DARK THEME TOGGLE (DEFAULT: LIGHT MARBLE FINTECH)
+      // ----------------------------------------------------------------------
+      const htmlEl = document.documentElement;
+      const iconMoon = document.getElementById('iconMoon');
+      const iconSun = document.getElementById('iconSun');
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        htmlEl.classList.toggle('dark', theme === 'dark');
+        iconMoon.classList.toggle('hidden', theme === 'dark');
+        iconSun.classList.toggle('hidden', theme === 'light');
+        try { localStorage.setItem('kaarsa_fintech_theme', theme); } catch (_) {}
+      }
+
+      try {
+        const saved = localStorage.getItem('kaarsa_fintech_theme');
+        if (saved === 'dark' || saved === 'light') applyTheme(saved);
+      } catch (_) {}
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        applyTheme(htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+      });
+
+      // ----------------------------------------------------------------------
+      // 2. MULTI-VIEW NAVIGATION
+      // ----------------------------------------------------------------------
+      const mobileMenu = document.getElementById('mobileMenu');
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      function switchView(viewName) {
+        document.querySelectorAll('[data-view]').forEach((sec) => {
+          sec.classList.toggle('hidden', sec.getAttribute('data-view') !== viewName);
+        });
+        document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-view-target') === viewName;
+          btn.className = active
+            ? 'nav-tab-btn px-4 py-2 rounded-xl text-sm font-extrabold btn-kaarsa transition-all'
+            : 'nav-tab-btn px-4 py-2 rounded-xl text-sm font-bold text-sec hover:text-blue-600 transition-all';
+        });
+        mobileMenu.classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-view-target]').forEach((el) => {
+        el.addEventListener('click', () => switchView(el.getAttribute('data-view-target')));
+      });
+      switchView('home');
+
+      // Smooth Anchor Scrolls
+      document.getElementById('scrollToAppsterBtn').addEventListener('click', () => {
+        document.getElementById('appsterStudioSection').scrollIntoView({ behavior: 'smooth' });
+      });
+      document.getElementById('scrollToShockBtn').addEventListener('click', () => {
+        document.getElementById('antiInflationBand').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Floating Conversion Dock on Scroll
+      const floatingDock = document.getElementById('floatingDock');
+      const heroSection = document.getElementById('heroSection');
+      window.addEventListener('scroll', () => {
+        const homeActive = !document.getElementById('view-home').classList.contains('hidden');
+        if (!homeActive) {
+          floatingDock.classList.remove('dock-hidden');
+          return;
+        }
+        const heroBottom = heroSection.getBoundingClientRect().bottom;
+        floatingDock.classList.toggle('dock-hidden', heroBottom > 120);
+      }, { passive: true });
+
+      // ----------------------------------------------------------------------
+      // 3. INTERACTIVE LIVE PHONE MINI-DEMO (3 TABS + GENTLE DESKTOP TILT)
+      // ----------------------------------------------------------------------
+      const phoneStage = document.getElementById('phoneStage');
+      const phoneFrame = document.getElementById('phoneFrame');
+      phoneStage.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const r = phoneStage.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width - 0.5) * 10;
+        const y = ((e.clientY - r.top) / r.height - 0.5) * -8;
+        phoneFrame.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+      });
+      phoneStage.addEventListener('pointerleave', () => {
+        phoneFrame.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+
+      function switchDemoTab(tabName) {
+        document.querySelectorAll('.demo-panel').forEach((p) => {
+          p.classList.toggle('hidden', p.id !== `demo-tab-${tabName}`);
+        });
+        document.querySelectorAll('.demo-tab-btn').forEach((b) => {
+          const act = b.getAttribute('data-demo-tab') === tabName;
+          b.className = act
+            ? 'demo-tab-btn py-2 rounded-xl text-[11px] font-extrabold bg-blue-600 text-white transition-all'
+            : 'demo-tab-btn py-2 rounded-xl text-[11px] font-bold text-slate-500 hover:bg-slate-100 transition-all';
+        });
+      }
+      document.querySelectorAll('.demo-tab-btn').forEach((b) => {
+        b.addEventListener('click', () => switchDemoTab(b.getAttribute('data-demo-tab')));
+      });
+      switchDemoTab('dashboard');
+
+      // Demo Tab 1: Live Add Sale
+      let dSales = 12400000;
+      let dReal = 2150000;
+      let dReserve = 1450000;
+      let dCount = 6;
+      let dBarPct = 68;
+
+      document.getElementById('demoAddSaleBtn').addEventListener('click', () => {
+        dSales += 1850000;
+        dReal += 320000;
+        dReserve += 210000;
+        dCount += 1;
+        dBarPct = Math.min(98, dBarPct + 6);
+        document.getElementById('demoSalesVal').textContent = fmtNum(dSales);
+        document.getElementById('demoRealProfitVal').textContent = fmtNum(dReal);
+        document.getElementById('demoReserveVal').textContent = fmtToman(dReserve);
+        document.getElementById('demoCountBadge').textContent = `${toFa(dCount)} فاکتور امروز`;
+        document.getElementById('demoTodayBar').style.height = `${dBarPct}%`;
+        showToast('فروش نمونه ثبت شد و سود ضدتورم بروزرسانی گردید!');
+      });
+
+      // Demo Tab 2: Live Fast Invoice
+      const demoItems = [
+        { name: 'هندزفری بلوتوثی پرو', price: 1450000, qty: 1 },
+        { name: 'کابل فست‌شارژ تایپ‌سی', price: 240000, qty: 2 },
+        { name: 'آداپتور ۲۵ وات اصلی', price: 790000, qty: 1 }
+      ];
+      const demoInvoiceItemsEl = document.getElementById('demoInvoiceItems');
+      const demoInvoiceTotalEl = document.getElementById('demoInvoiceTotal');
+
+      function renderDemoInvoice() {
+        let total = 0;
+        demoInvoiceItemsEl.innerHTML = demoItems.map((it, idx) => {
+          total += it.price * it.qty;
+          return `
+            <div class="rounded-2xl bg-white p-2.5 border border-slate-200/80 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-extrabold text-slate-900">${it.name}</div>
+                <div class="text-[10px] text-slate-500 tabular-nums">${fmtNum(it.price)} ت</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-inv-dec="${idx}" class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-black text-xs">−</button>
+                <span class="text-xs font-black tabular-nums w-4 text-center">${toFa(it.qty)}</span>
+                <button type="button" data-inv-inc="${idx}" class="w-6 h-6 rounded-lg bg-blue-600 text-white font-black text-xs">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        demoInvoiceTotalEl.textContent = fmtToman(total);
+
+        demoInvoiceItemsEl.querySelectorAll('[data-inv-inc]').forEach((b) => {
+          b.addEventListener('click', () => {
+            demoItems[Number(b.getAttribute('data-inv-inc'))].qty += 1;
+            renderDemoInvoice();
+          });
+        });
+        demoInvoiceItemsEl.querySelectorAll('[data-inv-dec]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const i = Number(b.getAttribute('data-inv-dec'));
+            if (demoItems[i].qty > 0) demoItems[i].qty -= 1;
+            renderDemoInvoice();
+          });
+        });
+      }
+      renderDemoInvoice();
+
+      document.getElementById('demoPrintBtn').addEventListener('click', () => {
+        showToast('فاکتور شیک PDF آماده اشتراک‌گذاری و چاپ بلوتوثی شد!');
+      });
+
+      // Demo Tab 3: Live Sayad Checks
+      const demoChecks = [
+        { owner: 'پخش دیجیتال آریا', amount: 8500000, date: '۲۹ آذر ۱۴۰۵', badge: 'یادآور ۲ روز مانده', passed: false },
+        { owner: 'آقای رضایی (مشتری)', amount: 5200000, date: '۰۶ دی ۱۴۰۵', badge: 'در انتظار پاس', passed: false },
+        { owner: 'تأمین‌کننده لوازم جانبی', amount: 11000000, date: '۱۴ دی ۱۴۰۵', badge: 'در انتظار پاس', passed: true }
+      ];
+      const demoChecksListEl = document.getElementById('demoChecksList');
+
+      function renderDemoChecks() {
+        demoChecksListEl.innerHTML = demoChecks.map((c, idx) => `
+          <button type="button" data-chk-idx="${idx}" class="w-full text-right rounded-2xl bg-white p-2.5 border ${c.passed ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200/80'} transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-extrabold text-slate-900">${c.owner}</span>
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold ${c.passed ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+                ${c.passed ? '✓ پاس شده' : c.badge}
+              </span>
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-slate-500">
+              <span>سررسید: ${c.date}</span>
+              <span class="font-black text-slate-900 tabular-nums">${fmtToman(c.amount)}</span>
+            </div>
+          </button>
+        `).join('');
+
+        demoChecksListEl.querySelectorAll('[data-chk-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const i = Number(btn.getAttribute('data-chk-idx'));
+            demoChecks[i].passed = !demoChecks[i].passed;
+            renderDemoChecks();
+          });
+        });
+      }
+      renderDemoChecks();
+
+      // ----------------------------------------------------------------------
+      // 4. CHAPTER 2: ANTI-INFLATION "AHA!" SIMULATOR
+      // ----------------------------------------------------------------------
+      const simOld = document.getElementById('simOld');
+      const simNew = document.getElementById('simNew');
+      const simSell = document.getElementById('simSell');
+
+      function updateShockSimulator() {
+        const oldB = Number(simOld.value);
+        const newB = Number(simNew.value);
+        const sell = Number(simSell.value);
+
+        document.getElementById('simOldLabel').textContent = fmtToman(oldB);
+        document.getElementById('simNewLabel').textContent = fmtToman(newB);
+        document.getElementById('simSellLabel').textContent = fmtToman(sell);
+
+        const book = sell - oldB;
+        const reserve = Math.max(0, newB - oldB);
+        const real = sell - newB;
+
+        document.getElementById('simBookVal').textContent = fmtToman(book);
+        document.getElementById('simReserveVal').textContent = fmtToman(reserve);
+        document.getElementById('simRealVal').textContent = fmtToman(real);
+
+        const totalPos = Math.max(1, reserve + Math.max(0, real));
+        document.getElementById('simReserveBar').style.width = `${Math.min(100, (reserve / totalPos) * 100)}%`;
+        document.getElementById('simRealBar').style.width = `${Math.max(0, (Math.max(0, real) / totalPos) * 100)}%`;
+
+        const warnEl = document.getElementById('simLossWarn');
+        const realCard = document.getElementById('simRealCard');
+        const realVal = document.getElementById('simRealVal');
+        if (real < 0) {
+          warnEl.classList.remove('hidden');
+          realCard.className = 'rounded-xl bg-rose-500/15 border border-rose-400/40 p-3';
+          realVal.className = 'text-base font-black text-rose-300 tabular-nums mt-1';
+        } else {
+          warnEl.classList.add('hidden');
+          realCard.className = 'rounded-xl bg-emerald-500/15 border border-emerald-400/35 p-3';
+          realVal.className = 'text-base font-black text-emerald-300 tabular-nums mt-1';
+        }
+      }
+      [simOld, simNew, simSell].forEach((el) => el.addEventListener('input', updateShockSimulator));
+      updateShockSimulator();
+
+      // ----------------------------------------------------------------------
+      // 5. FAQ ACCORDION
+      // ----------------------------------------------------------------------
+      document.querySelectorAll('.faq-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const body = btn.nextElementSibling;
+          const icon = btn.querySelector('.faq-icon');
+          const isOpen = !body.classList.contains('hidden');
+          body.classList.toggle('hidden', isOpen);
+          icon.textContent = isOpen ? '+' : '−';
+        });
+      });
+
+      // ----------------------------------------------------------------------
+      // 6. VIEW 2: ACADEMY (5 TUTORIAL CARDS + FILTER + MODAL)
+      // ----------------------------------------------------------------------
+      let tutorials = [
+        { cat: 'start', dur: '۰۲:۱۰', title: 'راه‌اندازی کامل مغازه در ۲ دقیقه', desc: 'تنظیم نام فروشگاه، واحد تومان/ریال و تعریف اولین کالاهای انبار.' },
+        { cat: 'sales', dur: '۰۱:۴۵', title: 'صدور فاکتور ۵ ثانیه‌ای و اشتراک PDF', desc: 'ثبت فروش نقد، کارتخوان و نسیه همراه با تخفیف و مالیات ارزش افزوده.' },
+        { cat: 'printer', dur: '۰۲:۳۵', title: 'اتصال پرینتر بلوتوثی و بارکدخوان دوربین', desc: 'نحوه جفت‌سازی فیش‌پرینتر ۵۸ و ۸۰ میلی‌متری و اسکن متوالی بارکد.' },
+        { cat: 'checks', dur: '۰۲:۰۰', title: 'مدیریت چک صیادی و یادآور آفلاین سررسید', desc: 'ثبت چک‌های دریافتی و پرداختی و پیگیری هوشمند طلب مشتریان.' },
+        { cat: 'backup', dur: '۰۱:۵۰', title: 'بکاپ رمزنگاری (.ksb) و خروجی اکسل ۴ شیت', desc: 'انتقال امن اطلاعات به گوشی جدید و دریافت گزارش اکسل فارسی برای حسابدار.' }
+      ];
+
+      let activeCat = 'all';
+      const videoGrid = document.getElementById('videoGrid');
+      const academySearch = document.getElementById('academySearch');
+      const videoModal = document.getElementById('videoModal');
+
+      function renderTutorials() {
+        const q = academySearch.value.trim().toLowerCase();
+        const filtered = tutorials.filter((t) => {
+          const cOk = activeCat === 'all' || t.cat === activeCat;
+          const qOk = !q || t.title.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q);
+          return cOk && qOk;
+        });
+
+        videoGrid.innerHTML = filtered.map((t) => `
+          <div class="surface-card surface-card-hover rounded-3xl overflow-hidden cursor-pointer video-card" data-vt="${t.title}" data-vd="${t.desc}">
+            <div class="aspect-video bg-slate-900 flex items-center justify-center relative">
+              <div class="w-12 h-12 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white">▶</div>
+              <span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-black/70 text-white text-[10px] font-bold tabular-nums">${t.dur}</span>
+              <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-lg bg-blue-600 text-white text-[10px] font-bold">آپارات</span>
+            </div>
+            <div class="p-4">
+              <h3 class="text-sm font-black mb-1.5">${t.title}</h3>
+              <p class="text-xs text-sec leading-relaxed">${t.desc}</p>
+            </div>
+          </div>
+        `).join('') || '<div class="col-span-full text-center text-sm text-mut py-8">آموزشی با این عبارت پیدا نشد.</div>';
+
+        videoGrid.querySelectorAll('.video-card').forEach((card, idx) => {
+          card.addEventListener('click', () => {
+            const item = filtered[idx] || {};
+            const title = item.title || card.getAttribute('data-vt');
+            const desc = item.desc || card.getAttribute('data-vd');
+            document.getElementById('videoModalTitle').textContent = title;
+            const player = document.getElementById('videoModalPlayer');
+            const hash = extractAparatHash(item.aparatUrl || '');
+            if (hash) {
+              player.className = 'aspect-video rounded-2xl bg-slate-950 border border-white/10 overflow-hidden';
+              player.innerHTML = `<iframe src="https://www.aparat.com/video/video/embed/videohash/${encodeURIComponent(hash)}/vt/frame" class="w-full h-full border-0" allowFullScreen="true" webkitallowfullscreen="true" mozallowfullscreen="true" loading="lazy"></iframe>`;
+            } else {
+              player.className = 'aspect-video rounded-2xl bg-slate-950 border border-white/10 flex flex-col items-center justify-center text-center p-6 text-white';
+              player.innerHTML = `
+                <div class="w-14 h-14 rounded-full bg-blue-600/30 border border-blue-400/50 flex items-center justify-center text-xl mb-3">▶</div>
+                <div class="text-sm font-black mb-1">پخش‌کننده مستقیم آپارات (Aparat Embed)</div>
+                <p class="text-xs text-slate-300 max-w-sm leading-relaxed">${escHtml(desc)} — به‌محض ثبت لینک ویدیوی آپارات در پنل مدیریت کارسا، پخش مستقیم اینجا فعال می‌شود.</p>
+              `;
+            }
+            videoModal.classList.remove('hidden');
+            videoModal.classList.add('flex');
+          });
+        });
+      }
+
+      document.querySelectorAll('.cat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.getAttribute('data-cat');
+          document.querySelectorAll('.cat-btn').forEach((b) => {
+            b.className = b === btn
+              ? 'cat-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold btn-kaarsa'
+              : 'cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold surface-subtle text-sec';
+          });
+          renderTutorials();
+        });
+      });
+      academySearch.addEventListener('input', renderTutorials);
+      function closeAparatModal() {
+        const player = document.getElementById('videoModalPlayer');
+        if (player && player.querySelector('iframe')) player.innerHTML = '';
+        videoModal.classList.add('hidden');
+        videoModal.classList.remove('flex');
+      }
+      document.getElementById('closeVideoModal').addEventListener('click', closeAparatModal);
+      videoModal.addEventListener('click', (e) => {
+        if (e.target === videoModal) closeAparatModal();
+      });
+      renderTutorials();
+
+      // ----------------------------------------------------------------------
+      // 7. VIEW 3: FREE SHOPKEEPER TOOLS
+      // ----------------------------------------------------------------------
+      function switchTool(name) {
+        document.querySelectorAll('.tool-panel').forEach((p) => {
+          p.classList.toggle('hidden', p.id !== `tool-${name}`);
+        });
+        document.querySelectorAll('.tool-tab-btn').forEach((b) => {
+          const act = b.getAttribute('data-tool-tab') === name;
+          b.className = act
+            ? 'tool-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold btn-kaarsa transition-all'
+            : 'tool-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-sec hover:text-blue-600 transition-all';
+        });
+      }
+      document.querySelectorAll('.tool-tab-btn').forEach((b) => {
+        b.addEventListener('click', () => switchTool(b.getAttribute('data-tool-tab')));
+      });
+      switchTool('profit');
+
+      // Tool 1: Anti-Inflation Profit
+      const pOldBuy = document.getElementById('pOldBuy');
+      const pNewBuy = document.getElementById('pNewBuy');
+      const pSell = document.getElementById('pSell');
+      const pQty = document.getElementById('pQty');
+
+      function calcProfitTool() {
+        const oldB = Math.max(0, Number(pOldBuy.value) || 0);
+        const newB = Math.max(0, Number(pNewBuy.value) || 0);
+        const sell = Math.max(0, Number(pSell.value) || 0);
+        const qty = Math.max(1, Number(pQty.value) || 1);
+
+        const book = (sell - oldB) * qty;
+        const reserve = Math.max(0, (newB - oldB) * qty);
+        const real = (sell - newB) * qty;
+
+        document.getElementById('outBookProfit').textContent = fmtToman(book);
+        document.getElementById('outInfReserve').textContent = fmtToman(reserve);
+        document.getElementById('outRealProfit').textContent = fmtToman(real);
+        document.getElementById('outLossAlert').classList.toggle('hidden', real >= 0);
+      }
+      [pOldBuy, pNewBuy, pSell, pQty].forEach((el) => el.addEventListener('input', calcProfitTool));
+      calcProfitTool();
+
+      // Tool 2: Sayad Check Ras + Exact Gregorian to Jalali
+      function gregorianToJalali(gy, gm, gd) {
+        const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+        let gy2 = gm > 2 ? gy + 1 : gy;
+        let days = 355666 + 365 * gy + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400) + gd + g_d_m[gm - 1];
+        let jy = -1595 + 33 * Math.floor(days / 12053);
+        days %= 12053;
+        jy += 4 * Math.floor(days / 1461);
+        days %= 1461;
+        if (days > 365) {
+          jy += Math.floor((days - 1) / 365);
+          days = (days - 1) % 365;
+        }
+        const jm = days < 186 ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
+        const jd = 1 + (days < 186 ? days % 31 : (days - 186) % 30);
+        return [jy, jm, jd];
+      }
+      const jalaliMonths = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
+
+      const rasRowsEl = document.getElementById('rasRows');
+      let rasItems = [
+        { amount: 10000000, days: 30 },
+        { amount: 20000000, days: 60 },
+        { amount: 15000000, days: 90 }
+      ];
+
+      function calcRas() {
+        let total = 0;
+        let weighted = 0;
+        rasItems.forEach((it) => {
+          const a = Math.max(0, Number(it.amount) || 0);
+          const d = Math.max(0, Number(it.days) || 0);
+          total += a;
+          weighted += a * d;
+        });
+        const avgDays = total > 0 ? Math.round(weighted / total) : 0;
+        document.getElementById('rasTotalAmount').textContent = fmtToman(total);
+        document.getElementById('rasAvgDays').textContent = `${toFa(avgDays)} روز`;
+
+        const target = new Date();
+        target.setDate(target.getDate() + avgDays);
+        const [jy, jm, jd] = gregorianToJalali(target.getFullYear(), target.getMonth() + 1, target.getDate());
+        document.getElementById('rasJalaliDate').textContent = `${toFa(jd)} ${jalaliMonths[jm - 1]} ${toFa(jy)}`;
+      }
+
+      function renderRasRows() {
+        rasRowsEl.innerHTML = rasItems.map((it, idx) => `
+          <div class="grid grid-cols-12 gap-2 items-center">
+            <input type="number" data-ras-idx="${idx}" data-ras-field="amount" value="${it.amount}" placeholder="مبلغ (تومان)"
+              class="fintech-input tabular-nums col-span-6 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold" />
+            <input type="number" data-ras-idx="${idx}" data-ras-field="days" value="${it.days}" placeholder="روز"
+              class="fintech-input tabular-nums col-span-4 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold" />
+            <button type="button" data-ras-del="${idx}" class="col-span-2 py-2.5 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs font-extrabold hover:bg-rose-500/20">حذف</button>
+          </div>
+        `).join('');
+
+        rasRowsEl.querySelectorAll('input').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            rasItems[Number(inp.getAttribute('data-ras-idx'))][inp.getAttribute('data-ras-field')] = Number(inp.value) || 0;
+            calcRas();
+          });
+        });
+        rasRowsEl.querySelectorAll('[data-ras-del]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (rasItems.length <= 1) return;
+            rasItems.splice(Number(btn.getAttribute('data-ras-del')), 1);
+            renderRasRows();
+          });
+        });
+        calcRas();
+      }
+      document.getElementById('addRasRowBtn').addEventListener('click', () => {
+        rasItems.push({ amount: 5000000, days: 45 });
+        renderRasRows();
+      });
+      renderRasRows();
+
+      // Tool 3: Number to Persian Words for Sayad Check
+      const ones = ['', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه'];
+      const teens = ['ده', 'یازده', 'دوازده', 'سیزده', 'چهارده', 'پانزده', 'شانزده', 'هفده', 'هجده', 'نوزده'];
+      const tens = ['', '', 'بیست', 'سی', 'چهل', 'پنجاه', 'شصت', 'هفتاد', 'هشتاد', 'نود'];
+      const hundreds = ['', 'یکصد', 'دویست', 'سیصد', 'چهارصد', 'پانصد', 'ششصد', 'هفتصد', 'هشتصد', 'نهصد'];
+      const scales = ['', 'هزار', 'میلیون', 'میلیارد', 'هزار میلیارد'];
+
+      function threeDigitsToPersian(n) {
+        const parts = [];
+        const h = Math.floor(n / 100);
+        const rem = n % 100;
+        if (h > 0) parts.push(hundreds[h]);
+        if (rem >= 10 && rem <= 19) parts.push(teens[rem - 10]);
+        else {
+          const t = Math.floor(rem / 10);
+          const o = rem % 10;
+          if (t > 0) parts.push(tens[t]);
+          if (o > 0) parts.push(ones[o]);
+        }
+        return parts.join(' و ');
+      }
+
+      function numberToPersianWords(num) {
+        if (!num || num === 0) return 'صفر';
+        let n = Math.floor(Math.abs(num));
+        const groups = [];
+        let scaleIdx = 0;
+        while (n > 0 && scaleIdx < scales.length) {
+          const chunk = n % 1000;
+          if (chunk > 0) {
+            const w = threeDigitsToPersian(chunk);
+            groups.unshift(scales[scaleIdx] ? `${w} ${scales[scaleIdx]}` : w);
+          }
+          n = Math.floor(n / 1000);
+          scaleIdx++;
+        }
+        return groups.join(' و ');
+      }
+
+      const wordsInput = document.getElementById('wordsInput');
+      const wordsUnit = document.getElementById('wordsUnit');
+      const wordsOutput = document.getElementById('wordsOutput');
+      const wordsSubOutput = document.getElementById('wordsSubOutput');
+
+      function updateWordsTool() {
+        const val = Number(wordsInput.value.replace(/[^\d]/g, '')) || 0;
+        if (wordsUnit.value === 'toman') {
+          const rialVal = val * 10;
+          wordsOutput.textContent = `${numberToPersianWords(rialVal)} ریال`;
+          wordsSubOutput.textContent = `معادل ${numberToPersianWords(val)} تومان (${fmtNum(rialVal)} ریال)`;
+        } else {
+          wordsOutput.textContent = `${numberToPersianWords(val)} ریال`;
+          wordsSubOutput.textContent = `معادل ${fmtNum(Math.floor(val / 10))} تومان`;
+        }
+      }
+      wordsInput.addEventListener('input', updateWordsTool);
+      wordsUnit.addEventListener('change', updateWordsTool);
+      updateWordsTool();
+
+      document.getElementById('copyWordsBtn').addEventListener('click', () => {
+        const ta = document.createElement('textarea');
+        ta.value = wordsOutput.textContent;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('متن حروفی چک با موفقیت کپی شد!');
+        } catch (_) {
+          showToast('خطا در کپی کردن متن');
+        }
+        document.body.removeChild(ta);
+      });
+
+      // ----------------------------------------------------------------------
+      // 8. DYNAMIC CMS HYDRATION FROM data.json (FOR ANDROID ADMIN APP)
+      // ----------------------------------------------------------------------
+      function escHtml(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function extractAparatHash(url) {
+        const s = String(url || '').trim();
+        if (!s) return '';
+        const m1 = s.match(/aparat\.com\/v\/([A-Za-z0-9_-]+)/i);
+        if (m1) return m1[1];
+        const m2 = s.match(/videohash\/([A-Za-z0-9_-]+)/i);
+        if (m2) return m2[1];
+        if (/^[A-Za-z0-9_-]{4,16}$/.test(s)) return s;
+        return '';
+      }
+
+      function bindFaqButtons() {
+        document.querySelectorAll('#faqContainer .faq-btn').forEach((btn) => {
+          btn.onclick = () => {
+            const body = btn.nextElementSibling;
+            const icon = btn.querySelector('.faq-icon');
+            const isOpen = !body.classList.contains('hidden');
+            body.classList.toggle('hidden', isOpen);
+            icon.textContent = isOpen ? '+' : '−';
+          };
+        });
+      }
+
+      function hydrateFromData(data) {
+        if (!data || typeof data !== 'object') return;
+        const s = data.site || {};
+        const st = data.studio || {};
+
+        if (s.version) {
+          const vEl = document.getElementById('phoneVersionBadge');
+          if (vEl) vEl.textContent = `نسخه ${s.version}`;
+        }
+
+        if (s.bazaarUrl) {
+          document.querySelectorAll('a[href*="cafebazaar.ir/app/"]').forEach((a) => { a.href = s.bazaarUrl; });
+        }
+        if (s.supportUrl) {
+          document.querySelectorAll('a[href*="rubika.ir/"]').forEach((a) => { a.href = s.supportUrl; });
+        }
+        if (s.kaarsaInstagramUrl) {
+          document.querySelectorAll('a[href*="instagram.com/kaarsa"]').forEach((a) => {
+            a.href = s.kaarsaInstagramUrl;
+            if (s.kaarsaInstagramHandle) a.textContent = `📸 اینستاگرام کارسا (${s.kaarsaInstagramHandle})`;
+          });
+        }
+        if (st.websiteUrl) {
+          document.querySelectorAll('a[href*="appster.ir"]').forEach((a) => { a.href = st.websiteUrl; });
+        }
+        if (st.instagramUrl) {
+          document.querySelectorAll('a[href*="instagram.com/appster"]').forEach((a) => {
+            a.href = st.instagramUrl;
+            if (st.instagramHandle) a.textContent = `📸 اینستاگرام اپستر (${st.instagramHandle})`;
+          });
+        }
+        if (st.telegramUrl) {
+          document.querySelectorAll('a[href*="t.me/"]').forEach((a) => {
+            a.href = st.telegramUrl;
+            if (st.telegramHandle) a.textContent = `✈️ سفارش طراحی اپلیکیشن و سایت در تلگرام (${st.telegramHandle})`;
+          });
+        }
+
+        // Dynamic Promo Banner (only shown if enabled in data.json)
+        const promo = data.promoBanner;
+        const promoWrap = document.getElementById('promoBanner');
+        if (promoWrap && promo && promo.enabled) {
+          const endTs = promo.endDate ? new Date(promo.endDate).getTime() : 0;
+          if (!endTs || endTs > Date.now()) {
+            promoWrap.classList.remove('hidden');
+            document.getElementById('promoBadge').textContent = promo.badge || 'جشنواره ویژه';
+            document.getElementById('promoText').textContent = promo.text || '';
+            const cta = document.getElementById('promoCta');
+            cta.textContent = promo.ctaText || 'دریافت';
+            cta.href = promo.ctaUrl || s.bazaarUrl || 'https://cafebazaar.ir/app/ir.appster.kaarsa';
+            const cdEl = document.getElementById('promoCountdown');
+            if (endTs && cdEl) {
+              cdEl.classList.remove('hidden');
+              const tick = () => {
+                const diff = endTs - Date.now();
+                if (diff <= 0) { promoWrap.classList.add('hidden'); return; }
+                const d = Math.floor(diff / 86400000);
+                const h = Math.floor((diff % 86400000) / 3600000);
+                const m = Math.floor((diff % 3600000) / 60000);
+                const sec = Math.floor((diff % 60000) / 1000);
+                cdEl.textContent = `${toFa(d)}d ${toFa(String(h).padStart(2,'0'))}:${toFa(String(m).padStart(2,'0'))}:${toFa(String(sec).padStart(2,'0'))}`;
+              };
+              tick();
+              setInterval(tick, 1000);
+            }
+          }
+        }
+
+        // Dynamic Pricing
+        if (data.pricing) {
+          const pWrap = document.getElementById('proPriceWrap');
+          if (pWrap && data.pricing.proPrice) {
+            pWrap.innerHTML = `${escHtml(data.pricing.proPrice)} <span class="text-sm text-mut font-bold">${escHtml(data.pricing.currency || 'تومان')}</span>`;
+          }
+          const oldP = document.getElementById('proOldPriceEl');
+          if (oldP) {
+            if (data.pricing.proOldPrice) {
+              oldP.textContent = `${data.pricing.proOldPrice} ${data.pricing.currency || 'تومان'}`;
+              oldP.classList.remove('hidden');
+            } else {
+              oldP.classList.add('hidden');
+            }
+          }
+          const noteEl = document.getElementById('proNoteEl');
+          if (noteEl && data.pricing.note) noteEl.textContent = data.pricing.note;
+        }
+
+        // Dynamic Tutorials (Aparat)
+        if (Array.isArray(data.tutorials) && data.tutorials.length) {
+          tutorials = data.tutorials;
+          renderTutorials();
+        }
+
+        // Dynamic Printers Table
+        if (Array.isArray(data.printers) && data.printers.length) {
+          const tb = document.getElementById('printersTableBody');
+          if (tb) {
+            tb.innerHTML = data.printers.map((p) => `
+              <tr>
+                <td class="py-2.5 px-2 font-bold">${escHtml(p.brand)}</td>
+                <td class="py-2.5 px-2">${escHtml(p.width)}</td>
+                <td class="py-2.5 px-2 text-emerald-600 dark:text-emerald-400 font-bold">${escHtml(p.status || '✓ کامل')}</td>
+              </tr>
+            `).join('');
+          }
+        }
+
+        // Dynamic FAQs
+        if (Array.isArray(data.faqs) && data.faqs.length) {
+          const fc = document.getElementById('faqContainer');
+          if (fc) {
+            fc.innerHTML = data.faqs.map((f) => `
+              <div class="faq-item surface-card rounded-2xl overflow-hidden">
+                <button type="button" class="faq-btn w-full px-5 py-4 text-right flex items-center justify-between text-sm font-extrabold">
+                  <span>${escHtml(f.q)}</span>
+                  <span class="faq-icon text-blue-600 text-lg transition-transform">+</span>
+                </button>
+                <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-sec leading-relaxed">${escHtml(f.a)}</div>
+              </div>
+            `).join('');
+            bindFaqButtons();
+          }
+        }
+
+        // Dynamic Ecosystem Shelf
+        if (Array.isArray(data.ecosystem) && data.ecosystem.length) {
+          const eg = document.getElementById('ecosystemGrid');
+          if (eg) {
+            eg.innerHTML = data.ecosystem.map((p) => {
+              const isCur = p.status === 'current';
+              const iconHtml = p.iconType === 'kaarsa'
+                ? `<img src="assets/kaarsa_logo.webp" onerror="this.onerror=null;this.src='${KAARSA_LOGO_URI}'" class="w-9 h-9 object-contain bg-white rounded-xl p-1" alt="${escHtml(p.name)}" />`
+                : `<div class="w-9 h-9 rounded-xl ${p.iconColor === 'amber' ? 'bg-amber-500/15 border border-amber-400/30 text-amber-400' : 'bg-blue-500/15 border border-blue-400/30 text-blue-400'} flex items-center justify-center font-black text-sm">${escHtml(p.iconLetter || p.name.slice(0,1))}</div>`;
+              const badgeCls = isCur
+                ? 'bg-emerald-500/15 text-emerald-400'
+                : (p.status === 'soon' ? 'bg-amber-500/15 text-amber-300' : 'bg-white/10 text-zinc-300');
+              const footerHtml = p.url
+                ? `<a href="${escHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-400 hover:underline"><span>${escHtml(p.footerText || 'مشاهده در کافه‌بازار')}</span><span>←</span></a>`
+                : `<div class="mt-5 text-xs ${isCur ? 'font-bold text-cyan-400' : 'font-semibold text-zinc-500'}">${escHtml(p.footerText || '')}</div>`;
+              return `
+                <div class="rounded-2xl ${isCur ? 'bg-white/[0.04] border border-amber-400/35' : 'bg-white/[0.03] border border-white/10 hover:border-amber-400/30'} p-5 flex flex-col justify-between transition-all hover:-translate-y-1">
+                  <div>
+                    <div class="flex items-center justify-between mb-4">
+                      <div class="flex items-center gap-2.5">
+                        ${iconHtml}
+                        <span class="text-xs font-black text-zinc-500 tabular-nums">${escHtml(p.number)}</span>
+                      </div>
+                      <span class="px-2.5 py-1 rounded-full ${badgeCls} text-[11px] font-extrabold">${escHtml(p.badge)}</span>
+                    </div>
+                    <h4 class="text-base font-black text-white mb-1">${escHtml(p.name)}</h4>
+                    <p class="text-xs text-zinc-400 leading-relaxed">${escHtml(p.desc)}</p>
+                  </div>
+                  ${footerHtml}
+                </div>
+              `;
+            }).join('');
+          }
+        }
+      }
+
+      fetch(`data.json?v=${Date.now()}`, { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { if (d) hydrateFromData(d); })
+        .catch(() => {});
+
+    })();
+  </script>
 </body>
 </html>
