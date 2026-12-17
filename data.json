@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": 4,
-    "updatedAt": "2026-12-17T22:09:59.927381Z"
+    "updatedAt": "2026-12-17T22:14:19.388064Z"
   },
   "site": {
     "title": "کارسا | حسابداری ضدتورم و انبارداری مغازه — ۱۰۰٪ آفلاین",
@@ -254,19 +254,6 @@
         "iconColor": "blue"
       },
       {
-        "number": "02",
-        "name": "حسابدار جیبی",
-        "desc": "صدور سریع فاکتور و مدیریت دفتر حساب روزانه برای مشاغل خدماتی و آزاد.",
-        "badge": "محصول اپستر",
-        "status": "live",
-        "footerText": "مشاهده در کافه‌بازار",
-        "url": "https://cafebazaar.ir/developer/appster",
-        "iconType": "letter",
-        "imageUrl": "",
-        "iconLetter": "ح",
-        "iconColor": "blue"
-      },
-      {
         "number": "03",
         "name": "داراپای (Darapay)",
         "desc": "مدیریت مالی شخصی، چک، اقساط و رصد لحظه‌ای ارزش دارایی‌ها، طلا و ارز.",
@@ -278,6 +265,19 @@
         "imageUrl": "",
         "iconLetter": "د",
         "iconColor": "amber"
+      },
+      {
+        "number": "03",
+        "name": "نرم افزار جامع مدیریت مهندسی و اجرا",
+        "desc": "نرم افزار مهندسی جامع ساختمان کلیهافراد دخیل در کار ساختمان را به یکدیگر وصل میکند و باعث می شود افراد بهتری را برای کار انتخاب کنید",
+        "badge": "محصول اپستر",
+        "status": "soon",
+        "footerText": "به زودی منتشر میشود",
+        "url": "",
+        "iconType": "image",
+        "imageUrl": "assets/uploads/app_icon_1797545629331.png",
+        "iconLetter": "",
+        "iconColor": "blue"
       }
     ]
   },
