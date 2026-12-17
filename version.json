@@ -7,10 +7,10 @@
   "update_message": "امکانات جدید، نسخه حرفه‌ای دائمی و بهبودهای سرعتی در نسخه جدید کارسا آماده است.",
   "bazaar_url": "https://cafebazaar.ir/app/ir.appster.kaarsa",
   "announcement": {
-    "enabled": false,
+    "enabled": true,
     "id": "welcome_110",
     "title": "پیام تیم کارسا",
-    "message": "از همراهی شما با کارسا سپاسگزاریم.",
+    "message": "از همراهی شما با کارسا سپاسگزاریم.سلام",
     "action_label": "مشاهده در سایت",
     "action_url": "https://kaarsa.ir"
   }
