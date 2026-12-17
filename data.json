@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": 4,
-    "updatedAt": "2026-12-17T22:08:53.969432Z"
+    "updatedAt": "2026-12-17T22:09:59.927381Z"
   },
   "site": {
     "title": "کارسا | حسابداری ضدتورم و انبارداری مغازه — ۱۰۰٪ آفلاین",
@@ -12,7 +12,7 @@
     "websiteUrl": "https://kaarsa.ir"
   },
   "sections": {
-    "showPromoBanner": true,
+    "showPromoBanner": false,
     "showHeroDemo": true,
     "showShockBand": true,
     "showBento": true,
@@ -49,7 +49,7 @@
     "extraLinks": []
   },
   "promoBanner": {
-    "enabled": true,
+    "enabled": false,
     "badge": "جشنواره ویژه",
     "text": "۲۰٪ تخفیف فعال‌سازی نسخه حرفه‌ای دائمی کارسا در کافه‌بازار",
     "ctaText": "دریافت تخفیف",
