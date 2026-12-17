@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": 4,
-    "updatedAt": "2026-12-17T22:14:19.388064Z"
+    "updatedAt": "2026-12-17T22:16:12.607033Z"
   },
   "site": {
     "title": "کارسا | حسابداری ضدتورم و انبارداری مغازه — ۱۰۰٪ آفلاین",
@@ -252,19 +252,6 @@
         "imageUrl": "assets/kaarsa_logo.webp",
         "iconLetter": "ک",
         "iconColor": "blue"
-      },
-      {
-        "number": "03",
-        "name": "داراپای (Darapay)",
-        "desc": "مدیریت مالی شخصی، چک، اقساط و رصد لحظه‌ای ارزش دارایی‌ها، طلا و ارز.",
-        "badge": "به‌زودی در بازار",
-        "status": "soon",
-        "footerText": "در حال تکمیل نسخه اول",
-        "url": "",
-        "iconType": "letter",
-        "imageUrl": "",
-        "iconLetter": "د",
-        "iconColor": "amber"
       },
       {
         "number": "03",
