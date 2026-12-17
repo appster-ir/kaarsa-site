@@ -1,0 +1,30 @@
+name: Unpack Kaarsa Site ZIP
+
+on:
+  push:
+    paths:
+      - 'kaarsa_site_v1.zip'
+      - '.github/workflows/unpack.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract site files to main
+        run: |
+          if [ -f "kaarsa_site_v1.zip" ]; then
+            unzip -o kaarsa_site_v1.zip -d .
+            rm -f kaarsa_site_v1.zip
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git diff --cached --quiet || git commit -m "Extract Kaarsa site files [skip ci]"
+            git push
+          else
+            echo "ZIP already extracted."
+          fi
