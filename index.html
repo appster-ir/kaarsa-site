@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>کارسا | حسابداری، انبارداری و فاکتور هوشمند آفلاین</title>
+  <meta name="description" content="اپلیکیشن حسابداری، انبارداری، صدور فاکتور فروش و محاسبه سود واقعی ضدتورم کارسا — ۱۰۰٪ آفلاین، با بارکدخوان دوربین، پرینتر بلوتوثی و مدیریت چک صیادی بدون اشتراک ماهانه."/>
+  <meta name="keywords" content="کارسا, حسابداری فروشگاهی, انبارداری, صدور فاکتور, حسابداری آفلاین, محاسبه سود ضدتورم, مدیریت چک صیادی, پرینتر بلوتوثی, اکسل فارسی"/>
+  <meta property="og:title" content="کارسا | حسابداری، انبارداری و فاکتور هوشمند"/>
+  <meta property="og:description" content="مدیریت فروش، انبار، چک صیادی و سود واقعی ضدتورم مغازه‌ات — ۱۰۰٪ آفلاین و بدون اشتراک ماهانه."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://kaarsa.ir"/>
+  <meta property="og:image" content="https://kaarsa.ir/assets/slides/01_dashboard.webp"/>
+  <link rel="canonical" href="https://kaarsa.ir/"/>
+  <link rel="icon" type="image/png" href="assets/favicon.png"/>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- ==================== DYNAMIC PROMO BANNER ==================== -->
+  <div id="promoBanner" class="promo-banner hidden">
+    <div class="promo-inner">
+      <span id="promoBadge" class="promo-badge">تخفیف ویژه</span>
+      <span id="promoText"></span>
+      <span id="promoCountdown" class="promo-countdown"></span>
+      <a id="promoCta" class="promo-cta" href="#pricing" target="_blank" rel="noopener">دریافت</a>
+    </div>
+  </div>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img class="brand-logo" src="assets/logo.png" alt="لوگوی کارسا"/>
+        <div>
+          <div id="navBrandName" class="brand-title">کارسا</div>
+          <div id="navBrandSub" class="brand-sub">حسابداری، انبارداری و فاکتور</div>
+        </div>
+      </a>
+
+      <ul id="navLinks" class="nav-links">
+        <li><a href="#features">امکانات</a></li>
+        <li><a href="#tools">ابزارهای رایگان</a></li>
+        <li><a href="#tutorials">مرکز آموزش</a></li>
+        <li><a href="#pricing">تعرفه</a></li>
+        <li><a href="#printers">پرینتر بلوتوثی</a></li>
+        <li><a href="#faq">سوالات متداول</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" type="button" title="تغییر تم تیره و روشن" aria-label="تغییر تم"></button>
+        <a data-bazaar-link href="https://cafebazaar.ir/app/ir.appster.kaarsa" target="_blank" rel="noopener" class="btn btn-primary btn-sm">دانلود از بازار</a>
+        <button id="mobileToggle" class="icon-btn mobile-toggle" type="button" aria-label="منو">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="dot-live"></span>
+            <span id="heroVersion">نسخه جدید ۱.۱.۰ در کافه‌بازار</span>
+          </div>
+          <h1 id="heroTitle">حسابداری و انبارداری مغازه‌ات، ۱۰۰٪ آفلاین و ضدتورم</h1>
+          <p id="heroSubtitle" class="hero-sub">فاکتور فروش بزن، بارکد اسکن کن، چک‌های صیادی رو مدیریت کن و سود واقعی کسب‌وکارت رو بدون اشتراک ماهانه و بدون نیاز به اینترنت ببین.</p>
+
+          <div class="hero-ctas">
+            <a data-bazaar-link href="https://cafebazaar.ir/app/ir.appster.kaarsa" target="_blank" rel="noopener" class="btn btn-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              دریافت رایگان از کافه‌بازار
+            </a>
+            <a href="#tutorials" class="btn btn-glass">مشاهده ویدیوهای آموزشی</a>
+            <a href="#tools" class="btn btn-glass">ابزارهای رایگان مغازه‌داری</a>
+          </div>
+
+          <div class="hero-qr-row">
+            <img class="hero-qr-img" src="assets/bazaar_qr.svg" alt="کیوآرکد دانلود کارسا از کافه‌بازار"/>
+            <div class="hero-qr-text">
+              <strong>اسکن سریع برای نصب روی گوشی</strong>
+              <span>دوربین گوشی را بگیرید تا مستقیم صفحه کارسا در کافه‌بازار باز شود</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div id="heroSlideFrame" class="hero-slide-frame" title="برای بزرگنمایی کلیک کنید">
+            <img id="heroSlideImg" src="assets/slides/01_dashboard.webp" alt="نمایی از اپلیکیشن کارسا"/>
+          </div>
+          <div id="heroSlidePills" class="slide-nav-pills"></div>
+        </div>
+      </div>
+
+      <div id="heroStats" class="stats-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURES ==================== -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-pill">امکانات کلیدی کارسا</span>
+        <h2 class="section-title">همه‌چیز برای مدیریت حرفه‌ای مغازه و انبار</h2>
+        <p class="section-desc">طراحی‌شده برای سرعت بالا در لحظات شلوغی فروش، با تقویم کاملاً شمسی و بدون وابستگی به اینترنت</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="glass-card feat-card">
+          <div class="feat-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <h3>محاسبه سود واقعی ضدتورم</h3>
+          <p>تفاوت قیمت خرید قدیم و قیمت خرید روز را به‌عنوان ذخیره جایگزینی جدا می‌کند تا سود واقعی قابل برداشت را دقیق ببینید.</p>
+        </div>
+
+        <div class="glass-card feat-card">
+          <div class="feat-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+          </div>
+          <h3>فاکتور فروش، خرید و مرجوعی</h3>
+          <p>تسویه نقدی، کارتخوان، نسیه و ترکیبی با مالیات ارزش افزوده هوشمند، خروجی PDF/تصویر و چاپ مستقیم روی فیش‌پرینتر.</p>
+        </div>
+
+        <div class="glass-card feat-card">
+          <div class="feat-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="8" x2="7" y2="16"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="17" y1="8" x2="17" y2="16"/></svg>
+          </div>
+          <h3>انبارداری و بارکدخوان دوربین</h3>
+          <p>تبدیل خودکار کارتن و بسته به عدد، کاردکس گردش کالا، مدیریت چند انبار، چاپ لیبل بارکد و انبارگردانی سریع با دوربین.</p>
+        </div>
+
+        <div class="glass-card feat-card">
+          <div class="feat-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <h3>دفتر معین اشخاص و چک صیادی</h3>
+          <p>ثبت طلب و بدهی مشتریان و تأمین‌کنندگان، مدیریت چک‌های دریافتی و پرداختی با یادآور خودکار سررسید و ثبت هزینه‌ها.</p>
+        </div>
+
+        <div class="glass-card feat-card">
+          <div class="feat-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+          </div>
+          <h3>خروجی اکسل ۴ شیت فارسی</h3>
+          <p>دریافت گزارش کامل و راست‌به‌چپ اکسل (.xlsx) شامل موجودی انبار، فروش و سود ضدتورم، دفتر اشخاص و چک‌ها برای حسابدار.</p>
+        </div>
+
+        <div class="glass-card feat-card">
+          <div class="feat-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <h3>بکاپ رمزنگاری‌شده و قفل اثرانگشت</h3>
+          <p>پشتیبان‌گیری امن با فرمت اختصاصی .ksb جهت انتقال آسان به گوشی جدید، به همراه قفل اثرانگشت و ۶ تم رنگی مدرن.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FREE SHOPKEEPER TOOLS ==================== -->
+  <section id="tools">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-pill">ابزارهای رایگان و آنلاین کارسا</span>
+        <h2 class="section-title">محاسبه‌گرهای کاربردی ویژه مغازه‌داران و بازاری‌ها</h2>
+        <p class="section-desc">همین الان رایگان استفاده کنید؛ بدون نیاز به ثبت‌نام</p>
+      </div>
+
+      <div class="glass-card tools-box">
+        <div class="tools-tabs">
+          <button type="button" class="tool-tab active" data-target="toolProfit">محاسبه‌گر سود واقعی ضدتورم</button>
+          <button type="button" class="tool-tab" data-target="toolRas">محاسبه‌گر رأس چک صیادی</button>
+          <button type="button" class="tool-tab" data-target="toolSayad">تبدیل عدد به حروف چک</button>
+        </div>
+
+        <!-- Tool 1: Anti-Inflation Profit -->
+        <div id="toolProfit" class="tool-panel active">
+          <div class="tool-grid">
+            <div>
+              <div class="field-group">
+                <label for="pBuy">قیمت خرید قبلی هر عدد (تومان)</label>
+                <input id="pBuy" class="field-input" type="text" inputmode="numeric" value="100000"/>
+              </div>
+              <div class="field-group">
+                <label for="pRep">قیمت خرید روز / جایگزینی هر عدد (تومان)</label>
+                <input id="pRep" class="field-input" type="text" inputmode="numeric" value="125000"/>
+              </div>
+              <div class="field-group">
+                <label for="pSell">قیمت فروش شما برای هر عدد (تومان)</label>
+                <input id="pSell" class="field-input" type="text" inputmode="numeric" value="145000"/>
+              </div>
+              <div class="field-group">
+                <label for="pQty">تعداد فروخته‌شده</label>
+                <input id="pQty" class="field-input" type="text" inputmode="numeric" value="10"/>
+              </div>
+            </div>
+            <div class="result-box">
+              <div class="result-row">
+                <span>سود دفتری (ظاهری):</span>
+                <span id="resPaperProfit" class="result-val">۴۵۰,۰۰۰ تومان</span>
+              </div>
+              <div class="result-row">
+                <span>ذخیره جایگزینی تورم (باید کنار بماند):</span>
+                <span id="resInflationReserve" class="result-val val-warn">۲۵۰,۰۰۰ تومان</span>
+              </div>
+              <div class="result-row">
+                <span>سود واقعی ضدتورم (قابل برداشت):</span>
+                <span id="resRealProfit" class="result-val val-good">۲۰۰,۰۰۰ تومان</span>
+              </div>
+              <div id="profitAlert" class="result-alert"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 2: Check Ra's Calculator -->
+        <div id="toolRas" class="tool-panel">
+          <div class="tool-grid">
+            <div>
+              <div style="display:grid;grid-template-columns:1.2fr 1fr 40px;gap:8px;margin-bottom:8px;font-size:12.5px;color:var(--ink-muted);font-weight:700;">
+                <span>مبلغ چک (تومان)</span>
+                <span>تعداد روز تا سررسید</span>
+                <span></span>
+              </div>
+              <div id="checkRows" class="check-list"></div>
+              <button id="addCheckBtn" type="button" class="btn btn-glass btn-sm">+ افزودن چک جدید</button>
+            </div>
+            <div class="result-box">
+              <div class="result-row">
+                <span>جمع کل مبالغ چک‌ها:</span>
+                <span id="rasTotal" class="result-val">۰ تومان</span>
+              </div>
+              <div class="result-row">
+                <span>میانگین مدت (رأس به روز):</span>
+                <span id="rasDays" class="result-val val-warn">۰ روز</span>
+              </div>
+              <div class="result-row">
+                <span>تاریخ شمسی رأس چک‌ها:</span>
+                <span id="rasShamsi" class="result-val val-good">—</span>
+              </div>
+              <div class="result-alert">
+                در اپلیکیشن کارسا تمام چک‌های دریافتی و پرداختی شما با شناسه صیادی ثبت می‌شوند و قبل از سررسید به‌صورت خودکار یادآوری می‌گیرید.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 3: Sayad Check Number to Words -->
+        <div id="toolSayad" class="tool-panel">
+          <div class="tool-grid">
+            <div>
+              <div class="field-group">
+                <label for="sayadNum">مبلغ چک را وارد کنید</label>
+                <input id="sayadNum" class="field-input" type="text" inputmode="numeric" value="12500000"/>
+              </div>
+              <div class="field-group">
+                <label for="sayadUnit">واحد مبلغ واردشده</label>
+                <select id="sayadUnit" class="field-input">
+                  <option value="toman" selected>تومان (تبدیل خودکار به حروف ریال برای برگه چک)</option>
+                  <option value="rial">ریال</option>
+                </select>
+              </div>
+            </div>
+            <div class="result-box">
+              <div style="font-size:12.5px;color:var(--ink-muted);margin-bottom:8px;font-weight:700;">متن رسمی برای نوشتن روی برگه چک صیادی:</div>
+              <div id="sayadWordsRial" class="words-output"></div>
+              <div id="sayadWordsToman" style="font-size:13px;color:var(--ink-2);margin-bottom:14px;"></div>
+              <button id="copyWordsBtn" type="button" class="btn btn-primary btn-sm">کپی متن حروفی چک</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== APARAT TRAINING CENTER ==================== -->
+  <section id="tutorials">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-pill">مرکز آموزش ویدیویی (آپارات)</span>
+        <h2 class="section-title">کار با کارسا را در چند دقیقه یاد بگیرید</h2>
+        <p class="section-desc">تمام آموزش‌ها مستقیم از سرورهای پرسرعت آپارات و بدون نیاز به فیلترشکن داخل همین صفحه پخش می‌شوند</p>
+      </div>
+
+      <div class="tut-controls">
+        <div id="tutCats" class="cat-pills"></div>
+        <input id="tutSearch" class="field-input tut-search" type="search" placeholder="جستجو در آموزش‌ها..."/>
+      </div>
+
+      <div id="tutGrid" class="tut-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== PRICING ==================== -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-pill">شفاف و بدون اشتراک ماهانه</span>
+        <h2 class="section-title">مقایسه نسخه رایگان و نسخه حرفه‌ای دائمی</h2>
+        <p class="section-desc">کارهای روزمره مغازه‌ات برای همیشه رایگان و نامحدود است؛ نسخه حرفه‌ای فقط یک‌بار خرید همیشگی دارد</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="glass-card price-card">
+          <span class="price-tag">رایگان همیشگی</span>
+          <h3>نسخه پایه کارسا</h3>
+          <div class="price-amount">
+            <span class="price-num">رایگان</span>
+          </div>
+          <p style="font-size:13px;color:var(--ink-muted)">بدون محدودیت تعداد کالا و فاکتور</p>
+          <ul class="price-list">
+            <li><span class="check-ic">✓</span><span>ثبت نامحدود کالا، فاکتور فروش، خرید و برگشت از فروش</span></li>
+            <li><span class="check-ic">✓</span><span>محاسبه سود واقعی ضدتورم و نمودارهای دوره‌ای</span></li>
+            <li><span class="check-ic">✓</span><span>دفتر حساب مشتریان، مدیریت چک‌های صیادی و هزینه‌ها</span></li>
+            <li><span class="check-ic">✓</span><span>خروجی و اشتراک‌گذاری PDF و تصویر فاکتور</span></li>
+            <li><span class="check-ic">✓</span><span>اسکن تکی بارکد کالا با دوربین گوشی و کاردکس کالا</span></li>
+            <li><span class="check-ic">✓</span><span>یادآور و اعلان‌های آفلاین چک، نسیه و کمبود انبار</span></li>
+            <li><span class="check-ic">✓</span><span>۲ تم رنگی مدرن + تبدیل خودکار ریال و تومان</span></li>
+          </ul>
+          <a data-bazaar-link href="https://cafebazaar.ir/app/ir.appster.kaarsa" target="_blank" rel="noopener" class="btn btn-glass btn-full">نصب رایگان از کافه‌بازار</a>
+        </div>
+
+        <div class="glass-card price-card pro">
+          <span class="price-tag">پیشنهاد حرفه‌ای‌ها • دائمی</span>
+          <h3>نسخه حرفه‌ای کارسا (Pro)</h3>
+          <div class="price-amount">
+            <span id="proPriceNum" class="price-num">۴۹۰,۰۰۰ تومان</span>
+            <span id="proOldPrice" class="price-old" style="display:none"></span>
+            <span id="proDiscBadge" class="price-disc" style="display:none"></span>
+          </div>
+          <p id="proNote" style="font-size:13px;color:var(--ink-2)">فقط یک‌بار پرداخت برای همیشه • بدون اشتراک ماهانه</p>
+          <ul class="price-list">
+            <li><span class="check-ic">✓</span><span>تمامی امکانات نسخه رایگان + دسترسی همیشگی روی حساب کافه‌بازار</span></li>
+            <li><span class="check-ic">✓</span><span>پشتیبان‌گیری رمزنگاری‌شده (.ksb) و بازیابی روی گوشی جدید</span></li>
+            <li><span class="check-ic">✓</span><span>خروجی جامع اکسل ۴ شیت فارسی (.xlsx) برای حسابدار</span></li>
+            <li><span class="check-ic">✓</span><span>چاپ مستقیم فاکتور و برچسب بارکد با پرینتر حرارتی بلوتوثی</span></li>
+            <li><span class="check-ic">✓</span><span>اسکن متوالی بارکد در فروش/خرید، انبارگردانی و چاپ لیبل A4</span></li>
+            <li><span class="check-ic">✓</span><span>مدیریت چند انبار و حواله انتقال کالا بین انبارها</span></li>
+            <li><span class="check-ic">✓</span><span>قفل امنیتی اثرانگشت و پین‌کد + تمام ۶ تم رنگی گلس‌مورفیسم</span></li>
+          </ul>
+          <a data-bazaar-link href="https://cafebazaar.ir/app/ir.appster.kaarsa" target="_blank" rel="noopener" class="btn btn-primary btn-full">فعال‌سازی دائمی از کافه‌بازار</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BLUETOOTH PRINTERS GUIDE ==================== -->
+  <section id="printers">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-pill">سازگاری سخت‌افزاری</span>
+        <h2 class="section-title">راهنمای اتصال و لیست پرینترهای بلوتوثی سازگار</h2>
+        <p id="printersIntro" class="section-desc"></p>
+      </div>
+
+      <div class="two-col">
+        <div class="glass-card" style="padding:22px;overflow-x:auto;">
+          <table class="printer-table">
+            <thead>
+              <tr>
+                <th>برند</th>
+                <th>مدل‌های پرفروش سازگار</th>
+                <th>عرض کاغذ</th>
+              </tr>
+            </thead>
+            <tbody id="printerTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="glass-card" style="padding:24px;">
+          <h3 style="font-size:17px;margin-bottom:16px;">۳ قدم ساده برای اولین چاپ بلوتوثی</h3>
+          <div id="printerSteps"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ARTICLES ==================== -->
+  <section id="articles">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-pill">مجله کوتاه مدیریت فروشگاه</span>
+        <h2 class="section-title">نکات طلایی حسابداری و انبارداری</h2>
+        <p class="section-desc">مقالات کوتاه و کاربردی برای حفظ سرمایه و رشد سود واقعی کسب‌وکار</p>
+      </div>
+      <div id="articlesGrid" class="articles-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== CHANGELOG & PRIVACY ==================== -->
+  <section id="changelog">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-pill">توسعه مستمر و امنیت کامل</span>
+        <h2 class="section-title">تاریخچه نسخه‌ها، نقشه راه و حریم خصوصی</h2>
+      </div>
+      <div class="two-col">
+        <div id="changelogWrap"></div>
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <div class="glass-card" style="padding:24px;">
+            <h3 style="font-size:16.5px;margin-bottom:14px;">نقشه راه نسخه‌های آینده</h3>
+            <div id="roadmapList"></div>
+          </div>
+          <div class="glass-card" style="padding:24px;">
+            <h3 style="font-size:16.5px;margin-bottom:12px;">حریم خصوصی و امنیت ۱۰۰٪ آفلاین</h3>
+            <ul id="privacyList" class="price-list" style="margin:0;"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FAQ ==================== -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-pill">پاسخ به پرسش‌های شما</span>
+        <h2 class="section-title">سوالات متداول</h2>
+      </div>
+      <div id="faqList" class="faq-list"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SUPPORT CTA ==================== -->
+  <section id="support">
+    <div class="container">
+      <div class="glass-card support-card">
+        <h2 class="section-title" style="margin-bottom:8px;">سوال یا پیشنهادی درباره کارسا دارید؟</h2>
+        <p style="font-size:14.5px;color:var(--ink-2);max-width:600px;margin:0 auto 22px auto;">
+          تیم پشتیبانی اپستر در پیام‌رسان روبیکا همراه شماست. می‌توانید پیام خود را همین‌جا آماده کرده و مستقیم ارسال کنید.
+        </p>
+        <div style="max-width:560px;margin:0 auto 18px auto;display:grid;gap:10px;text-align:right;">
+          <select id="supTopic" class="field-input">
+            <option value="راهنمای استفاده و تنظیمات">راهنمای استفاده و تنظیمات</option>
+            <option value="اتصال پرینتر بلوتوثی">اتصال پرینتر بلوتوثی</option>
+            <option value="نسخه حرفه‌ای و بازیابی خرید">نسخه حرفه‌ای و بازیابی خرید</option>
+            <option value="پیشنهاد قابلیت جدید">پیشنهاد قابلیت جدید</option>
+          </select>
+          <textarea id="supMsg" class="field-input" rows="2" placeholder="سوال یا پیشنهاد خود را کوتاه بنویسید..."></textarea>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+          <a data-rubika-link href="https://rubika.ir/appster" target="_blank" rel="noopener" class="btn btn-primary">گفتگو در پشتیبانی روبیکا</a>
+          <button id="copySupportMsg" type="button" class="btn btn-glass">کپی متن پیام برای ارسال</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="brand">
+        <img class="brand-logo" src="assets/logo.png" alt="کارسا"/>
+        <div>
+          <div id="footerDev" style="font-weight:800;font-size:15px;">گروه توسعه‌دهندگان اپستر (Appster)</div>
+          <div id="footerMeta" class="footer-meta">kaarsa.ir • @appster_ir</div>
+        </div>
+      </div>
+      <div class="footer-meta">تمامی حقوق برای اپلیکیشن حسابداری و انبارداری کارسا محفوظ است.</div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Aparat Video Modal -->
+  <div id="videoModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="videoModalTitle" style="font-size:17px;font-weight:800;"></h3>
+        <button id="closeVideoBtn" class="modal-close" type="button">×</button>
+      </div>
+      <div id="videoPlayerWrap" class="video-wrap"></div>
+      <p id="videoModalDesc" style="font-size:13.5px;color:var(--ink-2);margin-bottom:14px;"></p>
+      <a id="videoExtLink" href="#" target="_blank" rel="noopener" class="btn btn-glass btn-sm">مشاهده مستقیم در آپارات</a>
+    </div>
+  </div>
+
+  <!-- Article Reader Modal -->
+  <div id="articleModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="articleModalTitle" style="font-size:18px;font-weight:800;"></h3>
+          <div id="articleModalMeta" style="font-size:12px;color:var(--ink-muted);margin-top:4px;"></div>
+        </div>
+        <button id="closeArticleBtn" class="modal-close" type="button">×</button>
+      </div>
+      <div id="articleModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Screenshot Lightbox Modal -->
+  <div id="lightboxModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:520px;text-align:center;">
+      <div class="modal-head">
+        <h3 id="lightboxTitle" style="font-size:16px;font-weight:800;"></h3>
+        <button id="closeLightboxBtn" class="modal-close" type="button">×</button>
+      </div>
+      <img id="lightboxImg" class="lightbox-img" src="" alt=""/>
+      <p id="lightboxCaption" style="font-size:13px;color:var(--ink-2);margin-top:12px;"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
