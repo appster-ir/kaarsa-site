@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": 4,
-    "updatedAt": "2026-12-17T22:24:03.798960Z"
+    "updatedAt": "2026-12-18T06:28:11.233032Z"
   },
   "site": {
     "title": "کارسا | حسابداری ضدتورم و انبارداری مغازه — ۱۰۰٪ آفلاین",
@@ -222,19 +222,9 @@
     "description": "ما ابزارهای موبایلی و تحت‌وب سریع، مدرن و بدون پیچیدگی اضافه برای کسب‌وکارهای ایرانی می‌سازیم.",
     "links": [
       {
-        "label": "🌐 سایت رسمی اپستر",
-        "url": "https://appster.ir",
-        "style": "normal"
-      },
-      {
         "label": "📸 اینستاگرام اپستر (@appster_ir)",
         "url": "https://instagram.com/appster_ir",
         "style": "normal"
-      },
-      {
-        "label": "✈️ سفارش طراحی اپلیکیشن و سایت در تلگرام (@appster_admin)",
-        "url": "https://t.me/appster_admin",
-        "style": "gold"
       }
     ],
     "ecosystemTitle": "سایر محصولات استودیو اپستر",
@@ -251,19 +241,6 @@
         "iconType": "image",
         "imageUrl": "assets/kaarsa_logo.webp",
         "iconLetter": "ک",
-        "iconColor": "blue"
-      },
-      {
-        "number": "03",
-        "name": "نرم افزار جامع مدیریت مهندسی و اجرا",
-        "desc": "نرم افزار مهندسی جامع ساختمان کلیه افراد دخیل در کار ساختمان را به یکدیگر وصل میکند و باعث می شود افراد بهتری را برای کار انتخاب کنید",
-        "badge": "محصول اپستر",
-        "status": "soon",
-        "footerText": "به زودی منتشر میشود",
-        "url": "",
-        "iconType": "image",
-        "imageUrl": "assets/uploads/app_icon_1797545629331.png",
-        "iconLetter": "",
         "iconColor": "blue"
       }
     ]
