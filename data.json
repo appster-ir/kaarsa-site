@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": 4,
-    "updatedAt": "2026-12-18T06:29:10.797897Z"
+    "updatedAt": "2026-12-18T07:14:57.853675Z"
   },
   "site": {
     "title": "کارسا | حسابداری ضدتورم و انبارداری مغازه — ۱۰۰٪ آفلاین",
@@ -14,13 +14,13 @@
   "sections": {
     "showPromoBanner": false,
     "showHeroDemo": true,
-    "showShockBand": true,
+    "showShockBand": false,
     "showBento": true,
     "showPricing": true,
     "showSupport": true,
     "showFaq": true,
     "showStudio": true,
-    "showEcosystem": true,
+    "showEcosystem": false,
     "showFloatingDock": true
   },
   "header": {
