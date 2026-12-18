@@ -1,12 +1,12 @@
 {
   "meta": {
     "schemaVersion": 4,
-    "updatedAt": "2026-12-18T06:28:11.233032Z"
+    "updatedAt": "2026-12-18T06:28:30.285015Z"
   },
   "site": {
     "title": "کارسا | حسابداری ضدتورم و انبارداری مغازه — ۱۰۰٪ آفلاین",
     "description": "کارسا؛ اپلیکیشن حسابداری فروشگاهی، صدور فاکتور، بارکدخوان دوربین، چک صیادی و محاسبه سود واقعی ضدتورم. محصولی از گروه توسعه‌دهندگان اپستر.",
-    "defaultTheme": "dark",
+    "defaultTheme": "light",
     "version": "۱.۱.۰",
     "bazaarUrl": "https://cafebazaar.ir/app/ir.appster.kaarsa",
     "websiteUrl": "https://kaarsa.ir"
